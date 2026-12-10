@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search and CSPs study guide</title>
+<meta name="claude:search" content="An interactive exam study guide for AI search and constraint satisfaction problems, organised in three parts: uninformed search, informed search and CSPs, with a side menu. Learners step through BFS, DFS, UCS, iterative deepening, greedy and A* search in predict-the-next-step mode, play with 8-puzzle heuristics, and watch backtracking, forward checking, arc consistency and min-conflicts solve map colouring and n-queens. Each part has labelled definitions, theorems and formulas, a glossary with flashcards, quick checks and a quiz that tracks missed questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident study companion — exact, quick to try things, built for recall
+   IDEA: a route-planner's field manual in three volumes: every algorithm runs live
+   PICTURE: BFS and A* racing through the same maze; demos you can predict before they move
+   COLOUR+TYPE: white/ink; Part I blue, Part II red, Part III green (the CSP map colours); Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky side menu by part → main column: hero, then parts with labelled boxes, demos, checks, glossary, quiz */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1422);--ink:light-dark(#14202f,#e7edf6);--mut:light-dark(#566375,#9aa8bb);--line:light-dark(#e1e6ee,#243149);--panel:light-dark(#f3f5f9,#131d30);--blue:light-dark(#2f5bd8,#7b9bff);--red:light-dark(#cf3539,#ff6b6e);--green:light-dark(#1f8a4f,#4cc98a);--amber:light-dark(#a86400,#ffb547);--exp:light-dark(#c6d2ea,#2f4266);--deep:#0f1b33;--pc:var(--blue)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:22px;margin-top:1.6em}p{max-width:72ch}
+.band{padding:clamp(26px,4vw,56px) max(4vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code,pre{font-family:"JetBrains Mono",monospace;font-size:13.5px}code{overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;line-height:1.5}
+button,select,input{font:inherit;font-size:16px;color:inherit}html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding:18px 12px 40px;font-size:14px;z-index:20}
+.side .brand{font:700 18px "Space Grotesk";padding:0 8px 12px;display:flex;justify-content:space-between;align-items:center}
+.side .mb{display:none}
+.grp{margin:10px 0 4px;padding:6px 8px;font:700 14px "Space Grotesk";display:flex;gap:8px;align-items:center}
+.grp i{width:10px;height:10px;border-radius:50%;flex:none}
+.side a{display:block;padding:7px 8px 7px 26px;color:var(--ink);text-decoration:none;border-radius:8px;line-height:1.3}
+.side a:hover{background:var(--panel)}.side a.on{background:var(--panel);font-weight:600;box-shadow:inset 3px 0 0 var(--ink)}
+.side a.x{color:var(--mut);font-size:13px}
+.legend{display:grid;gap:6px;margin-top:18px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{height:auto;position:sticky;top:0;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.side .brand{padding:4px}.side .mb{display:inline-flex}.side .lk{display:none;max-height:72vh;overflow-y:auto}.side.open .lk{display:block}.side .legend{display:none}}
+</style>
+<div class="layout">
+<aside class="side" id="side"><div class="brand"><span>Search &amp; CSPs</span><button class="btn mb" id="mb" aria-expanded="false">Menu</button></div>
+<div class="lk">
+<a href="#top">Start here</a>
+<div class="grp"><i style="background:var(--blue)"></i>Part I · Uninformed search</div>
+<a href="#u-prob">1.1 Search problems</a><a href="#u-tree">1.2 Tree search &amp; nodes</a><a href="#u-demo">1.3 Five strategies, one tree</a><a href="#u-deep">1.4 Each strategy in depth</a><a href="#u-deep" data-open="bfs" class="x" style="padding-left:40px">BFS</a><a href="#u-deep" data-open="ucs" class="x" style="padding-left:40px">Uniform-cost</a><a href="#u-deep" data-open="dfs" class="x" style="padding-left:40px">DFS</a><a href="#u-deep" data-open="dls" class="x" style="padding-left:40px">Depth-limited</a><a href="#u-deep" data-open="ids" class="x" style="padding-left:40px">Iterative deepening</a><a href="#u-props">1.5 All five compared</a><a href="#u-graph">1.6 Repeated states &amp; graph search</a><a href="#u-bidir">1.7 Bidirectional search</a><a href="#u-key" class="x">Key facts</a><a href="#u-gloss" class="x">Glossary &amp; flashcards</a><a href="#u-quiz" class="x">Part I quiz</a>
+<div class="grp"><i style="background:var(--red)"></i>Part II · Informed search</div>
+<a href="#i-astar">2.1 The psychic &amp; A*</a><a href="#i-adm">2.2 Admissibility &amp; special cases</a><a href="#i-relax">2.3 Heuristics by relaxation</a><a href="#i-dom">2.4 Dominance</a><a href="#i-other">2.5 Hanoi &amp; cities</a><a href="#i-park" class="x" style="padding-left:40px">Parking-lot lab</a><a href="#i-ml">2.6 Learning heuristics</a><a href="#i-key" class="x">Key facts</a><a href="#i-gloss" class="x">Glossary &amp; flashcards</a><a href="#i-quiz" class="x">Part II quiz</a>
+<div class="grp"><i style="background:var(--green)"></i>Part III · CSPs</div>
+<a href="#c-def">3.1 What a CSP is</a><a href="#c-var">3.2 Varieties &amp; real world</a><a href="#c-crypt">3.3 Cryptarithmetic</a><a href="#c-bt">3.4 Backtracking search</a><a href="#c-demo">3.5 Heuristics &amp; propagation, live</a><a href="#c-ac3">3.6 AC-3</a><a href="#c-aclab" class="x" style="padding-left:40px">Arc-consistency lab</a><a href="#c-struct">3.7 Problem structure</a><a href="#c-local">3.8 Min-conflicts</a><a href="#c-key" class="x">Key facts</a><a href="#c-gloss" class="x">Glossary &amp; flashcards</a><a href="#c-quiz" class="x">Part III quiz</a>
+<div class="legend"><b>Box labels</b><span><span class="tg def">Definition</span> what a term means</span><span><span class="tg thm">Theorem</span> a guaranteed result</span><span><span class="tg fml">Formula</span> memorise this</span><span><span class="tg trp">Exam trap</span> common mistake</span></div>
+</div></aside>
+<main>
+
+<style>
+.hero{background:var(--deep);color:#eef3fb}.hero .wrap{display:grid;gap:20px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);margin:0}.hero p{color:#b8c6dc;margin:0}
+.race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lane{background:#0a1428;border:1px solid #253556;border-radius:14px;padding:10px}
+.lane canvas{width:100%;aspect-ratio:2/1;display:block;border-radius:8px}
+.lane b{font-family:"Space Grotesk";font-size:17px}.lane .ct{float:right;font-variant-numeric:tabular-nums;color:#b8c6dc;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#b8c6dc}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.parts a{display:block;padding:14px;border-radius:12px;background:#16264a;color:#eef3fb;text-decoration:none;border-top:4px solid}.parts a span{display:block;color:#b8c6dc;font-size:13px}
+@media(max-width:700px){.race,.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+<div><h1>Search and CSPs, made visible</h1>
+<p style="margin-top:10px;max-width:68ch">Every concept from the three CS 5804 decks, split into three parts. Each part has labelled definitions, theorems and formulas, live demos with a <b>predict</b> mode, quick checks, flashcards and a quiz that remembers what you missed.</p></div>
+<div class="race">
+<div class="lane"><b>Breadth-first (blind)</b><span class="ct" id="cB">0 expanded</span><canvas id="hB"></canvas></div>
+<div class="lane"><b>A* with Manhattan h (informed)</b><span class="ct" id="cA">0 expanded</span><canvas id="hA"></canvas></div></div>
+<div class="key"><span><i style="background:#4cc98a"></i>start / goal</span><span><i style="background:#3157c0"></i>expanded</span><span><i style="background:#7b9bff"></i>fringe</span><span><i style="background:#46546f"></i>wall</span><span><i style="background:#ff6b6e"></i>path found</span><span>Same maze, same optimal path: the heuristic just wastes far less work.</span></div>
+<div class="parts"><a href="#u-prob" style="border-color:#7b9bff"><b>Part I · Uninformed search</b><span>Formulation, BFS, UCS, DFS, DLS, DFID, graph search</span></a><a href="#i-astar" style="border-color:#ff6b6e"><b>Part II · Informed search</b><span>A*, greedy, admissibility, relaxation, dominance, learned h</span></a><a href="#c-def" style="border-color:#4cc98a"><b>Part III · CSPs</b><span>Backtracking, MRV, LCV, FC, AC-3, structure, min-conflicts</span></a></div>
+</div></header>
+
+<style>
+.box{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;background:var(--panel);max-width:82ch}
+.box p{margin:.35em 0}.box.def{--c:var(--blue)}.box.thm{--c:var(--red)}.box.fml{--c:var(--amber)}.box.trp{--c:var(--red);border-style:dashed;border-left-style:solid}.box.tip{--c:var(--green)}
+.tg{display:inline-block;font:700 12px Inter;padding:2px 8px;border-radius:6px;color:#fff;margin-right:8px;vertical-align:1px}
+.tg.def{background:var(--blue)}.tg.thm{background:var(--red)}.tg.fml{background:var(--amber)}.tg.trp{background:var(--ink);color:var(--bg)}.tg.tip{background:var(--green)}
+.f{font:600 17px "JetBrains Mono",monospace;display:block;margin:.3em 0;overflow-wrap:anywhere}
+dfn{font-style:normal;font-weight:700;border-bottom:2px dotted var(--pc)}
+.ph{padding:clamp(30px,4vw,56px) max(4vw,16px) 0}.ph .wrap{border-top:6px solid var(--pc);padding-top:18px}
+.ph h2{font-size:clamp(32px,4.4vw,46px);margin:0}.ph p{color:var(--mut)}
+.pI{--pc:var(--blue)}.pII{--pc:var(--red)}.pIII{--pc:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-family:"Space Grotesk";font-size:15px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--pc);color:#fff;border-color:var(--pc)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+select,input[type=number],input[type=text]{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.lab{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-size:15px}
+.msg{min-height:3.2em;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.ask{border:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--bg))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
+.chip{font:600 13px "JetBrains Mono",monospace;padding:4px 8px;border-radius:7px;border:1.5px solid var(--blue);color:var(--blue)}.chip.first{background:var(--blue);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}.stats b{font-family:"Space Grotesk";font-size:20px;font-variant-numeric:tabular-nums}
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+@media(max-width:1000px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo svg,.fig{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.sidep{display:grid;gap:12px}
+svg text{font-family:Inter,sans-serif}
+.n circle{fill:var(--bg);stroke:var(--mut);stroke-width:1.5}.n text{fill:var(--ink);font-weight:600;font-size:13px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.n.fr circle{stroke:var(--blue);stroke-width:3}.n.exp circle{fill:var(--exp);stroke:var(--exp)}.n.cur circle{stroke:var(--amber);stroke-width:4}
+.n.goal circle{stroke:var(--green);stroke-width:3;stroke-dasharray:4 3}.n.exp.goal circle{fill:var(--green);stroke:var(--green);stroke-dasharray:none}.n.exp.goal text{fill:#fff}
+.n.ok circle{fill:var(--green);stroke:var(--green)}.n.no circle{fill:var(--red);stroke:var(--red)}
+.e{stroke:var(--line);stroke-width:2}.e.on{stroke:var(--red);stroke-width:5}.w{fill:var(--mut);font-size:11.5px;text-anchor:middle}.n{cursor:pointer}
+/* quick checks + quiz */
+.qc{margin:20px 0;padding:14px 16px;border:1.5px solid var(--pc);border-radius:14px;max-width:820px}
+.qc>b{font-family:"Space Grotesk";color:var(--pc)}
+.q{margin:12px 0 0}.q p{margin:0 0 8px;font-weight:600}.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.q .right{border-color:var(--green)!important;background:color-mix(in srgb,var(--green) 16%,var(--bg))!important}.q .wrong{border-color:var(--red)!important;background:color-mix(in srgb,var(--red) 14%,var(--bg))!important}
+.q .inrow{display:flex;gap:8px;flex-wrap:wrap}.q .inrow input{flex:1 1 200px;font-family:"JetBrains Mono"}
+.q .why{margin-top:8px;font-size:14px;color:var(--mut)}
+.quiz .q{padding:14px;border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+.qbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0 16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
+@media(max-width:900px){.qbar{position:static}}
+.meter{flex:1 1 160px;height:10px;border-radius:5px;background:var(--panel);overflow:hidden}.meter div{height:100%;background:var(--pc);transition:width .3s}
+/* flashcards */
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:800px){.fc{grid-template-columns:minmax(0,1fr)}}
+.flip{min-height:190px;border-radius:16px;border:2px solid var(--pc);padding:20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;background:var(--bg);text-align:center}
+.flip .t{font:700 24px "Space Grotesk"}.flip .d{font-size:16px}.flip small{color:var(--mut);margin-top:10px}
+.gl{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}.gl td:first-child{font-weight:700;white-space:nowrap}
+.keyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.keyg .box{margin:0}
+</style>
+
+<!-- ================= PART I ================= -->
+<div class="pI">
+<section class="ph"><div class="wrap"><h2>Part I · Uninformed search</h2><p>Search with nothing but the problem definition: no idea which direction the goal lies.</p></div></section>
+
+<section class="band" id="u-prob"><div class="wrap">
+<h3 style="margin-top:0">1.1 What is a search problem?</h3>
+<div class="box def"><span class="tg def">Definition</span><b>Search problem.</b> Given an <dfn>initial state</dfn>, a <dfn>successor function</dfn>, a <dfn>goal test</dfn> (explicit list or implicit property) and an additive <dfn>cost function</dfn>, find a <dfn>solution</dfn>: a sequence of steps from the initial state to a goal state. An <dfn>optimal solution</dfn> has least total cost.</div>
+<div class="grid3">
+<div class="card"><b>s<sub>start</sub></b><p class="sm mut">Start state.</p></div>
+<div class="card"><b>Actions(s)</b><p class="sm mut">Possible actions at state s.</p></div>
+<div class="card"><b>Cost(s, a)</b><p class="sm mut">Cost of taking action a at s.</p></div>
+<div class="card"><b>Succ(s, a)</b><p class="sm mut">State you end up in after a at s.</p></div>
+<div class="card"><b>IsEnd(s)</b><p class="sm mut">Reached an end (goal) state?</p></div>
+</div>
+<p>Search problems also assume the change an action causes is <b>perfectly predictable</b>, so you don't need to execute actions in real life: you plan the whole sequence offline, minimising cost.</p>
+<div class="grid2"><div><p><b>Examples:</b> games (Sudoku, Chess, Rubik's Cube, <b>8-puzzle</b>), route finding (travel, robot path planning), robotic assembly.</p></div>
+<div><p><b>Tic-Tac-Toe / Chess?</b> Deterministic rules, but a 2nd player. Treat the opponent as part of the environment and the environment becomes <b>stochastic</b>: the same (s, a) can give different next states and rewards, the subject of reinforcement learning and MDPs. <b>Autonomous driving?</b> Uncertain, partly observed and continuous, so not a classic search problem (route planning inside it is).</p></div></div>
+<div class="box tip"><span class="tg tip">Context</span><b>The Bitter Lesson</b> (Sutton): general methods that scale with computation, chiefly <b>search</b> and <b>learning</b>, have repeatedly beaten hand-built human knowledge (chess, Go, speech, vision).</div>
+<div class="qc" data-set="u1"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="u-tree" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">1.2 Tree search, states and nodes</h3>
+<div class="grid2">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>A <dfn>state</dfn> is (a representation of) a physical configuration. A <dfn>node</dfn> is a data structure in the search tree holding the state plus <b>parent, action, children, depth and path cost g(x)</b>. States have no parents, depth or path cost.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Expanding</dfn> a node = generating its successors with the successor function. The <dfn>fringe</dfn> (frontier) holds generated but unexpanded nodes. A <dfn>strategy</dfn> is defined by the <b>order of node expansion</b>.</div></div>
+<div class="grid2">
+<pre>function TREE-SEARCH(problem, fringe) returns solution or failure
+  fringe ← INSERT(MAKE-NODE(INITIAL-STATE[problem]), fringe)
+  loop do
+    if fringe is empty then return failure
+    node ← REMOVE-FRONT(fringe)
+    if GOAL-TEST(problem, STATE[node]) then return node
+    fringe ← INSERTALL(EXPAND(node, problem), fringe)</pre>
+<pre>function EXPAND(node, problem) returns set of nodes
+  successors ← empty set
+  for each action, result in SUCCESSOR-FN(problem, STATE[node]) do
+    s ← new NODE
+    PARENT[s] ← node; ACTION[s] ← action; STATE[s] ← result
+    PATH-COST[s] ← PATH-COST[node] + STEP-COST(node, action, s)
+    DEPTH[s] ← DEPTH[node] + 1
+    add s to successors
+  return successors</pre></div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>Strategies are evaluated on four dimensions. <dfn>Completeness</dfn>: always finds a solution if one exists? <dfn>Time complexity</dfn>: nodes generated/expanded. <dfn>Space complexity</dfn>: max nodes in memory. <dfn>Optimality</dfn>: always finds a least-cost solution? Measured with <b>b</b> = max branching factor, <b>d</b> = depth of the least-cost solution, <b>m</b> = max depth of the state space (may be ∞).</div>
+<div class="qc" data-set="u2"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="u-demo"><div class="wrap">
+<h3 style="margin-top:0">1.3 Five uninformed strategies on one tree, live</h3>
+<p>The five strategies are the uninformed ones from the slides: <b>breadth-first (BFS)</b>, <b>uniform-cost (UCS)</b>, <b>depth-first (DFS)</b>, <b>depth-limited (DLS)</b> and <b>depth-first iterative deepening (DFID)</b>. Running them on the same tree with the same goals isolates the one thing that differs: the order in which the fringe hands back nodes. Section 1.4 covers each in depth.</p>
+<p>Pick an algorithm and press <b>Step</b>. Switch on <b>Predict mode</b> and each step first asks you to click the node you think is removed from the fringe next: that's active recall. Outside predict mode, clicking a node toggles it as a goal. Edge numbers are step costs; the goal test happens when a node is removed, as in the pseudocode.</p>
+<div class="ctl">
+<select id="uAlg" aria-label="Algorithm"><option value="bfs">Breadth-first (BFS)</option><option value="ucs">Uniform-cost (UCS)</option><option value="dfs">Depth-first (DFS)</option><option value="dls">Depth-limited (DLS)</option><option value="ids">Iterative deepening (DFID)</option></select>
+<label class="lab" id="uLimW">limit l <input type="number" id="uLim" min="0" max="5" value="2" style="width:70px"></label>
+<label class="lab"><input type="checkbox" id="u-pred"> Predict mode</label>
+<button class="btn pri" id="u-step">Step</button><button class="btn" id="u-play">Play</button><button class="btn" id="u-reset">Reset</button></div>
+<div class="demo"><div><svg id="uSvg" role="img" aria-label="Search tree"></svg>
+<p class="sm mut" style="margin:.5em 0 0">Blue outline = on the fringe · filled = expanded · amber ring = just removed · dashed green = goal · red = solution path.</p></div>
+<div class="sidep"><div class="card sm" id="uDesc"></div><div><div class="sm mut" id="uFrLab">Fringe</div><div class="chips" id="uFr"></div></div>
+<div class="msg" id="uMsg">Press Step.</div><div class="stats" id="uStats"></div></div></div>
+<div class="box tip"><span class="tg tip">Memory hook</span><b>B</b>FS goes <b>B</b>road like ripples (queue). <b>D</b>FS <b>D</b>ives (stack). <b>U</b>CS = BFS measured in <b>U</b>nits of cost (priority queue on g). DFID = DFS's memory with BFS's guarantees.</div>
+<div class="qc" data-set="u3"><b>Quick check: use the demo to answer</b></div>
+</div></section>
+
+<style>
+.stabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:4}
+@media(max-width:900px){.stabs{position:static}}
+.stabs button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-family:"Space Grotesk"}
+.stabs button[aria-selected=true]{background:var(--pc);color:#fff;border-color:var(--pc)}
+.spanel{padding-top:8px}.spanel h4{font:700 19px "Space Grotesk";margin:1.4em 0 .4em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:80ch}
+.steps li{counter-increment:s;padding:10px 14px 10px 52px;position:relative;background:var(--panel);border-radius:10px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--pc);color:#fff;font:700 14px/26px Inter;text-align:center}
+.trace{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.trace table{font-size:14px}.trace td,.trace th{padding:6px 10px;white-space:nowrap}.trace th{position:sticky;top:0;background:var(--panel)}
+.trace tr.it td{background:color-mix(in srgb,var(--amber) 14%,var(--bg));font-weight:600}.trace tr.gl td{background:color-mix(in srgb,var(--green) 16%,var(--bg));font-weight:600}
+.mem{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center}@media(max-width:800px){.mem{grid-template-columns:minmax(0,1fr)}}
+.mem svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.mk i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mt circle{stroke-width:1.5}.mt .mem1{fill:var(--blue);stroke:var(--blue)}.mt .done{fill:var(--exp);stroke:var(--mut)}.mt .cur{fill:var(--amber);stroke:var(--amber)}.mt .gone{fill:none;stroke:var(--mut);stroke-dasharray:2 2;opacity:.6}.mt .none{fill:none;stroke:var(--line)}.mt .cut{fill:none;stroke:var(--red);stroke-dasharray:2 2;opacity:.7}
+.mt line{stroke:var(--line);stroke-width:1.2}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.verdict div{border-radius:12px;padding:10px 12px;background:var(--panel);border-top:4px solid var(--pc)}.verdict b{display:block;font:700 18px "Space Grotesk"}.verdict span{font-size:13px;color:var(--mut)}
+</style>
+<section class="band" id="u-deep"><div class="wrap">
+<h3 style="margin-top:0">1.4 Each strategy in depth</h3>
+<p>All five follow the same TREE-SEARCH loop: remove a node from the fringe, goal-test it, expand it. <b>The only thing that changes is the fringe's data structure</b>, which decides which node comes out next. Each tab covers the idea, the step-by-step logic, pseudocode, a full trace on the demo tree, a picture of what sits in memory, the complexity derivation and why it is (or isn't) complete and optimal.</p>
+<div class="stabs" role="tablist">
+<button role="tab" data-t="bfs" aria-selected="true">BFS</button><button role="tab" data-t="ucs" aria-selected="false">UCS</button><button role="tab" data-t="dfs" aria-selected="false">DFS</button><button role="tab" data-t="dls" aria-selected="false">Depth-limited</button><button role="tab" data-t="ids" aria-selected="false">DFID</button></div>
+
+<style>
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}@media(max-width:1000px){.sw{grid-template-columns:minmax(0,1fr)}}
+.sw .steps li{transition:background .25s,transform .25s,box-shadow .25s}
+.sw .steps li.on{background:color-mix(in srgb,var(--pc) 18%,var(--bg));box-shadow:inset 0 0 0 2px var(--pc);transform:translateX(6px)}
+.sw .steps li.on::before{animation:beat .9s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.anim{border:1.5px solid var(--pc);border-radius:14px;padding:12px;display:grid;gap:10px;background:var(--bg)}
+.anim svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:10px}
+.afr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;min-height:44px}
+.afr .lbl{font-size:13px;color:var(--mut);white-space:nowrap}
+.afr .chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border:2px dashed var(--line);border-radius:10px;min-height:42px}
+.chip.in{animation:chipin .5s ease-out}.chip.out{border-color:var(--amber);color:var(--amber);animation:chipout .6s ease-out}
+@keyframes chipin{from{transform:translateY(-14px) scale(.6);opacity:0}}@keyframes chipout{from{transform:translateX(30px);opacity:.2}}
+.n.add circle{animation:ring 1s ease-out}@keyframes ring{0%{stroke-width:9;stroke:var(--blue)}}
+.e.add{stroke-dasharray:120;animation:draw .6s ease-out}@keyframes draw{from{stroke-dashoffset:120}}
+.n.cut circle{stroke:var(--red);stroke-dasharray:3 3;stroke-width:2.5}
+.amsg{min-height:4.6em}
+.abar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.abar .btn{min-width:48px;padding:8px 12px}
+.prog{height:6px;border-radius:3px;background:var(--panel);overflow:hidden}.prog div{height:100%;background:var(--pc);transition:width .3s}
+</style>
+
+<!-- BFS -->
+<div class="spanel" data-p="bfs">
+<div class="verdict"><div><span>Fringe</span><b>FIFO queue</b></div><div><span>Complete?</span><b>Yes, if b finite</b></div><div><span>Optimal?</span><b>Only if step cost = 1</b></div><div><span>Time</span><b>O(b<sup>d+1</sup>)</b></div><div><span>Space</span><b>O(b<sup>d+1</sup>)</b></div></div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Breadth-first search</dfn> expands the <b>shallowest</b> unexpanded node first: everything 1 step away, then everything 2 steps away, and so on, like ripples in a pond.</div>
+<h4>How it works, step by step: press Play</h4>
+<div class="sw">
+<ol class="steps"><li>Put the root node in a <b>FIFO queue</b> (first in, first out).</li><li>If the queue is empty, return <b>failure</b>.</li><li>Remove the node at the <b>front</b>. If it passes the goal test, return it; follow parent pointers back to read off the path.</li><li>Otherwise expand it and append all its children to the <b>back</b> of the queue. Go to step 2.</li></ol><div class="anim" data-anim="bfs"></div></div>
+<div class="box thm"><span class="tg thm">Why it goes level by level</span>Every depth-k node enters the queue before any depth-(k+1) node (a depth-(k+1) node can only be created when a depth-k node is expanded). FIFO hands them back in that order, so <b>all of depth k is removed before anything at depth k+1</b>.</div>
+<pre>function BFS(problem) returns solution or failure
+  fringe ← FIFO-QUEUE(MAKE-NODE(INITIAL-STATE[problem]))
+  loop do
+    if fringe is empty then return failure
+    node ← REMOVE-FRONT(fringe)
+    if GOAL-TEST(problem, STATE[node]) then return node
+    for each child in EXPAND(node, problem) do APPEND(child, fringe)   # to the back</pre>
+<h4>Full trace on the demo tree</h4><div class="ctl"><label class="lab">Goals <input type="text" class="tg-in" value="H U" style="width:120px"></label><span class="sm mut">Type goal letters, separated by spaces.</span></div><div class="trace" data-trace="bfs"></div>
+<h4>What's in memory</h4>
+<div class="mem"><svg class="mt" data-mem="bfs" role="img" aria-label="BFS memory snapshot"></svg><div class="sm"><p class="mk"><i style="background:var(--blue)"></i>on the fringe · <i style="background:var(--exp);border:1px solid var(--mut)"></i>expanded, kept (children point back to it)</p><p>Snapshot for b = 3, just after the last depth-2 node is expanded: the fringe holds the <b>entire next layer</b>, 3³ = 27 nodes, and every ancestor is still referenced. In tree-search BFS, the fringe at depth d+1 has about b<sup>d+1</sup> nodes, and that dominates.</p></div></div>
+<h4>Complexity: where O(b<sup>d+1</sup>) comes from</h4>
+<div class="box fml"><span class="tg fml">Formula</span>Depth i holds b<sup>i</sup> nodes. Worst case: the goal is the <b>last</b> node at depth d. Before removing it, BFS expands every node at depths 0 … d−1 and every other node at depth d, and each of those b<sup>d</sup> − 1 depth-d nodes generates b children:<span class="f">1 + b + b² + … + b^d + b(b^d − 1) = O(b^(d+1))</span><p class="sm">Space is the same: tree-search BFS keeps every generated node. With the goal test on <b>generation</b> instead of removal, the last term disappears and the result is O(b<sup>d</sup>).</p></div>
+<div class="scroll"><table class="tsm" id="bfsTbl" style="max-width:640px"></table></div>
+<p class="sm mut">Illustrative assumptions for this table only: b = 10, 1 million nodes generated per second, 1 KB per node. The slide's version of the point: at 100 MB/s, BFS fills 8,640 GB in 24 hours. <b>Space, not time, is the big problem.</b></p>
+<h4>Complete and optimal?</h4>
+<div class="keyg"><div class="box thm"><span class="tg thm">Complete</span>Yes when b is finite: the shallowest goal sits at a finite depth d, and BFS reaches every depth-d node after finitely many removals.</div>
+<div class="box thm"><span class="tg thm">Optimal</span>Only when every step costs the same (e.g. 1): then cost = depth, and BFS returns the shallowest goal. <b>Counterexample in the demo:</b> with goals H and U, BFS returns H (cost 9), but U costs only 7.</div></div>
+<div class="qc" data-set="ub"><b>Quick check: BFS</b></div></div>
+
+<!-- UCS -->
+<div class="spanel" data-p="ucs" hidden>
+<div class="verdict"><div><span>Fringe</span><b>Priority queue on g(n)</b></div><div><span>Complete?</span><b>Yes, if step ≥ ε &gt; 0</b></div><div><span>Optimal?</span><b>Yes</b></div><div><span>Time</span><b>O(b<sup>⌈C*/ε⌉</sup>)</b></div><div><span>Space</span><b>O(b<sup>⌈C*/ε⌉</sup>)</b></div></div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Uniform-cost search</dfn> expands the unexpanded node with the <b>lowest path cost g(n)</b>. It's BFS where "distance" means cost instead of number of steps (on a graph, it's essentially Dijkstra's algorithm).</div>
+<h4>How it works, step by step: press Play</h4>
+<div class="sw">
+<ol class="steps"><li>Put the root in a <b>priority queue</b> keyed by g; g(root) = 0.</li><li>If the queue is empty, return failure.</li><li>Remove the node with the <b>smallest g</b>. If it's a goal, return it.</li><li>Otherwise expand it. Each child gets <b>g(child) = g(parent) + step cost</b> and is inserted into the queue. Go to step 2.</li></ol><div class="anim" data-anim="ucs"></div></div>
+<div class="box trp"><span class="tg trp">Exam trap: test at removal, not generation</span>When a goal is first <i>generated</i>, a cheaper path to some goal may still be waiting in the queue. In the demo, expanding C (g = 4) generates goal H with g = 9. U, with g = 7, hasn't even been generated yet. Testing on generation would wrongly return H; testing on removal returns U.</div>
+<pre>function UCS(problem) returns solution or failure
+  fringe ← PRIORITY-QUEUE ordered by g, containing MAKE-NODE(INITIAL-STATE)
+  loop do
+    if fringe is empty then return failure
+    node ← POP-LOWEST-g(fringe)
+    if GOAL-TEST(problem, STATE[node]) then return node      # test on removal
+    for each child in EXPAND(node, problem) do
+      g[child] ← g[node] + STEP-COST(node, action, child)
+      INSERT(child, fringe)</pre>
+<h4>Full trace on the demo tree (fringe shown as node·g)</h4><div class="ctl"><label class="lab">Goals <input type="text" class="tg-in" value="H U" style="width:120px"></label></div><div class="trace" data-trace="ucs"></div>
+<h4>Picture: cost contours instead of layers</h4>
+<div class="mem"><svg class="mt" viewBox="0 0 420 220" role="img" aria-label="Contours"><g fill="none" stroke-width="2"><ellipse cx="60" cy="110" rx="60" ry="40" stroke="var(--blue)"/><ellipse cx="90" cy="110" rx="110" ry="70" stroke="var(--blue)" opacity=".7"/><ellipse cx="130" cy="110" rx="170" ry="100" stroke="var(--blue)" opacity=".45"/></g><circle cx="20" cy="110" r="8" fill="var(--ink)"/><text x="20" y="96" font-size="12" text-anchor="middle" fill="var(--ink)">start</text><circle cx="290" cy="80" r="8" fill="var(--green)"/><text x="300" y="70" font-size="12" fill="var(--ink)">goal (g = C*)</text><text x="95" y="114" font-size="12" fill="var(--blue)">g ≤ 3</text><text x="175" y="160" font-size="12" fill="var(--blue)">g ≤ 6</text><text x="240" y="200" font-size="12" fill="var(--blue)">g ≤ C*</text></svg>
+<div class="sm"><p>UCS grows a region of everything with g ≤ some value, widening it in cost order. It stops when the goal is popped, which happens when the contour reaches C*. Long, cheap paths get explored deeply; expensive ones barely at all. BFS's contours are depth layers instead.</p></div></div>
+<h4>Complexity: where O(b<sup>⌈C*/ε⌉</sup>) comes from</h4>
+<div class="box fml"><span class="tg fml">Formula</span>Let C* = cost of the optimal solution and ε = the smallest step cost. UCS expands every node with g &lt; C* (and possibly some with g = C*). A path of cost ≤ C* made of steps ≥ ε has at most C*/ε steps, so all those nodes lie within depth ⌈C*/ε⌉:<span class="f">nodes ≤ 1 + b + … + b^⌈C*/ε⌉ = O(b^⌈C*/ε⌉)</span><p class="sm">The fringe holds them too, so space is the same. When C*/ε ≫ d (many tiny steps), this can be <b>much worse than BFS</b>. If every step costs ε, C*/ε = d and UCS behaves like BFS.</p></div>
+<h4>Complete and optimal?</h4>
+<div class="keyg"><div class="box thm"><span class="tg thm">Complete</span>If every step costs ≥ ε &gt; 0. With zero-cost steps, an infinite chain of zero-cost actions keeps g from growing, so UCS can loop forever.</div>
+<div class="box thm"><span class="tg thm">Optimal</span>Step costs are non-negative, so a child's g is never less than its parent's, and nodes leave the queue in <b>non-decreasing g</b>. When a goal is popped, every node still in the queue has g ≥ its cost, so no cheaper solution exists.</div></div>
+<div class="qc" data-set="uu"><b>Quick check: UCS</b></div></div>
+
+<!-- DFS -->
+<div class="spanel" data-p="dfs" hidden>
+<div class="verdict"><div><span>Fringe</span><b>LIFO stack</b></div><div><span>Complete?</span><b>No</b></div><div><span>Optimal?</span><b>No</b></div><div><span>Time</span><b>O(b<sup>m</sup>)</b></div><div><span>Space</span><b>O(bm)</b></div></div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Depth-first search</dfn> always expands the <b>deepest</b> unexpanded node. It dives down one branch until it hits a leaf, then backs up to the nearest node with an unexplored child.</div>
+<h4>How it works, step by step: press Play</h4>
+<div class="sw">
+<ol class="steps"><li>Push the root onto a <b>stack</b> (last in, first out).</li><li>If the stack is empty, return failure.</li><li>Pop the <b>top</b> node. If it's a goal, return it.</li><li>Otherwise expand it and push its children, <b>rightmost first</b>, so the leftmost child ends up on top. Go to step 2.</li><li>At a dead end (a leaf), the next pop is automatically the nearest unexplored sibling higher up. That is <dfn>backtracking</dfn>, and it comes for free from the stack.</li></ol><div class="anim" data-anim="dfs"></div></div>
+<pre>function DFS(problem) returns solution or failure        # iterative form
+  fringe ← STACK(MAKE-NODE(INITIAL-STATE[problem]))
+  loop do
+    if fringe is empty then return failure
+    node ← POP(fringe)
+    if GOAL-TEST(problem, STATE[node]) then return node
+    for each child in REVERSE(EXPAND(node, problem)) do PUSH(child, fringe)
+
+function RECURSIVE-DFS(node, problem)                    # same order, recursion = stack
+  if GOAL-TEST(problem, STATE[node]) then return node
+  for each child in EXPAND(node, problem) do
+    result ← RECURSIVE-DFS(child, problem)
+    if result ≠ failure then return result
+  return failure</pre>
+<h4>Full trace on the demo tree</h4><div class="ctl"><label class="lab">Goals <input type="text" class="tg-in" value="H U" style="width:120px"></label><button class="btn" data-goals="T D">Try goals T and D</button></div><div class="trace" data-trace="dfs"></div>
+<h4>What's in memory</h4>
+<div class="mem"><svg class="mt" data-mem="dfs" role="img" aria-label="DFS memory snapshot"></svg><div class="sm"><p class="mk"><i style="background:var(--amber)"></i>current · <i style="background:var(--exp);border:1px solid var(--mut)"></i>on the current path · <i style="background:var(--blue)"></i>on the stack, waiting · <i style="border:1px dashed var(--mut)"></i>explored and <b>discarded</b></p><p>Snapshot for b = 3, m = 3, while DFS is in the middle subtree. The left subtree is fully explored, so it can be thrown away. Memory holds only the current path plus the unexpanded siblings along it: at most (b − 1) per level, for m levels.</p></div></div>
+<h4>Complexity</h4>
+<div class="keyg"><div class="box fml"><span class="tg fml">Formula</span>Time: in the worst case DFS explores the whole tree down to the max depth m:<span class="f">1 + b + … + b^m = O(b^m)</span><p class="sm">Terrible if m ≫ d (or m = ∞). But if solutions are dense, DFS may find one much faster than BFS.</p></div>
+<div class="box fml"><span class="tg fml">Formula</span>Space: at each of the m levels on the current path it stores at most b − 1 unexpanded siblings:<span class="f">(b − 1)·m + 1 = O(bm), linear</span><p class="sm">For b = 10, m = 12: about 120 nodes, against about 10¹³ for BFS to the same depth.</p></div></div>
+<h4>Complete and optimal?</h4>
+<div class="keyg"><div class="box thm"><span class="tg thm">Not complete</span>It fails in infinite-depth spaces (it dives down an infinite branch forever) and in spaces with loops (A → B → A → …). Fix: avoid repeated states along the current path, which makes it complete in <b>finite</b> spaces.</div>
+<div class="box thm"><span class="tg thm">Not optimal</span>It returns the first goal it reaches in left-to-right order, not the shallowest or cheapest. Press <b>Try goals T and D</b>: DFS returns T (depth 4, cost 7), although D is at depth 1 with cost 2.</div></div>
+<div class="qc" data-set="ud"><b>Quick check: DFS</b></div></div>
+
+<!-- DLS -->
+<div class="spanel" data-p="dls" hidden>
+<div class="verdict"><div><span>Fringe</span><b>Stack, cut at depth l</b></div><div><span>Complete?</span><b>Yes, if l ≥ d</b></div><div><span>Optimal?</span><b>No</b></div><div><span>Time</span><b>O(b<sup>l</sup>)</b></div><div><span>Space</span><b>O(bl)</b></div></div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Depth-limited search</dfn> = DFS with a depth limit l: nodes at depth l are treated as if they have <b>no successors</b>. That puts a leash on DFS, so an infinite branch can no longer trap it.</div>
+<h4>How it works, step by step: press Play</h4>
+<div class="sw">
+<ol class="steps"><li>Run DFS from the root.</li><li>When the node you're about to expand is <b>at depth l</b>, don't expand it. Note that a <dfn>cutoff</dfn> occurred.</li><li>If a goal is found, return it.</li><li>If the search finishes without a goal: return <b>cutoff</b> if any node was cut off (a solution might exist deeper), otherwise <b>failure</b> (the whole tree fit within the limit and has no solution).</li></ol><div class="anim" data-anim="dls"></div></div>
+<pre>function DEPTH-LIMITED-SEARCH(problem, limit) returns soln/fail/cutoff
+  RECURSIVE-DLS(MAKE-NODE(INITIAL-STATE[problem]), problem, limit)
+function RECURSIVE-DLS(node, problem, limit)
+  cutoff-occurred? ← false
+  if GOAL-TEST(problem, STATE[node]) then return node
+  else if DEPTH[node] = limit then return cutoff
+  else for each successor in EXPAND(node, problem) do
+    result ← RECURSIVE-DLS(successor, problem, limit)
+    if result = cutoff then cutoff-occurred? ← true
+    else if result ≠ failure then return result
+  if cutoff-occurred? then return cutoff else return failure</pre>
+<h4>Full trace on the demo tree</h4><div class="ctl"><label class="lab">Goals <input type="text" class="tg-in" value="H U" style="width:120px"></label><label class="lab">limit l <input type="number" class="tl-in" value="2" min="0" max="5" style="width:70px"></label><span class="sm mut">Try l = 1 to see a cutoff.</span></div><div class="trace" data-trace="dls"></div>
+<h4>What's in memory</h4>
+<div class="mem"><svg class="mt" data-mem="dls" role="img" aria-label="DLS memory snapshot"></svg><div class="sm"><p class="mk"><i style="background:var(--amber)"></i>current (at the limit) · <i style="background:var(--blue)"></i>on the stack · <i style="border:1px dashed var(--red)"></i>below the limit: never generated</p><p>Same as DFS, but the path can never be longer than l, so memory is bounded by about b·l, and nothing below depth l is ever touched.</p></div></div>
+<h4>Complexity, completeness, optimality</h4>
+<div class="keyg"><div class="box fml"><span class="tg fml">Formula</span><span class="f">Time: 1 + b + … + b^l = O(b^l)</span><span class="f">Space: O(bl)</span></div>
+<div class="box thm"><span class="tg thm">Complete iff l ≥ d</span>If l &lt; d, the shallowest goal lies below the limit and is never seen: the search returns cutoff. If l ≥ d it's reachable, and the depth bound removes DFS's infinite-branch problem.</div>
+<div class="box thm"><span class="tg thm">Not optimal</span>Within the limit it still searches in DFS order, so it can return a deeper or costlier goal first. With goals T and D and l = 4, it returns T.</div>
+<div class="box trp"><span class="tg trp">Choosing l</span>Too small: incomplete. Too big: wasted DFS-style time. Usually you don't know d, which is exactly why iterative deepening exists.</div></div>
+<div class="qc" data-set="ul"><b>Quick check: DLS</b></div></div>
+
+<!-- DFID -->
+<div class="spanel" data-p="ids" hidden>
+<div class="verdict"><div><span>Fringe</span><b>DLS for l = 0, 1, 2, …</b></div><div><span>Complete?</span><b>Yes</b></div><div><span>Optimal?</span><b>Yes, if step cost = 1</b></div><div><span>Time</span><b>O(b<sup>d</sup>)</b></div><div><span>Space</span><b>O(bd)</b></div></div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Depth-first iterative deepening</dfn> runs depth-limited search with l = 0, then l = 1, then l = 2, … and stops at the first round that doesn't return cutoff. It gets DFS's linear memory with BFS's guarantees.</div>
+<h4>How it works, step by step: press Play</h4>
+<div class="sw">
+<ol class="steps"><li>Set l = 0.</li><li>Run DLS(problem, l) from scratch: nothing is remembered between rounds.</li><li>If it returns a solution, return it. If it returns failure, there's no solution anywhere: return failure.</li><li>If it returns cutoff, set l = l + 1 and go to step 2.</li></ol><div class="anim" data-anim="ids"></div></div>
+<pre>function ITERATIVE-DEEPENING-SEARCH(problem)
+  for depth ← 0 to ∞ do
+    result ← DEPTH-LIMITED-SEARCH(problem, depth)
+    if result ≠ cutoff then return result</pre>
+<h4>Full trace on the demo tree (amber rows start a new round)</h4><div class="ctl"><label class="lab">Goals <input type="text" class="tg-in" value="H U" style="width:120px"></label></div><div class="trace" data-trace="ids"></div>
+<h4>Picture: the rounds</h4>
+<div class="mem"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><svg class="mt" data-ids="0" role="img" aria-label="Round l=0"></svg><svg class="mt" data-ids="1" role="img" aria-label="Round l=1"></svg><svg class="mt" data-ids="2" role="img" aria-label="Round l=2"></svg></div>
+<div class="sm"><p>b = 3, d = 2. Blue = generated in that round. The root is generated 3 times, depth-1 nodes twice, depth-2 nodes once. The bottom level holds most of the nodes and is generated only once, so the repeats are cheap.</p></div></div>
+<h4>Complexity: why repeating is cheap</h4>
+<div class="keyg"><div class="box fml"><span class="tg fml">Formula</span>A node at depth i is generated in rounds i, i+1, …, d, which is (d + 1 − i) times:<span class="f">N(IDS) = (d+1)b⁰ + d·b¹ + (d−1)b² + … + 1·b^d = O(b^d)</span><p class="sm">Slide, b = 10, d = 5: 50 + 400 + 3,000 + 20,000 + 100,000 = 123,450 (the slide omits the root's 6). BFS: 1,111,100.</p></div>
+<div class="box fml"><span class="tg fml">Formula</span>Overhead compared with a single pass to depth d:<span class="f">N(IDS) / N(one pass) ≈ b / (b − 1)</span><p class="sm">For b = 10, that's about 1.11, i.e. roughly 11% extra work. The bigger b is, the cheaper the repetition.</p></div>
+<div class="box fml"><span class="tg fml">Formula</span>Space: only one DLS runs at a time, never deeper than d:<span class="f">O(bd)</span></div>
+<div class="box thm"><span class="tg thm">Complete and optimal</span>Complete when b is finite: round l = d reaches the shallowest goal. Optimal for step cost 1: round d is the first round that can see depth-d nodes, so the first goal found is a shallowest one. It can be modified to explore a uniform-cost tree (raise a path-cost limit each round instead of a depth limit).</div></div>
+<div class="qc" data-set="ui"><b>Quick check: DFID</b></div>
+<div class="qc" data-set="u5"><b>Quick check: slide numbers</b></div></div>
+</div></section>
+
+<section class="band" id="u-props" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">1.5 All five compared: properties you must know cold</h3>
+<div class="scroll"><table class="stack" style="background:var(--bg)"><thead><tr><th>Criterion</th><th>Breadth-first</th><th>Uniform-cost</th><th>Depth-first</th><th>Depth-limited</th><th>Iterative deepening</th></tr></thead><tbody>
+<tr><td>Fringe</td><td>FIFO queue</td><td>Priority queue by g(n)</td><td>LIFO stack</td><td>Stack, cut at depth l</td><td>DLS for l = 0, 1, 2, …</td></tr>
+<tr><td>Complete?</td><td>Yes* (b finite)</td><td>Yes* (step cost ≥ ε)</td><td>No: fails in infinite-depth spaces and loops; complete in finite spaces if repeated states on the path are avoided</td><td>Yes, if l ≥ d</td><td>Yes</td></tr>
+<tr><td>Time</td><td>O(b<sup>d+1</sup>)</td><td>O(b<sup>⌈C*/ε⌉</sup>)</td><td>O(b<sup>m</sup>)</td><td>O(b<sup>l</sup>)</td><td>O(b<sup>d</sup>)</td></tr>
+<tr><td>Space</td><td>O(b<sup>d+1</sup>)</td><td>O(b<sup>⌈C*/ε⌉</sup>)</td><td>O(bm), linear</td><td>O(bl)</td><td>O(bd)</td></tr>
+<tr><td>Optimal?</td><td>Yes* (cost 1 per step)</td><td>Yes</td><td>No</td><td>No</td><td>Yes* (cost 1 per step)</td></tr></tbody></table></div>
+<div class="keyg" style="margin-top:14px">
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula</span>BFS time (goal test on expansion)<span class="f">1 + b + b² + … + b^d + b(b^d − 1) = O(b^(d+1))</span><p class="sm">Modified to test when a node is <i>generated</i>: O(b<sup>d</sup>).</p></div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula</span>UCS time and space<span class="f">O(b^⌈C*/ε⌉)</span><p class="sm">C* = optimal cost, ε = smallest step cost: the number of nodes with g ≤ C*.</p></div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Theorem</span>UCS expands nodes in increasing order of g(n), so the first goal it removes is optimal. With all step costs equal, <b>UCS = BFS</b>.</div>
+<div class="box trp" style="background:var(--bg)"><span class="tg trp">Exam trap</span>BFS is optimal <b>only</b> with equal step costs. DFS space is O(bm), not O(b<sup>m</sup>). DFS time O(b<sup>m</sup>) is terrible if m ≫ d, but can beat BFS when solutions are dense. BFS's real problem is <b>space</b>: at 100 MB/s it fills 8,640 GB in 24 h.</div></div>
+<h3>Count it yourself</h3>
+<div class="ctl"><label class="lab">b <input type="number" id="cb" value="10" min="2" max="30" style="width:76px"></label><label class="lab">d <input type="number" id="cd" value="5" min="1" max="20" style="width:76px"></label><label class="lab">m <input type="number" id="cm" value="12" min="1" max="40" style="width:76px"></label><label class="lab">l <input type="number" id="cl" value="6" min="0" max="40" style="width:76px"></label></div>
+<div id="cnt"></div><p class="sm mut">Bars on a log scale.</p>
+<div class="qc" data-set="u4"><b>Quick check</b></div>
+</div></section>
+
+<style>.calc{display:grid;gap:6px}.calc .row{display:grid;grid-template-columns:220px minmax(0,1fr) 170px;gap:10px;align-items:center;font-size:14px}.calc .bar{height:16px;border-radius:5px;background:var(--pc)}.calc .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media(max-width:600px){.calc .row{grid-template-columns:minmax(0,1fr);gap:4px}.calc .v{text-align:left;white-space:normal}}</style>
+<section class="band" id="u-graph" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">1.6 Repeated states and graph search</h3>
+<p>Failing to detect repeated states can turn a linear problem into an exponential one. A chain where each pair of states has <b>two</b> links has d + 1 states but 2<sup>d</sup> tree paths. Drag the slider.</p>
+<div class="ctl"><label class="lab">depth d <input type="range" id="dupD" min="1" max="6" value="3"></label><span id="dupT" class="stats"></span></div>
+<div class="dup"><svg class="fig" id="dupS1" viewBox="0 0 160 300" role="img" aria-label="State chain" style="background:var(--bg)"></svg><svg class="fig" id="dupS2" viewBox="0 0 640 300" role="img" aria-label="Unrolled tree" style="background:var(--bg)"></svg></div>
+<div class="grid2" style="margin-top:14px">
+<pre style="background:var(--bg)">function GRAPH-SEARCH(problem, fringe) returns solution or failure
+  closed ← an empty set
+  fringe ← INSERT(MAKE-NODE(INITIAL-STATE[problem]), fringe)
+  loop do
+    if fringe is empty then return failure
+    node ← REMOVE-FRONT(fringe)
+    if GOAL-TEST(problem, STATE[node]) then return node
+    if STATE[node] is not in closed then
+      add STATE[node] to closed
+      fringe ← INSERTALL(EXPAND(node, problem), fringe)</pre>
+<div><div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Graph search</dfn> = tree search + a <dfn>closed set</dfn> of already-expanded <b>states</b>; each state is expanded at most once.</div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Key result</span>Graph search can be <b>exponentially more efficient</b> than tree search. Problem formulation must abstract away details so the state space can be feasibly explored.</div></div></div>
+<div class="qc" data-set="u6"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="u-bidir"><div class="wrap">
+<h3 style="margin-top:0">1.7 Bidirectional search (Assignment 6, Q1)</h3>
+<p>If both the start S and the single goal G are known, and moves are reversible, run two searches at once: forward from S and backward from G. Stop when they meet in the middle.</p>
+<div class="grid2"><svg class="fig" viewBox="0 0 440 170" role="img" aria-label="Two search frontiers meeting"><path d="M40 85 L200 15 L200 155 Z" fill="var(--blue)" opacity=".18" stroke="var(--blue)"/><path d="M400 85 L240 15 L240 155 Z" fill="var(--red)" opacity=".18" stroke="var(--red)"/><circle cx="40" cy="85" r="9" fill="var(--ink)"/><text x="40" y="112" text-anchor="middle" font-size="13" fill="var(--ink)">S</text><circle cx="400" cy="85" r="9" fill="var(--green)"/><text x="400" y="112" text-anchor="middle" font-size="13" fill="var(--ink)">G</text><circle cx="220" cy="85" r="8" fill="var(--amber)"/><text x="220" y="70" text-anchor="middle" font-size="13" fill="var(--ink)">M</text><text x="120" y="160" text-anchor="middle" font-size="12" fill="var(--blue)">forward, depth d/2</text><text x="320" y="160" text-anchor="middle" font-size="12" fill="var(--red)">backward, depth d/2</text></svg>
+<div><ol class="steps"><li>Each search keeps a queue plus a <b>hash table</b> of discovered states, storing depth, parent pointer and move.</li><li>Whenever either search generates a state, check whether it is in the <b>other</b> search's table (expected O(1)). A hit means the searches have met at M.</li><li>Reconstruct: follow the forward parents M → S and reverse them, then follow the backward parents M → G, <b>inverting each move</b> (Left↔Right, Up↔Down).</li></ol></div></div>
+<div class="keyg" style="margin-top:14px">
+<div class="box fml"><span class="tg fml">Formula</span><span class="f">BFS: O(b^d) · Bidirectional BFS: about 2·b^(d/2) = O(b^(d/2))</span><p class="sm">Time and space. b = 3, d = 20: about 3.49×10⁹ vs about 1.18×10⁵ nodes. Assumptions: unit costs, reversible moves, one known goal, similar b in both directions, balanced searches, O(1) lookups.</p></div>
+<div class="box thm"><span class="tg thm">Bidirectional A*: don't stop at the first meeting</span>Forward h = Manhattan distance to G; backward h = Manhattan distance to S (both admissible). The first common state M gives a path of cost μ = g<sub>F</sub>(M) + g<sub>B</sub>(M), but that is only an <b>upper bound</b>. Keep the best μ and stop when <span class="f">μ ≤ max(min f_F, min f_B)</span></div>
+<div class="box trp"><span class="tg trp">Counterexample to memorise</span>Edges S–M 5, M–G 5, S–A 3, A–B 3, B–G 3, h = 0. Both searches discover M first, giving cost 10, but S–A–B–G costs <b>9</b>.</div></div>
+<div class="qc" data-set="ubd"><b>Quick check: bidirectional search</b></div>
+</div></section>
+
+<section class="band" id="u-key"><div class="wrap">
+<h3 style="margin-top:0">Part I key facts: definitions, theorems, formulas</h3>
+<div class="keyg" id="kU"></div></div></section>
+<section class="band" id="u-gloss" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">Part I glossary and flashcards</h3><div class="fc" data-deck="U"></div></div></section>
+<section class="band quiz" id="u-quiz"><div class="wrap">
+<h3 style="margin-top:0">Part I quiz</h3><div data-quiz="U"></div></div></section>
+</div>
+
+<!-- ================= PART II ================= -->
+<div class="pII">
+<section class="ph"><div class="wrap"><h2>Part II · Informed search</h2><p>Use a way to judge the quality of paths you haven't traversed yet. The basic construct is A* search.</p></div></section>
+
+<style>.e2{stroke:var(--mut);stroke-width:2;opacity:.55}.e2.on{stroke:var(--red);stroke-width:5;opacity:1}.hv{font:600 11px "JetBrains Mono";fill:var(--amber);text-anchor:middle}
+.tsm td,.tsm th{padding:5px 8px;font-size:14px;font-variant-numeric:tabular-nums}</style>
+<section class="band" id="i-astar"><div class="wrap">
+<h3 style="margin-top:0">2.1 Assume you have a psychic</h3>
+<div class="box def"><span class="tg def">Definition</span>A <dfn>heuristic h(n)</dfn> is a node evaluation function estimating the cost from n to the goal. <dfn>g(n)</dfn> = cost from start to n. <dfn>h*(n)</dfn> = the true cost from n to the goal (the "psychic").</div>
+<div class="box fml"><span class="tg fml">Formula</span>A* evaluation<span class="f">f(n) = g(n) + h(n)</span><p class="sm">Expand the fringe node with the lowest f. (The slides call it q(node).)</p></div>
+<p>Below is the slides' graph: find the cheapest path A → I. Orange numbers are h in the chosen mode. Try <b>Predict mode</b>: click the node you think A* pops next.</p>
+<div class="ctl"><select id="aMode" aria-label="Heuristic mode">
+<option value="perfect">A* with the perfect psychic (h = h*)</option><option value="zero">A* with h = 0 (becomes UCS)</option><option value="half">A* with h = ½·h* (admissible, weaker)</option><option value="greedy">Greedy best-first: f = h only</option><option value="bad">A* with an overestimate: h(D) = 15</option></select>
+<label class="lab"><input type="checkbox" id="a-pred"> Predict mode</label>
+<button class="btn pri" id="a-step">Step</button><button class="btn" id="a-play">Play</button><button class="btn" id="a-reset">Reset</button></div>
+<div class="demo"><div><svg id="aSvg" viewBox="0 0 440 345" role="img" aria-label="Weighted graph A to I"></svg>
+<p class="sm mut" style="margin:.5em 0 0">Edge B–E has no number on the slide; this demo uses 3. The optimal path is A–B–D–E–F–H–I, cost 10.</p></div>
+<div class="sidep"><div class="card" style="padding:12px"><div class="sm mut">Fringe (priority queue, lowest f first)</div><div class="scroll"><table class="tsm" id="aTbl"></table></div></div>
+<div class="msg" id="aMsg">Press Step.</div><div class="stats" id="aStats"></div></div></div>
+<div class="qc" data-set="i1"><b>Quick check: use the demo</b></div>
+</div></section>
+
+<section class="band" id="i-adm" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">2.2 Admissibility and the special cases</h3>
+<div class="keyg">
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Theorem</span>If <b>h(x) = 0</b>, A* reduces to <b>UCS</b>: complete and optimal (with standard assumptions), but may waste a lot of work.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>If <b>g(x) = 0</b> (f = h), it's <dfn>greedy (best-first) search</dfn>: not guaranteed optimal, and not complete.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>h is <dfn>admissible</dfn> if it never overestimates:<span class="f">h(x) ≤ h*(x) for all x</span></div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Theorem</span><b>A* with an admissible heuristic finds the optimal solution.</b> Why: the heuristic never blocks exploration of a shorter path. That path keeps f ≤ C* on the fringe, so it is expanded before any suboptimal goal (f &gt; C*).</div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Theorem</span>A* is complete, optimal and <b>optimally efficient</b> (up to tie-breaks, for forward search): no other optimal algorithm using the same h expands fewer nodes.</div>
+<div class="box trp" style="background:var(--bg)"><span class="tg trp">Exam trap</span>One slide labels q = g + h "greedy best-first". The slides' summary (and the standard terms) say: greedy expands lowest <b>h</b>; A* expands lowest <b>g + h</b>. Greedy can fail even with a perfect h (demo: cost 11).</div></div>
+<div class="qc" data-set="i2"><b>Quick check</b></div>
+</div></section>
+
+<style>
+.pz{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
+.pz button{width:64px;height:64px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 24px "Space Grotesk";cursor:pointer;position:relative}
+.pz button.b{background:transparent;border:2px dashed var(--line);cursor:default}.pz button.ok{background:var(--green);color:#fff}
+.pz small{position:absolute;right:5px;bottom:3px;font:600 11px "JetBrains Mono";opacity:.8}
+.hb{display:grid;grid-template-columns:130px minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:14px;margin:6px 0}.hb div{height:16px;border-radius:5px;transition:width .3s}
+.rel label{display:flex;gap:8px;align-items:center;min-height:40px;font-family:"JetBrains Mono";font-size:14px}
+</style>
+<section class="band" id="i-relax"><div class="wrap">
+<h3 style="margin-top:0">2.3 Where heuristics come from: relax the problem</h3>
+<div class="box thm"><span class="tg thm">Theorem</span>The <b>optimal solution cost of a relaxed (easier) problem is an admissible heuristic</b> for the original problem: relaxing only adds moves, so the relaxed optimum can't cost more.</div>
+<p>Recipe: write the rules precisely in formal notation, then drop preconditions. For the 8-puzzle:</p>
+<span class="f" style="font-size:18px">Move(t, a, b) ← Location(t, a) ∧ Empty(b) ∧ Adjacent(a, b)</span>
+<div class="grid2" style="margin-top:14px">
+<div><p class="sm mut" style="margin-top:0">Click a tile next to the blank to slide it. Small numbers = each tile's Manhattan distance.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start"><div class="pz" id="pz"></div><div><div class="sm mut">Goal</div><div class="pz" id="pzG" style="grid-template-columns:repeat(3,34px);gap:3px"></div></div></div>
+<div class="ctl"><button class="btn" id="pzR">Slide start</button><button class="btn" id="pzS">Shuffle</button></div></div>
+<div><div class="rel card"><b style="font-family:Inter">Keep which preconditions?</b>
+<label><input type="checkbox" id="rE" checked> Empty(b)</label><label><input type="checkbox" id="rA" checked> Adjacent(a, b)</label><label><input type="checkbox" id="rL" checked> Location(t, a)</label><div class="msg" id="relMsg"></div></div>
+<div style="margin-top:14px" id="hbars"></div></div></div>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Relaxation</th><th>Meaning</th><th>Heuristic</th></tr></thead><tbody>
+<tr><td>1 · Drop Empty(b)</td><td>Move to an adjacent square even if occupied (tiles overlap)</td><td><b>h₂ = Manhattan distance</b></td></tr>
+<tr><td>2 · Keep only Location</td><td>A tile can move directly to any square</td><td><b>h₁ = number of misplaced tiles</b></td></tr>
+<tr><td>3 · Drop only Adjacent</td><td>A tile can move into the empty square even if far away</td><td><b>h₃ = minimum number of swaps</b></td></tr>
+<tr><td>4 · Drop everything</td><td>Move(t, a, b) ← True: trivially satisfied</td><td>Relaxed problem is trivial: h ≈ 0, no guidance (A* ≈ UCS)</td></tr></tbody></table></div>
+<div class="box tip"><span class="tg tip">Memory hook</span>Drop <b>Empty</b> → tiles <b>overlap</b> → Manhattan. Keep only <b>Location</b> → tiles <b>teleport</b> → misplaced count. Drop <b>Adjacent</b> → tiles <b>jump into the blank</b> → swaps.</div>
+<div class="qc" data-set="i3"><b>Quick check: try it on the board</b></div>
+</div></section>
+
+<section class="band" id="i-dom" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">2.4 Dominance: ranking heuristics</h3>
+<div class="keyg">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>If h₂(n) ≥ h₁(n) for all n (both admissible), <dfn>h₂ dominates h₁</dfn> and is better for search.</div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Theorem</span>For any admissible h<sub>a</sub>, h<sub>b</sub>:<span class="f">h(n) = max(h_a(n), h_b(n))</span>is also admissible and dominates both.</div></div>
+<div class="scroll" style="max-width:640px"><table class="tsm" style="background:var(--bg)"><thead><tr><th>Typical search cost</th><th style="text-align:right">IDS</th><th style="text-align:right">A*(h₁)</th><th style="text-align:right">A*(h₂)</th></tr></thead><tbody>
+<tr><td>d = 14</td><td style="text-align:right">3,473,941</td><td style="text-align:right">539</td><td style="text-align:right">113</td></tr>
+<tr><td>d = 24</td><td style="text-align:right">≈ 54,000,000,000</td><td style="text-align:right">39,135</td><td style="text-align:right">1,641</td></tr></tbody></table></div>
+<div class="qc" data-set="i4"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="i-other"><div class="wrap">
+<h3 style="margin-top:0">2.5 Same recipe, other problems</h3>
+<div class="grid2">
+<div class="card"><b>Tower of Hanoi</b> (3 disks, n pegs; move between configurations without violating size)
+<span class="f" style="font-size:14px">Move(d, a, b) ← Location(d, a) ∧ Top(d, a) ∧ SizeOK(d, b)</span>
+<p class="sm">Keep only Location ⇒ h = number of disks not on their target peg. Drop SizeOK ⇒ any top disk can go anywhere ⇒ h = disks that are misplaced or sit above a misplaced disk (each must move at least once).</p></div>
+<div class="card"><b>Distances between cities</b><p class="sm">Relax "must follow roads" ⇒ fly straight ⇒ <b>straight-line distance</b>. It never exceeds the road distance, so it's admissible.</p></div></div>
+<div class="qc" data-set="i5"><b>Quick check</b></div>
+<div id="i-park"><style>.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}@media(max-width:800px){.pk{grid-template-columns:minmax(0,1fr)}}
+.pk svg{width:100%;max-width:420px;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px}.car{cursor:pointer;stroke:var(--bg);stroke-width:3}.car.sel{stroke:var(--amber);stroke-width:5}</style>
+<h3>Lab: parking-lot puzzle (Assignment 6, Q2)</h3>
+<p>Each car moves one cell along its own direction per action (cost 1); cars can't overlap. Get the red car R's right end to column 6. Click a car, then use the arrows (or arrow keys). Watch both relaxed heuristics against the true remaining cost h*, which is computed by BFS from the current board.</p>
+<div class="ctl"><select id="pkSet" aria-label="Board"><option value="a6">Assignment 6 board</option><option value="v2">Practice board 2</option></select><button class="btn" data-mv="L">←</button><button class="btn" data-mv="R">→</button><button class="btn" data-mv="U">↑</button><button class="btn" data-mv="D">↓</button><button class="btn" id="pkReset">Reset</button></div>
+<div class="pk"><svg id="pkSvg" viewBox="0 0 330 310" role="img" aria-label="Parking lot" tabindex="0"></svg>
+<div><div class="stats" id="pkStats"></div>
+<div class="box def"><span class="tg def">Relaxation 1</span>Ignore collisions (cars pass through each other) ⇒ <span class="f">h₁ = 6 − (column of R's right end)</span></div>
+<div class="box def"><span class="tg def">Relaxation 2</span>R still can't pass a car, but any blocker clears in one move ⇒ <span class="f">h₂ = h₁ + k, k = # distinct cars in row 3 to R's right</span>h₂ ≥ h₁ everywhere, so h₂ <b>dominates</b>. Both are ≤ h*, because a relaxed problem only removes rules.</div>
+<div class="msg" id="pkMsg"></div></div></div>
+<div class="qc" data-set="ipk"><b>Quick check: parking lot</b></div></div>
+</div></section>
+
+<style>.boot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.boot span{padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}.boot i{font-style:normal;color:var(--red);font-weight:700}</style>
+<section class="band" id="i-ml" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">2.6 Heuristics can be learnt</h3>
+<div class="grid3">
+<div class="card" style="background:var(--bg)"><b>Learn h</b><p class="sm">Generate many random solvable puzzles → solve optimally with BFS to get true h*(n) → learn a regression model from features to h*(n).</p><p class="sm"><b>Caveat:</b> the model can overestimate, so it is <b>not guaranteed admissible</b>; and generating optimal labels is expensive.</p></div>
+<div class="card" style="background:var(--bg)"><b>Combine heuristics</b><p class="sm">Take many existing heuristics; use <b>linear regression</b> to learn how best to combine them.</p></div>
+<div class="card" style="background:var(--bg)"><b>Bootstrap</b><p class="sm">Weak h₀ → solve easy problems → labelled data → train h₁ → solve harder instances → …</p></div></div>
+<div class="boot" style="margin-top:14px"><span>h₀ (weak)</span><i>→</i><span>solve easy problems</span><i>→</i><span>labelled data</span><i>→</i><span>train h₁</span><i>→</i><span>solve harder</span><i>→</i><span>h₂ …</span></div>
+<div class="qc" data-set="i6"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="i-key"><div class="wrap"><h3 style="margin-top:0">Part II key facts: definitions, theorems, formulas</h3><div class="keyg" id="kI"></div></div></section>
+<section class="band" id="i-gloss" style="background:var(--panel)"><div class="wrap"><h3 style="margin-top:0">Part II glossary and flashcards</h3><div class="fc" data-deck="I"></div></div></section>
+<section class="band quiz" id="i-quiz"><div class="wrap"><h3 style="margin-top:0">Part II quiz</h3><div data-quiz="I"></div></div></section>
+</div>
+
+<!-- ================= PART III ================= -->
+<div class="pIII">
+<section class="ph"><div class="wrap"><h2>Part III · Constraint satisfaction problems</h2><p>Open the black-box state: variables, domains, constraints, and algorithms that exploit them.</p></div></section>
+
+<style>
+.rg{stroke:var(--bg);stroke-width:3;fill:var(--exp);transition:fill .25s;cursor:pointer}.rg.cur{stroke:var(--amber);stroke-width:5}.rg.ok{stroke:var(--green);stroke-width:6}.rg.no{stroke:var(--red);stroke-width:6}
+.rl{font:700 14px Inter;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.dt td{padding:5px 8px;font-size:14px}.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:4px;vertical-align:-3px}
+.dot.off{opacity:.15}.dot.ill{opacity:.45;background-image:linear-gradient(45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%)}
+.cr{font:600 22px "JetBrains Mono"}
+</style>
+<section class="band" id="c-def"><div class="wrap">
+<h3 style="margin-top:0">3.1 What a CSP is</h3>
+<div class="grid2"><div>
+<div class="box def"><span class="tg def">Definition</span>In standard search, the state is a <b>black box</b> (any data structure supporting goal test, eval, successor). In a <dfn>CSP</dfn> the state is defined by <dfn>variables</dfn> X<sub>i</sub> with values from <dfn>domains</dfn> D<sub>i</sub>; the goal test is a set of <dfn>constraints</dfn> specifying allowable combinations of values for subsets of variables.</div>
+<div class="box def"><span class="tg def">Definition</span>A <dfn>solution</dfn> is a <b>complete</b> assignment (every variable has a value) that is <b>consistent</b> (satisfies all constraints).</div>
+<p>Why bother? CSPs are a simple formal representation language that allows <b>general-purpose algorithms</b> more powerful than standard search.</p>
+<p><b>Map colouring:</b> variables WA, NT, Q, NSW, V, SA, T; domains {red, green, blue}; adjacent regions differ, e.g. WA ≠ NT, or (WA, NT) ∈ {(red, green), (red, blue), (green, red), …}. A solution: WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = green.</p></div>
+<div><svg class="fig" id="ausG" viewBox="0 0 400 300" role="img" aria-label="Constraint graph" style="background:var(--panel)"></svg>
+<div class="box def"><span class="tg def">Definition</span><dfn>Binary CSP</dfn>: each constraint relates at most two variables. <dfn>Constraint graph</dfn>: nodes = variables, arcs = constraints. Tasmania has no arcs: an independent subproblem.</div></div></div>
+<div class="qc" data-set="c1"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="c-var" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">3.2 Varieties of CSPs and constraints</h3>
+<div class="grid2">
+<div class="card" style="background:var(--bg)"><b>Variables</b>
+<p class="sm"><b>Discrete, finite domains:</b> size d ⇒ <b>O(d<sup>n</sup>)</b> complete assignments; e.g. Boolean CSPs including Boolean satisfiability (<b>NP-complete</b>).</p>
+<p class="sm"><b>Discrete, infinite domains</b> (integers, strings): job scheduling with start/end days; needs a constraint language, e.g. StartJob₁ + 5 ≤ StartJob₃. <b>Linear constraints solvable, nonlinear undecidable.</b></p>
+<p class="sm"><b>Continuous:</b> Hubble Telescope observation times; <b>linear constraints solvable in polynomial time by LP</b>.</p></div>
+<div class="card" style="background:var(--bg)"><b>Constraints</b>
+<p class="sm"><dfn>Unary</dfn>: one variable (SA ≠ green). <dfn>Binary</dfn>: pairs (SA ≠ WA). <dfn>Higher-order</dfn>: 3+ variables (cryptarithmetic columns). <dfn>Preferences (soft constraints)</dfn>: red better than green, often a cost per assignment ⇒ <dfn>constrained optimisation problems</dfn>.</p>
+<p class="sm"><b>Real-world CSPs:</b> assignment (who teaches what), timetabling (when and where), hardware configuration, spreadsheets, transportation scheduling, factory scheduling, floorplanning. Many involve real-valued variables.</p></div></div>
+<div class="qc" data-set="c2"><b>Quick check: classify the constraint</b></div>
+</div></section>
+
+<section class="band" id="c-crypt"><div class="wrap">
+<h3 style="margin-top:0">3.3 Cryptarithmetic: TWO + TWO = FOUR</h3>
+<div class="grid2"><div><div class="cr" id="crTxt">T W O + T W O = F O U R</div>
+<p class="sm">Variables: F T U W R O and carries X₁ X₂ X₃. Domains {0, …, 9}. Constraints: <b>alldiff(F, T, U, W, R, O)</b>; O + O = R + 10·X₁; X₁ + W + W = U + 10·X₂; X₂ + T + T = O + 10·X₃; X₃ = F; T, F ≠ 0.</p>
+<div class="ctl"><input type="text" id="crIn" placeholder="Your try, e.g. 734" aria-label="Value of TWO" style="width:180px"><button class="btn" id="crChk">Check my TWO</button><button class="btn pri" id="crB">Show all solutions</button></div></div>
+<div class="msg" id="crM">Pick a 3-digit TWO and check it, then reveal every solution.</div></div>
+</div></section>
+
+<section class="band" id="c-bt" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">3.4 Backtracking search</h3>
+<div class="grid2"><div>
+<p><b>Naive incremental formulation:</b> state = values assigned so far; initial state { }; successor = assign a value to an unassigned variable that doesn't conflict; goal = assignment complete. Same for all CSPs; every solution is at depth n ⇒ DFS; path is irrelevant (complete-state formulation also possible).</p>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula</span>Naive branching at depth ℓ: <span class="f">b = (n − ℓ)d ⇒ n!·d^n leaves</span>With one variable per level: <span class="f">b = d ⇒ d^n leaves</span></div></div>
+<div><div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>Variable assignments are <dfn>commutative</dfn>: [WA = red then NT = green] = [NT = green then WA = red]. So consider assignments to a single variable at each node. DFS with single-variable assignments is <dfn>backtracking search</dfn>, the basic uninformed CSP algorithm (n-queens for n ≈ 25).</div>
+<pre style="background:var(--bg)">function RECURSIVE-BACKTRACKING(assignment, csp)
+  if assignment is complete then return assignment
+  var ← SELECT-UNASSIGNED-VARIABLE(VARIABLES[csp], assignment, csp)
+  for each value in ORDER-DOMAIN-VALUES(var, assignment, csp) do
+    if value is consistent with assignment given CONSTRAINTS[csp] then
+      add {var = value} to assignment
+      result ← RECURSIVE-BACKTRACKING(assignment, csp)
+      if result ≠ failure then return result
+      remove {var = value} from assignment
+  return failure</pre></div></div>
+<div class="qc" data-set="c3"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="c-demo"><div class="wrap">
+<h3 style="margin-top:0">3.5 Heuristics and propagation, live</h3>
+<p>General-purpose methods give huge speed gains by answering four questions: <b>which variable next?</b> <b>which value first?</b> <b>can we detect inevitable failure early?</b> <b>can we exploit problem structure?</b> Toggle them and compare the counters. <b>Predict mode</b> asks which region gets selected next. "Slide scenario" forces WA = red, Q = green, V = blue as in the slides.</p>
+<div class="ctl"><label class="lab"><input type="checkbox" id="oMrv"> MRV</label><label class="lab"><input type="checkbox" id="oDeg"> Degree</label><label class="lab"><input type="checkbox" id="oLcv"> LCV</label><label class="lab"><input type="checkbox" id="oFc"> Forward checking</label><label class="lab"><input type="checkbox" id="oAc"> Arc consistency (after each assignment)</label><label class="lab"><input type="checkbox" id="oSc" checked> Slide scenario</label></div>
+<div class="ctl"><label class="lab"><input type="checkbox" id="c-pred"> Predict mode</label><button class="btn pri" id="c-step">Step</button><button class="btn" id="c-play">Play</button><button class="btn" id="c-reset">Reset</button></div>
+<div class="demo"><svg id="ausM" viewBox="0 0 400 345" role="img" aria-label="Map of Australia's regions"></svg>
+<div class="sidep"><div class="card" style="padding:10px"><div class="sm mut">Remaining domains (faded = removed · striped = conflicts with an assigned neighbour)</div><table class="dt" id="dTbl"></table></div>
+<div class="msg" id="cMsg">Press Step.</div><div class="stats" id="cStats"></div></div></div>
+<div class="keyg" style="margin-top:16px">
+<div class="box def"><span class="tg def">Definition</span><dfn>Minimum remaining values (MRV)</dfn>: choose the variable with the <b>fewest legal values</b> ("fail first").</div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Degree heuristic</dfn>: tie-breaker among MRV variables; choose the variable with the <b>most constraints on remaining variables</b> (SA first in Australia).</div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Least constraining value (LCV)</dfn>: for a given variable, try the value that <b>rules out the fewest values</b> in the remaining variables. MRV + degree + LCV makes <b>1000-queens</b> feasible.</div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Forward checking</dfn>: keep track of remaining legal values for unassigned variables; <b>terminate when any variable has no legal values</b>.</div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Constraint propagation</dfn>: repeatedly enforce constraints locally. <dfn>Arc consistency</dfn>: X → Y is consistent iff <b>for every value x of X there is some allowed y</b>. If X loses a value, X's neighbours must be rechecked.</div>
+<div class="box thm"><span class="tg thm">Key result</span>Forward checking propagates only from assigned to unassigned variables, so it misses some failures (NT and SA both {blue} after WA = red, Q = green). <b>Arc consistency detects failure earlier</b>; run it as a preprocessor or after each assignment.</div></div>
+<div class="qc" data-set="c4"><b>Quick check: predict the heuristic's choice</b></div>
+</div></section>
+
+<section class="band" id="c-ac3" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">3.6 The AC-3 algorithm</h3>
+<div class="grid2"><pre style="background:var(--bg)">function AC-3(csp) returns CSP, possibly with reduced domains
+  queue ← all the arcs in csp
+  while queue is not empty do
+    (Xi, Xj) ← REMOVE-FIRST(queue)
+    if REMOVE-INCONSISTENT-VALUES(Xi, Xj) then
+      for each Xk in NEIGHBORS[Xi] do
+        add (Xk, Xi) to queue
+
+function REMOVE-INCONSISTENT-VALUES(Xi, Xj)
+  removed ← false
+  for each x in DOMAIN[Xi] do
+    if no y in DOMAIN[Xj] allows (x, y) to satisfy Xi ↔ Xj
+      then delete x from DOMAIN[Xi]; removed ← true
+  return removed</pre>
+<div><div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula</span>AC-3 time<span class="f">O(n²d³), reducible to O(n²d²)</span><p class="sm">O(n²) arcs × each re-queued at most d times × d² per check.</p></div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Theorem</span><b>Detecting all inconsistencies is NP-hard.</b> Arc consistency is local and can't catch everything.</div>
+<div class="box tip" style="background:var(--bg)"><span class="tg tip">Memory hook</span>Arc X → Y asks X: "for each of your values, does Y have a partner?" Prune X. If X shrank, every arc pointing <i>into</i> X goes back on the queue.</div></div></div>
+<div id="c-aclab"><style>.acl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:800px){.acl{grid-template-columns:minmax(0,1fr)}}
+.acl svg{width:100%;max-width:400px;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px}.dm{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr));gap:6px;align-items:center;max-width:380px}.dm label{min-height:40px;display:flex;align-items:center;gap:6px}</style>
+<h3>Lab: arc-consistent triangle (Assignment 6, Q3)</h3>
+<p>X, Y, Z are pairwise ≠ (a triangle). Pick each domain. The six directed arcs turn green when consistent and red when not, and every complete solution is listed. Challenge: build arc-consistent CSPs with <b>0, 1, 2 and 3</b> solutions.</p>
+<div class="acl"><div><div class="dm" id="acDm"></div><div class="ctl"><button class="btn pri" id="acRun">Run AC-3</button><button class="btn" id="acAll">All {R,G,B}</button></div><div class="msg" id="acMsg"></div></div>
+<svg id="acSvg" viewBox="0 0 400 300" role="img" aria-label="Triangle constraint graph"></svg></div>
+<div class="box thm"><span class="tg thm">Rule for ≠ arcs</span>For non-empty domains, arc X → Y is inconsistent <b>exactly when</b> D(Y) = {c} and c ∈ D(X). So if every domain has ≥ 2 values, all ≠ arcs are consistent, <b>yet a solution need not exist</b>: three variables with {R, G} are arc-consistent with 0 solutions. Arc consistency is necessary, not sufficient.</div>
+</div>
+<div class="qc" data-set="c5"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="c-struct"><div class="wrap">
+<h3 style="margin-top:0">3.7 Problem structure</h3>
+<div class="keyg">
+<div class="box fml"><span class="tg fml">Formula</span>Independent subproblems (connected components of the constraint graph), c variables each out of n:<span class="f">n/c · d^c, linear in n</span><p class="sm">n = 80, d = 2, c = 20: 2⁸⁰ = 4 billion years vs 4·2²⁰ = 0.4 s at 10M nodes/s.</p></div>
+<div class="box thm"><span class="tg thm">Theorem</span>If the constraint graph has <b>no loops</b>, the CSP can be solved in <span class="f">O(n d²)</span>compared with O(d<sup>n</sup>) worst case for general CSPs. (The same syntactic-restriction ↔ complexity link holds in logical and probabilistic reasoning.)</div>
+<div class="box fml"><span class="tg fml">Formula</span><dfn>Cutset conditioning</dfn>: instantiate (in all ways) a set of variables so the rest is a tree. Cutset size c:<span class="f">O(d^c · (n − c) d²)</span><p class="sm">Very fast for small c. <dfn>Conditioning</dfn> = instantiate a variable, prune neighbours' domains.</p></div></div>
+<h3>Watch the tree algorithm (constraint: parent &lt; child, domains {1, 2, 3, 4})</h3>
+<ol class="sm"><li>Choose a root; order variables so every node's parent precedes it: A B C D E F.</li><li>For j = n down to 2: RemoveInconsistent(Parent(X<sub>j</sub>), X<sub>j</sub>).</li><li>For j = 1 to n: assign X<sub>j</sub> consistently with Parent(X<sub>j</sub>). No backtracking needed.</li></ol>
+<div class="demo"><svg id="tSvg" viewBox="0 0 460 300" role="img" aria-label="Tree CSP"></svg><div class="sidep"><div class="ctl"><button class="btn pri" id="t-step">Step</button><button class="btn" id="t-play">Play</button><button class="btn" id="t-reset">Reset</button></div><div class="msg" id="tMsg">Press Step.</div></div></div>
+<div class="grid2" style="margin-top:16px"><div><p><b>Nearly tree-structured:</b> assigning SA removes it; WA, NT, Q, NSW, V, T then form a tree, so the cutset is {SA}, c = 1.</p></div><svg class="fig" id="cutG" viewBox="0 0 400 300" role="img" aria-label="Graph with SA removed"></svg></div>
+<h3>Plug in numbers (10 million nodes/s)</h3>
+<div class="ctl"><label class="lab">n <input type="number" id="kn" value="80" min="1" max="500" style="width:80px"></label><label class="lab">d <input type="number" id="kd" value="2" min="2" max="50" style="width:76px"></label><label class="lab">c <input type="number" id="kc" value="20" min="1" max="200" style="width:76px"></label></div>
+<div class="calc" id="kOut"></div>
+<div class="qc" data-set="c6"><b>Quick check</b></div>
+</div></section>
+
+<style>.qb svg{width:100%;max-width:440px;height:auto;display:block}.sq0{fill:var(--panel)}.sq1{fill:var(--exp)}.qn{fill:var(--ink)}.qn.bad{fill:var(--red)}.qmv{stroke:var(--amber);stroke-width:4;fill:none}</style>
+<section class="band" id="c-local" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">3.8 Iterative (local) search: min-conflicts</h3>
+<div class="grid2"><div>
+<p>Hill-climbing and simulated annealing work with <b>complete</b> states. To apply them to CSPs: allow states with unsatisfied constraints; operators <b>reassign</b> variable values.</p>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Min-conflicts</dfn>: variable selection = randomly pick any conflicted variable; value selection = the value that <b>violates the fewest constraints</b>. I.e. hill-climb with<span class="f">h(n) = total number of violated constraints</span></div>
+<p><b>4-Queens:</b> 4 queens in 4 columns (4⁴ = 256 states); operator = move a queen in its column; goal = no attacks; h = number of attacks (slide: h = 5 → 2 → 0).</p>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Key result</span>From a random start, min-conflicts solves n-queens in almost constant time for arbitrary n with high probability (n = 10,000,000). Same for random CSPs, <b>except near the critical ratio</b><span class="f">R = number of constraints / number of variables</span></div></div>
+<div class="qb"><div class="ctl"><label class="lab">n <select id="qn"><option>4</option><option selected>8</option><option>12</option><option>20</option></select></label><button class="btn pri" id="q-step">Step</button><button class="btn" id="q-play">Play</button><button class="btn" id="q-reset">New random start</button></div>
+<svg id="qSvg" role="img" aria-label="N-queens board"></svg><div class="msg" id="qMsg" style="margin-top:10px"></div>
+<svg id="crit" viewBox="0 0 440 150" role="img" aria-label="Critical ratio sketch" style="margin-top:14px;background:var(--bg);border-radius:12px"></svg><p class="sm mut" style="margin:.3em 0 0">Shape sketch of the slide's chart, not measured data.</p></div></div>
+<div class="qc" data-set="c7"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="c-key"><div class="wrap"><h3 style="margin-top:0">Part III key facts: definitions, theorems, formulas</h3><div class="keyg" id="kC"></div></div></section>
+<section class="band" id="c-gloss" style="background:var(--panel)"><div class="wrap"><h3 style="margin-top:0">Part III glossary and flashcards</h3><div class="fc" data-deck="C"></div></div></section>
+<section class="band quiz" id="c-quiz"><div class="wrap"><h3 style="margin-top:0">Part III quiz</h3><div data-quiz="C"></div>
+<div class="box tip"><span class="tg tip">To remember it longer</span>Retake each part's quiz tomorrow using <b>Retry missed only</b>, then again in three days. Flashcards marked "Again" come back sooner. Retrieval with spacing beats re-reading.</div>
+<p class="sm mut">Built from the CS 5804 decks: Search, Informed Search, Constraint Satisfaction Problems (Chapter 5).</p></div></section>
+</div>
+</main></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* side menu */
+$('#mb').onclick=()=>{const o=$('#side').classList.toggle('open');$('#mb').setAttribute('aria-expanded',o)};
+$$('.side a').forEach(a=>a.addEventListener('click',()=>{$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false)}));
+const links=new Map();$$('.side a').forEach(a=>{const k=a.getAttribute('href').slice(1);if(!links.has(k))links.set(k,a)});
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){$$('.side a.on').forEach(x=>x.classList.remove('on'));const a=links.get(e.target.id);if(a){a.classList.add('on');const sd=$('#side');if(matchMedia('(min-width:901px)').matches&&(a.offsetTop<sd.scrollTop+40||a.offsetTop>sd.scrollTop+sd.clientHeight-60))sd.scrollTop=a.offsetTop-sd.clientHeight/3}}},{rootMargin:'-20% 0px -70% 0px'});
+links.forEach((a,id)=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+
+/* generic player with predict mode */
+function player(p,make,render,ms,ask,onAsk){let g,t=null,pend=null,sc=[0,0];const pb=$('#'+p+'-play'),pr=$('#'+p+'-pred');
+ const stop=()=>{clearInterval(t);t=null;pb.textContent='Play'};
+ const adv=()=>{const r=g.next();if(r.done){stop();return false}render(r.value);return true};
+ const reset=()=>{stop();pend=null;g=make();render(null)};
+ $('#'+p+'-step').onclick=()=>{stop();if(pend)return;if(pr&&pr.checked&&ask){const r=g.next();if(r.done)return;const a=ask(r.value);if(a!=null){pend=r.value;onAsk(true,sc);return}render(r.value)}else adv()};
+ pb.onclick=()=>{if(t){stop();return}if(pend)return;if(!adv())return;pb.textContent='Pause';t=setInterval(()=>{if(!adv())stop()},ms)};
+ $('#'+p+'-reset').onclick=reset;if(pr)pr.onchange=()=>{sc=[0,0];reset()};reset();
+ return{reset,pending:()=>pend,guess(id){if(!pend)return null;const ok=ask(pend)===id;sc[1]++;if(ok)sc[0]++;const v=pend;pend=null;return{ok,ans:ask(v),sc,v}}}}
+class Heap{constructor(c){this.a=[];this.c=c}get size(){return this.a.length}
+ push(x){const a=this.a;a.push(x);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(this.c(a[i],a[p])<0){[a[i],a[p]]=[a[p],a[i]];i=p}else break}}
+ pop(){const a=this.a,t=a[0],l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let m=i,L=2*i+1,R=L+1;if(L<a.length&&this.c(a[L],a[m])<0)m=L;if(R<a.length&&this.c(a[R],a[m])<0)m=R;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m}}return t}}
+const lg=x=>Math.log10(x);
+function fmtL(L){if(!isFinite(L))return '∞';if(L<6)return Math.round(10**L).toLocaleString();const e=Math.floor(L);return (10**(L-e)).toFixed(2)+'×10^'+e}
+function fmtT(L){const s=L-7;if(s<0)return (10**s*1000).toFixed(s<-3?3:1)+' ms';const v=10**s;if(s<1.78)return v.toFixed(1)+' s';if(v<3600)return (v/60).toFixed(1)+' min';if(v<86400)return (v/3600).toFixed(1)+' h';if(v<3.15e7)return (v/86400).toFixed(1)+' days';const y=s-7.498;return y<6?Math.round(10**y).toLocaleString()+' years':fmtL(y)+' years'}
+
+/* ---------- hero race ---------- */
+const GW=36,GH=18;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function nb(i){const x=i%GW,y=(i/GW)|0,o=[];if(x>0)o.push(i-1);if(x<GW-1)o.push(i+1);if(y>0)o.push(i-GW);if(y<GH-1)o.push(i+GW);return o}
+function solve(w,s,g,astar){const md=i=>Math.abs(i%GW-g%GW)+Math.abs(((i/GW)|0)-((g/GW)|0));const par=new Int32Array(w.length).fill(-1),gc=new Float64Array(w.length).fill(1e9),cl=new Uint8Array(w.length),order=[];
+ if(!astar){let q=[s],h=0;par[s]=s;while(h<q.length){const c=q[h++];order.push(c);if(c===g)break;for(const n of nb(c))if(!w[n]&&par[n]<0){par[n]=c;q.push(n)}}}
+ else{const H=new Heap((a,b)=>a.f-b.f||b.g-a.g);gc[s]=0;H.push({i:s,g:0,f:md(s)});par[s]=s;while(H.size){const c=H.pop();if(cl[c.i])continue;cl[c.i]=1;order.push(c.i);if(c.i===g)break;for(const n of nb(c.i)){if(w[n])continue;const ng=c.g+1;if(ng<gc[n]){gc[n]=ng;par[n]=c.i;H.push({i:n,g:ng,f:ng+md(n)})}}}}
+ let path=null;if(par[g]>=0){path=[];for(let c=g;c!==s;c=par[c])path.push(c);path.push(s)}return{order,path}}
+function maze(){for(;;){const w=new Uint8Array(GW*GH);for(let i=0;i<w.length;i++)w[i]=rnd()<.2?1:0;
+ for(let x=12;x<GW-6;x+=12){const gap=Math.floor(rnd()*GH);for(let y=0;y<GH;y++)if(Math.abs(y-gap)>2&&rnd()<.85)w[y*GW+x]=1}
+ const s=(GH>>1)*GW+1,g=(GH>>1)*GW+GW-2;w[s]=w[g]=0;const r=solve(w,s,g,false);if(r.path&&solve(w,s,g,true).order.length<.55*r.order.length)return{w,s,g}}}
+const cvB=$('#hB'),cvA=$('#hA');let M,RB,RA,k=0,timer;
+function draw(cv,R,n,done){const dpr=devicePixelRatio||1,W=Math.max(10,cv.clientWidth*dpr);if(cv.width!==Math.round(W)){cv.width=Math.round(W);cv.height=Math.round(W/2)}const x=cv.getContext('2d'),cs=cv.width/GW,ch=cv.height/GH;
+ x.fillStyle='#0a1428';x.fillRect(0,0,cv.width,cv.height);const ex=new Set(R.order.slice(0,n));
+ for(let i=0;i<GW*GH;i++){const c=M.w[i]?'#46546f':ex.has(i)?'#3157c0':null;if(c){x.fillStyle=c;x.fillRect((i%GW)*cs+.5,((i/GW)|0)*ch+.5,cs-1,ch-1)}}
+ if(!done){const last=R.order[Math.min(n,R.order.length)-1];if(last!=null)for(const m of nb(last))if(!M.w[m]&&!ex.has(m)){x.fillStyle='#7b9bff';x.fillRect((m%GW)*cs+.5,((m/GW)|0)*ch+.5,cs-1,ch-1)}}
+ if(done&&R.path){x.fillStyle='#ff6b6e';for(const i of R.path)x.fillRect((i%GW)*cs+cs*.2,((i/GW)|0)*ch+ch*.2,cs*.6,ch*.6)}
+ x.fillStyle='#4cc98a';for(const i of [M.s,M.g])x.fillRect((i%GW)*cs,((i/GW)|0)*ch,cs,ch)}
+function race(){M=maze();RB=solve(M.w,M.s,M.g,false);RA=solve(M.w,M.s,M.g,true);k=0;clearInterval(timer);
+ if(reduce){draw(cvB,RB,1e9,true);draw(cvA,RA,1e9,true);$('#cB').textContent=RB.order.length+' expanded';$('#cA').textContent=RA.order.length+' expanded';return}
+ timer=setInterval(()=>{k+=3;const dB=k>=RB.order.length,dA=k>=RA.order.length;draw(cvB,RB,k,dB);draw(cvA,RA,k,dA);
+  $('#cB').textContent=Math.min(k,RB.order.length)+' expanded';$('#cA').textContent=Math.min(k,RA.order.length)+' expanded';
+  if(dB&&dA){clearInterval(timer);setTimeout(race,2600)}},40)}
+race();
+
+/* ---------- uninformed tree ---------- */
+const T={A:['B','C','D'],B:['E','F'],C:['G','H','I'],D:['J'],E:['K','L'],F:['M'],G:['N','O'],I:['P','Q'],J:['R','S'],L:['T'],M:['U','V'],O:['W'],Q:['X'],S:['Y']};
+const CO={B:1,C:4,D:2,E:3,F:1,G:2,H:5,I:1,J:6,K:2,L:1,M:4,N:1,O:3,P:2,Q:2,R:1,S:1,T:2,U:1,V:3,W:1,X:4,Y:1};
+const PAR={},POS={};let lx=0;(function lay(id,d){const k=T[id]||[];k.forEach(c=>{PAR[c]=id;lay(c,d+1)});POS[id]={x:k.length?(POS[k[0]].x+POS[k[k.length-1]].x)/2:lx++,d}})('A',0);
+$('#uSvg').setAttribute('viewBox',`0 0 ${lx*58+20} 290`);const ux=id=>30+POS[id].x*58,uy=id=>28+POS[id].d*60;
+let goals=new Set(['H','U']);const DG=new Set(['H','U']);
+const DESC={bfs:'<b>FIFO queue.</b> Shallowest first, layer by layer. Finds the shallowest goal: optimal only if every step costs 1.',ucs:'<b>Priority queue on g(n).</b> Cheapest path so far first. Finds the least-cost goal; same as BFS if all costs are equal.',dfs:'<b>LIFO stack.</b> Dives down the leftmost branch. Memory O(bm); not optimal; not complete on infinite or looping spaces.',dls:'<b>DFS with depth limit l.</b> Nodes at depth l get no successors; returns cutoff if it stopped at the limit.',ids:'<b>DLS with l = 0, 1, 2, …</b> Re-explores shallow levels each round: cheap, because most nodes are at the bottom.'};
+function* uninf(alg,lim,G){const st={exp:[],gen:1,maxF:1,tot:0,iter:null,all:[]};
+ const mk=(id,p)=>({id,p,g:p?p.g+CO[id]:0,d:p?p.d+1:0});
+ const snap=(cur,F,msg,found)=>({cur,F:F.slice(),exp:st.exp.slice(),all:st.all.slice(),maxF:st.maxF,tot:st.tot,iter:st.iter,msg,found});
+ function* run(L){let F=[mk('A',null)],cut=false;st.exp=[];
+  while(F.length){let n;if(alg==='bfs')n=F.shift();else if(alg==='ucs'){let b=0;F.forEach((x,i)=>{if(x.g<F[b].g)b=i});n=F.splice(b,1)[0]}else n=F.pop();
+   st.exp.push(n.id);st.all.push(n.id);st.tot++;
+   if(G.has(n.id)){yield snap(n,F,`Removed <b>${n.id}</b>: goal test passes. Done.`,n);return 'found'}
+   const kids=T[n.id]||[];
+   if(L!=null&&n.d>=L){if(kids.length)cut=true;yield snap(n,F,`Removed <b>${n.id}</b> at depth ${n.d} = limit: no successors (cutoff).`);continue}
+   const ch=kids.map(c=>mk(c,n));if(alg==='bfs'||alg==='ucs')F.push(...ch);else F.push(...ch.slice().reverse());
+   st.maxF=Math.max(st.maxF,F.length);
+   yield snap(n,F,`Removed <b>${n.id}</b>${alg==='ucs'?' (g = '+n.g+')':''}, not a goal. ${ch.length?'Expanded → '+ch.map(c=>c.id).join(', '):'Leaf, no children.'}`)}
+  return cut?'cutoff':'failure'}
+ if(alg==='ids'){for(let L=0;L<8;L++){st.iter=L;yield snap(null,[mk('A',null)],`New iteration: depth limit l = ${L}. Start again from A.`);const r=yield* run(L);if(r!=='cutoff'){if(r==='failure')yield snap(null,[],'No goal anywhere: failure.');return}}}
+ else{const r=yield* run(alg==='dls'?lim:null);if(r!=='found')yield snap(null,[],r==='cutoff'?`Fringe empty: <b>cutoff</b> (a goal might exist deeper than l = ${lim}).`:'Fringe empty: <b>failure</b>.')}}
+function runAll(alg,lim){let last;for(const s of uninf(alg,lim,DG))last=s;return last}
+let uMark=null;
+function renderU(s){const alg=$('#uAlg').value,exp=new Set(s?s.exp:[]),fr=new Set(s?s.F.map(n=>n.id):['A']),cur=s&&s.cur?s.cur.id:null,path=new Set();
+ if(s&&s.found)for(let n=s.found;n;n=n.p)path.add(n.id);
+ let h='';for(const c in PAR){const p=PAR[c],on=path.has(c)&&path.has(p);h+=`<line class="e${on?' on':''}" x1="${ux(p)}" y1="${uy(p)}" x2="${ux(c)}" y2="${uy(c)}"/><text class="w" x="${(ux(p)+ux(c))/2+(ux(c)<ux(p)?-7:7)}" y="${(uy(p)+uy(c))/2+2}">${CO[c]}</text>`}
+ for(const id in POS){const cl=['n',exp.has(id)?'exp':'',fr.has(id)&&!exp.has(id)?'fr':'',id===cur?'cur':'',goals.has(id)?'goal':'',uMark&&uMark[0]===id?uMark[1]:''].join(' ');h+=`<g class="${cl}" data-id="${id}" tabindex="0" role="button" aria-label="node ${id}"><circle cx="${ux(id)}" cy="${uy(id)}" r="16"/><text x="${ux(id)}" y="${uy(id)}">${id}</text></g>`}
+ $('#uSvg').innerHTML=h;
+ let F=s?s.F.slice():[{id:'A',g:0}];if(alg==='ucs')F.sort((a,b)=>a.g-b.g);else if(alg!=='bfs')F.reverse();
+ $('#uFrLab').textContent=alg==='bfs'?'Fringe (queue: front first)':alg==='ucs'?'Fringe (priority queue: cheapest g first)':'Fringe (stack: top first)';
+ $('#uFr').innerHTML=F.length?F.map((n,i)=>`<span class="chip${i?'':' first'}">${n.id}${alg==='ucs'?'·'+n.g:''}</span>`).join(''):'<span class="mut sm">empty</span>';
+ const um=$('#uMsg');um.classList.remove('ask');if(s)um.dataset.last=s.msg;if(!uMark)$('#uMsg').innerHTML=s?s.msg:'Fringe starts with the root A. Goals: '+[...goals].join(', ')+'. Press Step.';
+ let res='';if(s&&s.found){const p=[...path].reverse();res=`<span>path <b>${p.join('→')}</b></span><span>cost <b>${s.found.g}</b></span><span>depth <b>${s.found.d}</b></span>`}
+ $('#uStats').innerHTML=s?`<span>expanded <b>${s.tot}</b></span><span>max fringe <b>${s.maxF}</b></span>${s.iter!=null?`<span>limit l <b>${s.iter}</b></span>`:''}${res}`:'';
+ $('#uDesc').innerHTML=DESC[alg];$('#uLimW').style.display=alg==='dls'?'':'none'}
+const askMsg=(el,txt,sc)=>{el.classList.add('ask');el.innerHTML=txt+(sc[1]?` <span class="mut">Score ${sc[0]}/${sc[1]}</span>`:'')};
+const UP=player('u',()=>uninf($('#uAlg').value,+$('#uLim').value,goals),renderU,600,s=>s.cur?s.cur.id:null,(a,sc)=>askMsg($('#uMsg'),'<b>Predict:</b> click the node that will be removed from the fringe next.',sc));
+$('#uAlg').onchange=$('#uLim').onchange=()=>UP.reset();
+const tog=e=>{const g=e.target.closest('[data-id]');if(!g)return;const id=g.dataset.id;
+ if(UP.pending()){const r=UP.guess(id);uMark=[id,r.ok?'ok':'no'];renderU(r.v);uMark=null;const m=$('#uMsg');m.innerHTML=(r.ok?'<b style="color:var(--green)">Correct!</b> ':`<b style="color:var(--red)">Not quite</b>: it was <b>${r.ans}</b>. `)+m.dataset.last+` <span class="mut">Score ${r.sc[0]}/${r.sc[1]}</span>`;return}
+ goals.has(id)?goals.delete(id):goals.add(id);UP.reset()};
+$('#uSvg').addEventListener('click',tog);$('#uSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
+
+function counts(){const b=Math.max(2,+$('#cb').value||2),d=Math.max(1,+$('#cd').value||1),m=Math.max(1,+$('#cm').value||1),l=Math.max(0,+$('#cl').value||0);
+ let ids=0;for(let i=0;i<=d;i++)ids+=(d+1-i)*b**i;let bfs=0;for(let i=1;i<=d;i++)bfs+=b**i;bfs+=b*(b**d-1);
+ const R=[['BFS time b^(d+1)',lg(bfs)],['IDS time b^d',lg(ids)],['DFS time b^m',m*lg(b)],['DLS time b^l',l*lg(b)],['BFS memory b^(d+1)',(d+1)*lg(b)],['DFS memory b·m',lg(b*m)],['IDS memory b·d',lg(b*d)]];
+ const mx=Math.max(...R.map(r=>r[1]),1);$('#cnt').innerHTML='<div class="calc">'+R.map(([n,L])=>`<div class="row"><span>${n}</span><div class="bar" style="width:${Math.max(1,L/mx*100)}%"></div><span class="v">${fmtL(L)}</span></div>`).join('')+'</div>'}
+['cb','cd','cm','cl'].forEach(i=>$('#'+i).oninput=counts);counts();
+
+function dup(){const d=+$('#dupD').value,L='ABCDEFG';let a='',ed='';for(let i=0;i<=d;i++){const y=25+i*(250/d);a+=`<g class="n"><circle cx="80" cy="${y}" r="13"/><text x="80" y="${y}">${L[i]}</text></g>`;if(i<d){const y2=25+(i+1)*(250/d);ed+=`<path class="e" fill="none" d="M70 ${y+10} Q40 ${(y+y2)/2} 70 ${y2-10}"/><path class="e" fill="none" d="M90 ${y+10} Q120 ${(y+y2)/2} 90 ${y2-10}"/>`}}
+ $('#dupS1').innerHTML=ed+a;let t='';const lay=(x0,x1,dep)=>{const x=(x0+x1)/2,y=20+dep*(260/d);if(dep<d){const m=(x0+x1)/2;[[x0,m],[m,x1]].forEach(([p,q])=>{t+=`<line class="e" x1="${x}" y1="${y}" x2="${(p+q)/2}" y2="${20+(dep+1)*(260/d)}"/>`;lay(p,q,dep+1)})}t+=`<circle cx="${x}" cy="${y}" r="${Math.max(3,9-dep)}" fill="var(--blue)"/>`;if(d<5)t+=`<text x="${x+12}" y="${y+4}" font-size="12" fill="var(--ink)">${L[dep]}</text>`};
+ lay(10,630,0);$('#dupS2').innerHTML=t;$('#dupT').innerHTML=`<span>states <b>${d+1}</b></span><span>tree leaves <b>${2**d}</b></span><span>tree nodes <b>${2**(d+1)-1}</b></span>`}
+$('#dupD').oninput=dup;dup();
+
+/* ---------- A* ---------- */
+const AP={A:[40,170],B:[150,110],C:[160,225],D:[260,40],E:[275,130],F:[285,215],G:[240,275],H:[345,270],I:[300,322]};
+const AE=[['A','B',2],['A','C',1],['B','D',1],['B','C',7],['B','E',3],['D','E',1],['E','F',2],['C','F',8],['F','G',1],['F','H',3],['G','H',5],['G','I',5],['H','I',1]];
+const ADJ={};for(const k in AP)ADJ[k]=[];AE.forEach(([a,b,w])=>{ADJ[a].push([b,w]);ADJ[b].push([a,w])});
+const HS={};{const dist={},H=new Heap((a,b)=>a.g-b.g);H.push({i:'I',g:0});while(H.size){const c=H.pop();if(c.i in dist)continue;dist[c.i]=c.g;ADJ[c.i].forEach(([n,w])=>{if(!(n in dist))H.push({i:n,g:c.g+w})})}Object.assign(HS,dist)}
+const hOf=(m,id)=>m==='zero'?0:m==='half'?HS[id]/2:m==='bad'&&id==='D'?15:HS[id];
+function* astar(m){const fOf=n=>m==='greedy'?n.h:n.g+n.h;let k=0;const mk=(id,g,p)=>({id,g,h:hOf(m,id),p,o:k++});let open=[mk('A',0,null)],closed=new Set(),ex=0;
+ const snap=(cur,msg,found)=>({cur,open:open.slice().sort((a,b)=>fOf(a)-fOf(b)||a.o-b.o),closed:new Set(closed),msg,found,ex,fOf});
+ while(open.length){open.sort((a,b)=>fOf(a)-fOf(b)||a.o-b.o);const n=open.shift();
+  if(closed.has(n.id)){yield snap(n,`Popped ${n.id} (g ${n.g}), already closed: skip.`);continue}
+  if(n.id==='I'){ex++;yield snap(n,`Popped <b>I</b> with f = ${fOf(n)}: goal. Path cost <b>${n.g}</b> ${n.g===10?'(optimal)':'(<b>not optimal</b>, best is 10)'}.`,n);return}
+  closed.add(n.id);ex++;const add=ADJ[n.id].filter(([x])=>!closed.has(x)).map(([x,w])=>mk(x,n.g+w,n));open.push(...add);
+  yield snap(n,`Expand <b>${n.id}</b> (g ${n.g}, h ${n.h}, f ${fOf(n)}) → add ${add.map(a=>a.id+' f='+fOf(a)).join(', ')||'nothing new'}.`)}
+ yield snap(null,'Fringe empty: failure.')}
+let aMark=null;
+function renderA(s){const m=$('#aMode').value;const onE=(a,b)=>{if(!s||!s.found)return false;for(let n=s.found;n&&n.p;n=n.p)if((n.id===a&&n.p.id===b)||(n.id===b&&n.p.id===a))return true;return false};
+ let h='';AE.forEach(([a,b,w])=>{const[x1,y1]=AP[a],[x2,y2]=AP[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);h+=`<line class="e2${onE(a,b)?' on':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text class="w" style="font-size:13px;font-weight:600" x="${(x1+x2)/2-dy/L*11}" y="${(y1+y2)/2+dx/L*11+4}">${w}</text>`});
+ const fr=new Set(s?s.open.map(n=>n.id):['A']),cl=s?s.closed:new Set(),cur=s&&s.cur?s.cur.id:null;
+ for(const id in AP){const[x,y]=AP[id];const c=['n',cl.has(id)||(s&&s.found&&id==='I')?'exp':'',fr.has(id)?'fr':'',cur===id?'cur':'',id==='I'?'goal':'',aMark&&aMark[0]===id?aMark[1]:''].join(' ');
+  h+=`<g class="${c}" data-id="${id}" tabindex="0" role="button" aria-label="node ${id}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y}">${id}</text></g><text class="hv" x="${x}" y="${y-23}">h ${+hOf(m,id).toFixed(1)}</text>`}
+ $('#aSvg').innerHTML=h;const fOf=s?s.fOf:(n=>m==='greedy'?n.h:n.g+n.h);const op=s?s.open:[{id:'A',g:0,h:hOf(m,'A')}];
+ $('#aTbl').innerHTML='<tr><th>node</th><th>g</th><th>h</th><th>f</th><th>path</th></tr>'+(op.length?op.map(n=>{let p=[];for(let q=n;q;q=q.p)p.unshift(q.id);return `<tr><td><b>${n.id}</b></td><td>${n.g}</td><td>${+n.h.toFixed(1)}</td><td><b>${+fOf(n).toFixed(1)}</b></td><td>${p.join('')}</td></tr>`}).join(''):'<tr><td colspan="5" class="mut">empty</td></tr>');
+ const mm=$('#aMsg');mm.classList.remove('ask');if(s)mm.dataset.last=s.msg;if(!aMark)mm.innerHTML=s?s.msg:(m==='greedy'?'Greedy scores by h only.':'A* scores by f = g + h.')+' Press Step.';
+ $('#aStats').innerHTML=s?`<span>expanded <b>${s.ex}</b></span><span>closed <b>${[...s.closed].join(' ')||'–'}</b></span>`:''}
+const AP2=player('a',()=>astar($('#aMode').value),renderA,800,s=>s.cur?s.cur.id:null,(a,sc)=>askMsg($('#aMsg'),'<b>Predict:</b> click the node A* pops next (lowest f; ties go to the earlier one).',sc));
+$('#aMode').onchange=()=>AP2.reset();
+$('#aSvg').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(!g||!AP2.pending())return;const id=g.dataset.id;const r=AP2.guess(id);aMark=[id,r.ok?'ok':'no'];renderA(r.v);aMark=null;const m=$('#aMsg');m.innerHTML=(r.ok?'<b style="color:var(--green)">Correct!</b> ':`<b style="color:var(--red)">Not quite</b>: it was <b>${r.ans}</b>. `)+m.dataset.last+` <span class="mut">Score ${r.sc[0]}/${r.sc[1]}</span>`});
+
+/* ---------- 8-puzzle ---------- */
+const GOAL=[1,2,3,4,5,6,7,8,0],START=[7,2,4,5,0,6,8,3,1];let PZ=START.slice();
+const gp=t=>GOAL.indexOf(t),man=(s,i)=>Math.abs(i%3-gp(s[i])%3)+Math.abs(((i/3)|0)-((gp(s[i])/3)|0));
+const h1=s=>s.filter((t,i)=>t&&t!==GOAL[i]).length,h2=s=>s.reduce((a,t,i)=>a+(t?man(s,i):0),0);
+function h3(s0){const s=s0.slice();let c=0;for(let it=0;it<100;it++){const b=s.indexOf(0);if(b!==8){const q=s.indexOf(GOAL[b]);[s[b],s[q]]=[s[q],s[b]];c++}else{const q=s.findIndex((t,i)=>t&&t!==GOAL[i]);if(q<0)break;[s[b],s[q]]=[s[q],s[b]];c++}}return c}
+const hsC={};function hstar(s){const key=s.join('');if(key in hsC)return hsC[key];const H=new Heap((a,b)=>a.f-b.f),seen=new Set();H.push({s,g:0,f:h2(s)});let n=0;
+ while(H.size&&n<400000){const c=H.pop(),k=c.s.join('');if(seen.has(k))continue;seen.add(k);n++;if(k==='123456780')return hsC[key]=c.g;const b=c.s.indexOf(0);for(const d of [-3,3,-1,1]){const t=b+d;if(t<0||t>8||(d===1&&b%3===2)||(d===-1&&b%3===0))continue;const ns=c.s.slice();[ns[b],ns[t]]=[ns[t],ns[b]];if(!seen.has(ns.join('')))H.push({s:ns,g:c.g+1,f:c.g+1+h2(ns)})}}return hsC[key]=null}
+function rPZ(){$('#pz').innerHTML=PZ.map((t,i)=>t?`<button data-i="${i}" class="${t===GOAL[i]?'ok':''}" aria-label="tile ${t}">${t}<small>${man(PZ,i)}</small></button>`:'<button class="b" aria-label="blank" disabled></button>').join('');
+ const v=[['h₁ misplaced',h1(PZ)],['h₃ min swaps',h3(PZ)],['h₂ Manhattan',h2(PZ)],['h* true cost',hstar(PZ)]],mx=Math.max(...v.map(x=>x[1]||0),1);
+ $('#hbars').innerHTML='<div class="sm mut">This board: every admissible h ≤ h*</div>'+v.map(([n,x],i)=>`<div class="hb"><span>${n}</span><div style="width:${(x||0)/mx*100}%;background:${i===3?'var(--red)':'var(--blue)'}"></div><b>${x??'?'}</b></div>`).join('');rel()}
+$('#pzG').innerHTML=GOAL.map(t=>t?`<button style="width:34px;height:34px;font-size:15px" disabled>${t}</button>`:'<button class="b" style="width:34px;height:34px" disabled></button>').join('');
+$('#pz').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,z=PZ.indexOf(0);if(Math.abs(i%3-z%3)+Math.abs(((i/3)|0)-((z/3)|0))===1){[PZ[i],PZ[z]]=[PZ[z],PZ[i]];rPZ()}};
+$('#pzR').onclick=()=>{PZ=START.slice();rPZ()};
+$('#pzS').onclick=()=>{PZ=GOAL.slice();let last=-1;for(let k=0;k<40;k++){const z=PZ.indexOf(0),o=[];if(z>2)o.push(z-3);if(z<6)o.push(z+3);if(z%3)o.push(z-1);if(z%3<2)o.push(z+1);const c=o.filter(t=>t!==last),t=c[Math.floor(Math.random()*c.length)];[PZ[z],PZ[t]]=[PZ[t],PZ[z]];last=z}rPZ()};
+function rel(){const E=$('#rE').checked,A=$('#rA').checked,L=$('#rL').checked;let t;
+ if(E&&A&&L)t=`All rules kept: the real puzzle. Exact cost h* = <b>${hstar(PZ)}</b> (needs a full search).`;
+ else if(!E&&A&&L)t=`Relaxation 1: tiles may overlap, so each tile moves exactly its grid distance ⇒ <b>Manhattan h₂ = ${h2(PZ)}</b>.`;
+ else if(!E&&!A&&L)t=`Relaxation 2: a tile jumps straight to its goal square ⇒ <b>misplaced tiles h₁ = ${h1(PZ)}</b>.`;
+ else if(E&&!A&&L)t=`Relaxation 3: any tile may jump into the blank ⇒ <b>minimum swaps h₃ = ${h3(PZ)}</b>.`;
+ else if(!L&&!E&&!A)t='Relaxation 4: Move ← True. The relaxed problem is trivial, h ≈ 0: no guidance, A* behaves like UCS.';
+ else t='Without Location(t, a) the rule stops describing a real move; the slides drop Location only in Relaxation 4 (drop everything).';
+ $('#relMsg').innerHTML=t}
+['rE','rA','rL'].forEach(i=>$('#'+i).onchange=rel);rPZ();
+
+/* ---------- CSP ---------- */
+const VARS=['WA','NT','Q','NSW','V','SA','T'];const NB={WA:['NT','SA'],NT:['WA','SA','Q'],SA:['WA','NT','Q','NSW','V'],Q:['NT','SA','NSW'],NSW:['Q','SA','V'],V:['SA','NSW'],T:[]};
+const COLS=['red','green','blue'],CV={red:'var(--red)',green:'var(--green)',blue:'var(--blue)'};
+const POLY={WA:'20,110 60,70 150,40 150,250 40,262 15,190',NT:'150,40 175,20 240,25 240,140 150,140',SA:'150,140 240,140 240,165 260,165 260,282 225,268 195,245 150,250',Q:'240,25 275,10 305,80 370,140 378,180 260,180 260,165 240,165',NSW:'260,180 378,180 360,240 330,262 260,242',V:'260,242 330,262 312,286 260,282',T:'288,305 322,305 316,334 294,334'};
+const LBL={WA:[80,165],NT:[195,85],SA:[205,200],Q:[300,130],NSW:[318,215],V:[290,266],T:[305,322]};
+const GP={WA:[60,150],NT:[150,60],SA:[175,170],Q:[270,70],NSW:[300,170],V:[240,250],T:[350,260]};
+function cg(svg,skip){let h='';for(const a of VARS)for(const b of NB[a])if(a<b&&a!==skip&&b!==skip)h+=`<line class="e" style="stroke:var(--mut)" x1="${GP[a][0]}" y1="${GP[a][1]}" x2="${GP[b][0]}" y2="${GP[b][1]}"/>`;
+ for(const v of VARS){const[x,y]=GP[v];h+=v===skip?`<g><circle cx="${x}" cy="${y}" r="22" fill="var(--red)" opacity=".85"/><text x="${x}" y="${y+4}" text-anchor="middle" font-weight="700" fill="#fff" font-size="12">SA=?</text></g>`:`<g class="n"><circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y}">${v}</text></g>`}$(svg).innerHTML=h}
+cg('#ausG');cg('#cutG','SA');
+function* csp(o){const asg={},st={tries:0,bt:0};const D0={};VARS.forEach(v=>D0[v]=COLS.slice());let cur=D0;
+ const ord=o.sc?['WA','Q','V','NT','NSW','SA','T']:VARS,vo=o.sc?{WA:['red','green','blue'],Q:['green','red','blue'],V:['blue','red','green']}:{};
+ const legal=(v,D)=>D[v].filter(c=>NB[v].every(n=>asg[n]!==c)),deg=v=>NB[v].filter(n=>!(n in asg)).length;
+ const pick=D=>{const un=ord.filter(v=>!(v in asg));if(o.sc||(!o.mrv&&!o.deg))return[un[0],o.sc?'fixed scenario order':'fixed order WA, NT, Q, NSW, V, SA, T'];
+  un.sort((a,b)=>(o.mrv?legal(a,D).length-legal(b,D).length:0)||(o.deg?deg(b)-deg(a):0));const v=un[0];return[v,(o.mrv?`MRV: ${legal(v,D).length} legal value(s)`:'')+(o.deg?(o.mrv?', ':'')+`degree ${deg(v)}`:'')]};
+ const vals=(v,D)=>{let vs=D[v].slice();if(vo[v])vs=vo[v].filter(c=>vs.includes(c));if(o.lcv&&!o.sc){const cost=c=>NB[v].filter(n=>!(n in asg)).reduce((s,n)=>s+(legal(n,D).includes(c)?1:0),0);vs.sort((a,b)=>cost(a)-cost(b))}return vs};
+ const ev=(type,msg,v)=>({type,msg,v,asg:{...asg},D:JSON.parse(JSON.stringify(cur)),st:{...st}});
+ function ac3(D,q,log){while(q.length){const[x,y]=q.shift();let rm=false;D[x]=D[x].filter(a=>{const ok=D[y].some(b=>b!==a);if(!ok){rm=true;log.push(`${a} from ${x} (arc ${x}→${y})`)}return ok});if(rm){if(!D[x].length)return false;NB[x].forEach(k=>{if(k!==y)q.push([k,x])})}}return true}
+ function* rec(D){if(VARS.every(v=>v in asg)){yield ev('sol','Complete, consistent assignment: <b>solution found</b>.');return true}
+  const[v,why]=pick(D);yield ev('sel',`Select <b>${v}</b> (${why}). Values to try: ${vals(v,D).join(', ')||'none'}.`,v);
+  for(const c of vals(v,D)){st.tries++;const bad=NB[v].find(n=>asg[n]===c);if(bad){yield ev('con',`${v} = ${c} conflicts with ${bad} = ${c}. Skip.`,v);continue}
+   asg[v]=c;const D2=JSON.parse(JSON.stringify(D));D2[v]=[c];let ok=true;const log=[];
+   if(o.fc)for(const n of NB[v])if(!(n in asg)){if(D2[n].includes(c)){D2[n]=D2[n].filter(x=>x!==c);log.push(`${c} from ${n}`)}if(!D2[n].length)ok=false}
+   if(ok&&o.ac)ok=ac3(D2,NB[v].filter(n=>!(n in asg)).map(n=>[n,v]),log);
+   cur=D2;yield ev('asg',`Assign <b>${v} = ${c}</b>.${log.length?' Pruned: '+log.join('; ')+'.':''}${ok?'':' <b style="color:var(--red)">A domain is empty: fail early.</b>'}`,v);
+   if(ok&&(yield* rec(D2)))return true;delete asg[v];st.bt++;cur=D;yield ev('undo',`Undo ${v} = ${c} (backtrack).`,v)}
+  yield ev('fail',`No value works for ${v}: return failure to the level above.`,v);return false}
+ const r=yield* rec(D0);if(!r)yield ev('fail','No solution.')}
+let cMark=null;
+function renderC(s){const a=s?s.asg:{},D=s?s.D:Object.fromEntries(VARS.map(v=>[v,COLS]));let h='';
+ for(const v of VARS)h+=`<polygon class="rg${s&&s.v===v?' cur':''}${cMark&&cMark[0]===v?' '+cMark[1]:''}" data-v="${v}" points="${POLY[v]}" style="${a[v]?'fill:'+CV[a[v]]:''}"/>`;for(const v of VARS)h+=`<text class="rl" x="${LBL[v][0]}" y="${LBL[v][1]}" style="${a[v]?'fill:#fff':''}">${v}</text>`;$('#ausM').innerHTML=h;
+ $('#dTbl').innerHTML=VARS.map(v=>`<tr><td><b>${v}</b></td><td>${COLS.map(c=>{const inD=D[v].includes(c),ill=!a[v]&&inD&&NB[v].some(n=>a[n]===c);return `<span class="dot${inD?'':' off'}${ill?' ill':''}" style="background-color:${CV[c]}" title="${c}"></span>`}).join('')}</td><td class="sm">${a[v]||''}</td></tr>`).join('');
+ const m=$('#cMsg');m.classList.remove('ask');if(s)m.dataset.last=s.msg;if(!cMark)m.innerHTML=s?s.msg:'Empty assignment { }. Press Step.';
+ $('#cStats').innerHTML=s?`<span>values tried <b>${s.st.tries}</b></span><span>backtracks <b>${s.st.bt}</b></span>`:''}
+const opt=()=>({mrv:$('#oMrv').checked,deg:$('#oDeg').checked,lcv:$('#oLcv').checked,fc:$('#oFc').checked,ac:$('#oAc').checked,sc:$('#oSc').checked});
+const CP=player('c',()=>csp(opt()),renderC,800,s=>s.type==='sel'?s.v:null,(a,sc)=>askMsg($('#cMsg'),'<b>Predict:</b> click the region the algorithm will select next.',sc));
+['oMrv','oDeg','oLcv','oFc','oAc','oSc'].forEach(i=>$('#'+i).onchange=()=>CP.reset());
+$('#ausM').addEventListener('click',e=>{const g=e.target.closest('[data-v]');if(!g||!CP.pending())return;const r=CP.guess(g.dataset.v);cMark=[g.dataset.v,r.ok?'ok':'no'];renderC(r.v);cMark=null;const m=$('#cMsg');m.innerHTML=(r.ok?'<b style="color:var(--green)">Correct!</b> ':`<b style="color:var(--red)">Not quite</b>: it was <b>${r.ans}</b>. `)+m.dataset.last+` <span class="mut">Score ${r.sc[0]}/${r.sc[1]}</span>`});
+
+/* crypt */
+const crSols=[];for(let T2=1;T2<10;T2++)for(let W=0;W<10;W++)for(let O=0;O<10;O++){const two=100*T2+10*W+O,s=2*two;if(s<1000)continue;const F=(s/1000)|0,O2=((s/100)|0)%10,U=((s/10)|0)%10,R=s%10;if(O2===O&&new Set([T2,W,O,F,U,R]).size===6)crSols.push([two,s])}
+$('#crB').onclick=()=>{$('#crM').innerHTML=`<b>${crSols.length} solutions:</b> ${crSols.map(([a,s])=>`${a}+${a}=${s}`).join(', ')}. Check any: O + O = R + 10·X₁ in the units column.`};
+$('#crChk').onclick=()=>{const v=($('#crIn').value||'').trim();if(!/^\d{3}$/.test(v)){$('#crM').textContent='Type a 3-digit number for TWO, e.g. 734.';return}const two=+v,s=2*two,[T2,W,O]=v.split('').map(Number);
+ const why=[];if(!T2)why.push('T can\'t be 0');if(s<1000)why.push(`2·${two} = ${s} has no thousands digit, so F would be 0`);else{const ds=String(s).split('').map(Number);if(ds[1]!==O)why.push(`FOUR's 2nd digit is ${ds[1]}, but O = ${O}`);if(new Set([T2,W,O,...ds.filter((_,i)=>i!==1)]).size<6)why.push('letters must all be different (alldiff)')}
+ $('#crTxt').textContent=`${v} + ${v} = ${s}`;$('#crM').innerHTML=why.length?'<b style="color:var(--red)">Violates:</b> '+why.join('; ')+'.':'<b style="color:var(--green)">Valid!</b> Every constraint holds.'};
+
+/* tree CSP */
+const TP={B:'A',C:'B',D:'B',E:'D',F:'D'},TO=['A','B','C','D','E','F'],TX={A:[60,150],B:[170,150],C:[280,70],D:[280,220],E:[400,170],F:[400,265]};
+function* treeCsp(){const D={};TO.forEach(v=>D[v]=[1,2,3,4]);const A={};const sn=(m,hl)=>({D:JSON.parse(JSON.stringify(D)),A:{...A},m,hl});
+ yield sn('Order A B C D E F: each parent precedes its children. All domains {1,2,3,4}.');
+ for(let j=TO.length-1;j>=1;j--){const x=TO[j],p=TP[x],before=D[p].length;D[p]=D[p].filter(a=>D[x].some(b=>b>a));yield sn(`Backward j=${j+1}: RemoveInconsistent(${p}, ${x}). Keep ${p} values that have some ${x} &gt; them. ${before-D[p].length?'Removed '+(before-D[p].length)+' value(s).':'Nothing removed.'}`,[p,x])}
+ for(const x of TO){const p=TP[x];A[x]=D[x].find(v=>!p||v>A[p]);yield sn(`Forward: assign ${x} = ${A[x]}${p?` (consistent with ${p} = ${A[p]})`:''}. No backtracking needed.`,[x])}
+ yield sn('Solved in O(n d²): two linear passes, d² work per arc.')}
+function renderT(s){const D=s?s.D:Object.fromEntries(TO.map(v=>[v,[1,2,3,4]])),A=s?s.A:{},hl=new Set(s&&s.hl||[]);let h='';
+ for(const c in TP){const p=TP[c];h+=`<line class="e${hl.has(c)&&hl.has(p)?' on':''}" x1="${TX[p][0]}" y1="${TX[p][1]}" x2="${TX[c][0]}" y2="${TX[c][1]}"/>`}
+ for(const v of TO){const[x,y]=TX[v];h+=`<g class="n${hl.has(v)?' cur':''}${A[v]?' exp':''}"><circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y}">${A[v]?v+'='+A[v]:v}</text></g>`;
+  [1,2,3,4].forEach((k,i)=>{const on=D[v].includes(k);h+=`<rect x="${x-34+i*17}" y="${y+26}" width="15" height="17" rx="3" fill="${on?'var(--blue)':'none'}" stroke="var(--line)"/><text x="${x-26.5+i*17}" y="${y+38}" text-anchor="middle" font-size="11" fill="${on?'#fff':'var(--mut)'}" ${on?'':'text-decoration="line-through"'}>${k}</text>`})}
+ $('#tSvg').innerHTML=h;$('#tMsg').innerHTML=s?s.m:'Constraint on each edge: parent &lt; child. Press Step.'}
+player('t',treeCsp,renderT,1100);
+
+function kc(){const n=Math.max(1,+$('#kn').value||1),d=Math.max(2,+$('#kd').value||2),c=Math.min(n,Math.max(1,+$('#kc').value||1));let lf=0;for(let i=2;i<=n;i++)lf+=lg(i);
+ const R=[['Naive search n!·dⁿ',lf+n*lg(d)],['Backtracking dⁿ',n*lg(d)],['Subproblems (n/c)·dᶜ',lg(n/c)+c*lg(d)],['Cutset dᶜ·(n−c)·d²',c*lg(d)+lg(Math.max(1,n-c))+2*lg(d)],['Tree CSP n·d²',lg(n)+2*lg(d)]];
+ const mx=Math.max(...R.map(r=>r[1]),1);$('#kOut').innerHTML=R.map(([t,L])=>`<div class="row"><span>${t}</span><div class="bar" style="width:${Math.max(1,L/mx*100)}%"></div><span class="v">${fmtL(L)} · ${fmtT(L)}</span></div>`).join('')}
+['kn','kd','kc'].forEach(i=>$('#'+i).oninput=kc);kc();
+
+/* min-conflicts */
+let QN=8,Q=[],qs=0,qlast=-1;
+const att=(c,r)=>Q.reduce((s,rr,cc)=>s+(cc!==c&&(rr===r||Math.abs(rr-r)===Math.abs(cc-c))?1:0),0);
+const hq=()=>{let h=0;for(let a=0;a<QN;a++)for(let b=a+1;b<QN;b++)if(Q[a]===Q[b]||Math.abs(Q[a]-Q[b])===b-a)h++;return h};
+function qStep(){const bad=Q.map((r,c)=>att(c,r)?c:-1).filter(c=>c>=0);if(!bad.length)return false;const c=bad[Math.floor(Math.random()*bad.length)];
+ let best=1e9,o=[];for(let r=0;r<QN;r++){const k=att(c,r);if(k<best){best=k;o=[r]}else if(k===best)o.push(r)}Q[c]=o[Math.floor(Math.random()*o.length)];qs++;qlast=c;return true}
+function rQ(){const z=440/QN;let h='';for(let c=0;c<QN;c++)for(let r=0;r<QN;r++)h+=`<rect class="sq${(r+c)%2}" x="${c*z}" y="${r*z}" width="${z}" height="${z}"/>`;
+ Q.forEach((r,c)=>{h+=`<circle class="qn${att(c,r)?' bad':''}" cx="${c*z+z/2}" cy="${r*z+z/2}" r="${z*.32}"/>`;if(c===qlast)h+=`<rect class="qmv" x="${c*z+2}" y="2" width="${z-4}" height="436" rx="6"/>`});
+ const sv=$('#qSvg');sv.setAttribute('viewBox','0 0 440 440');sv.innerHTML=h;const H=hq();
+ $('#qMsg').innerHTML=`h = <b>${H}</b> attacking pairs · moves <b>${qs}</b> · ${H?'red = conflicted. Step: random conflicted column → its min-conflict row.':'<b style="color:var(--green)">h = 0: solved.</b>'}`}
+let qt=null;const qStop=()=>{clearInterval(qt);qt=null;$('#q-play').textContent='Play'};
+const qReset=()=>{qStop();QN=+$('#qn').value;Q=Array.from({length:QN},()=>Math.floor(Math.random()*QN));qs=0;qlast=-1;rQ()};
+$('#q-step').onclick=()=>{qStop();qStep();rQ()};$('#q-play').onclick=()=>{if(qt){qStop();return}$('#q-play').textContent='Pause';qt=setInterval(()=>{if(!qStep())qStop();rQ()},QN>12?120:350)};
+$('#q-reset').onclick=qReset;$('#qn').onchange=qReset;qReset();
+$('#crit').innerHTML=(()=>{let p='M30 120';for(let x=30;x<=420;x+=5){const y=120-90*Math.exp(-((x-230)**2)/(2*18**2))-4;p+=` L${x} ${y.toFixed(1)}`}
+ return `<line x1="30" y1="122" x2="420" y2="122" stroke="var(--mut)"/><line x1="30" y1="10" x2="30" y2="122" stroke="var(--mut)"/><path d="${p}" fill="none" stroke="var(--red)" stroke-width="3"/><line x1="230" y1="26" x2="230" y2="122" stroke="var(--amber)" stroke-dasharray="4 4"/><text x="238" y="34" font-size="12" fill="var(--amber)">critical ratio</text><text x="410" y="140" font-size="12" fill="var(--mut)" text-anchor="end">R = constraints / variables</text><text x="36" y="20" font-size="12" fill="var(--mut)">CPU time</text>`})();
+
+
+
+/* ---------- playable step-by-step animations ---------- */
+const ST={S:['A','B','C'],A:['D','E'],B:['F'],C:['G','H'],D:['I'],E:['J'],H:['K']};
+const SC={A:1,B:5,C:2,D:3,E:1,F:1,G:4,H:1,I:2,J:1,K:2};
+const SP={},SPar={};let slx=0;(function lay(id,d){const k=ST[id]||[];k.forEach(c=>{SPar[c]=id;lay(c,d+1)});SP[id]={x:k.length?(SP[k[0]].x+SP[k[k.length-1]].x)/2:slx++,d}})('S',0);
+const sx=id=>34+SP[id].x*78,sy=id=>26+SP[id].d*62;
+const LINES={bfs:{init:1,check:2,rem:3,goal:3,exp:4,empty:2},ucs:{init:1,check:2,rem:3,goal:3,exp:4,empty:2},dfs:{init:1,check:2,rem:3,goal:3,exp:4,empty:2,back:5},dls:{init:1,check:1,rem:1,goal:3,exp:1,empty:4,cut:2},ids:{init:2,check:2,rem:2,goal:3,exp:2,empty:3,cut:2}};
+function mkFrames(alg,G,lim){const out=[],Ln=LINES[alg];let o=0,F=[],exp=[],cur=null,added=[],found=null,iter=null,cut=[],out1=null;
+ const N=(id,p)=>({id,p,g:p?p.g+SC[id]:0,d:p?p.d+1:0,o:o++});
+ const ord=()=>{const a=F.slice();if(alg==='ucs')a.sort((x,y)=>x.g-y.g||x.o-y.o);else if(alg!=='bfs')a.reverse();return a};
+ const put=(line,msg)=>{out.push({line,msg,F:ord().map(n=>({id:n.id,g:n.g})),exp:exp.slice(),cur:cur&&cur.id,added:added.slice(),found,iter,cut:cut.slice(),out1});added=[];out1=null};
+ const pathOf=n=>{const p=[];for(let q=n;q;q=q.p)p.unshift(q.id);return p};
+ const fr=alg==='bfs'?'queue':alg==='ucs'?'priority queue':'stack';
+ function run(L,first){F=[N('S',null)];exp=[];cur=null;cut=[];added=['S'];let cutoff=false,last=null,loop=0;
+  if(alg==='ids')put(first?1:4,first?`Set <b>l = 0</b>. Run DLS from scratch: the ${fr} holds only the root S.`:`The last round returned <b>cutoff</b>, so set <b>l = ${L}</b> and start again from S. Nothing is remembered from earlier rounds.`);
+  else put(Ln.init,`Put the root <b>S</b> into the ${fr}${alg==='ucs'?' with g = 0':''}.${L!=null?` Depth limit l = ${L}.`:''}`);
+  for(;;){if(!F.length){cur=null;put(Ln.empty,alg==='dls'||alg==='ids'?(cutoff?`Fringe empty with no goal, but nodes were cut at the limit ⇒ return <b>cutoff</b>.`:`Fringe empty, nothing cut ⇒ <b>failure</b>.`):'Fringe empty ⇒ return <b>failure</b>.');return cutoff?'cutoff':'failure'}
+   if(loop++===0&&alg!=='dls'&&alg!=='ids')put(Ln.check,`Is the ${fr} empty? No, so keep going.`);
+   let n;if(alg==='bfs')n=F.shift();else if(alg==='ucs'){let b=0;F.forEach((x,i)=>{if(x.g<F[b].g||(x.g===F[b].g&&x.o<F[b].o))b=i});n=F.splice(b,1)[0]}else n=F.pop();
+   cur=n;exp.push(n.id);out1=n.id;
+   const how=alg==='bfs'?'from the <b>front</b>':alg==='ucs'?`with the <b>smallest g = ${n.g}</b>`:'from the <b>top</b>';
+   if(G.has(n.id)){found=pathOf(n);put(Ln.goal,`Remove <b>${n.id}</b> ${how}. Goal test: <b>yes!</b> Return path ${found.join(' → ')} (cost ${n.g}, depth ${n.d}).`);return 'found'}
+   const kids=ST[n.id]||[];
+   if(L!=null&&n.d>=L){if(kids.length){cutoff=true;cut.push(n.id)}put(Ln.cut||Ln.rem,`Remove <b>${n.id}</b>: not a goal. It is at depth ${n.d} = l, so it gets <b>no successors</b>${kids.length?' (cutoff noted)':''}.`);continue}
+   const back=alg==='dfs'&&last&&n.p&&n.p.id!==last;
+   put(back?Ln.back:Ln.rem,back?`Dead end below ${last}. The stack's top is now <b>${n.id}</b>, the nearest unexplored node: that is <b>backtracking</b>. Not a goal.`:`Remove <b>${n.id}</b> ${how}. Goal test: no.`);
+   const ch=kids.map(c=>N(c,n));if(alg==='bfs'||alg==='ucs')F.push(...ch);else F.push(...ch.slice().reverse());added=ch.map(c=>c.id);
+   put(Ln.exp,ch.length?`Expand <b>${n.id}</b>: ${alg==='bfs'?'append':alg==='ucs'?'insert':'push'} ${ch.map(c=>c.id+(alg==='ucs'?` (g = ${n.g}+${SC[c.id]} = ${c.g})`:'')).join(', ')}${alg==='dfs'||alg==='dls'||alg==='ids'?' (rightmost first, so the leftmost ends on top)':alg==='bfs'?' to the back':''}.`:`<b>${n.id}</b> is a leaf: nothing to add.`);last=n.id}}
+ if(alg==='ids'){for(let L=0;L<6;L++){iter=L;const r=run(L,L===0);if(r!=='cutoff'){if(r==='found'){const f=out[out.length-1];f.line=3;f.msg+=' Round result ≠ cutoff, so DFID stops.'}return out}}}
+ run(alg==='dls'?lim:null,true);return out}
+function renderAnim(box,f,fi,n,G,alg){const exp=new Set(f.exp),fr=new Set(f.F.map(x=>x.id)),ad=new Set(f.added),path=new Set(f.found||[]),cut=new Set(f.cut);let h='';
+ for(const c in SPar){const p=SPar[c],on=path.has(c)&&path.has(p);h+=`<line class="e${on?' on':''}${ad.has(c)?' add':''}" x1="${sx(p)}" y1="${sy(p)}" x2="${sx(c)}" y2="${sy(c)}"/><text class="w" x="${(sx(p)+sx(c))/2+(sx(c)<sx(p)?-8:8)}" y="${(sy(p)+sy(c))/2+2}">${SC[c]}</text>`}
+ for(const id in SP){const cl=['n',exp.has(id)?'exp':'',fr.has(id)?'fr':'',f.cur===id?'cur':'',G.has(id)?'goal':'',ad.has(id)?'add':'',cut.has(id)?'cut':''].join(' ');
+  h+=`<g class="${cl}" data-id="${id}" tabindex="0" role="button" aria-label="node ${id}"><circle cx="${sx(id)}" cy="${sy(id)}" r="16"/><text x="${sx(id)}" y="${sy(id)}">${id}</text></g>`}
+ box.querySelector('svg').innerHTML=h;
+ box.querySelector('.chips').innerHTML=(f.out1?`<span class="chip out" title="just removed">${f.out1} ✕</span>`:'')+(f.F.length?f.F.map((x,i)=>`<span class="chip${i?'':' first'}${ad.has(x.id)?' in':''}">${x.id}${alg==='ucs'?'·'+x.g:''}</span>`).join(''):'<span class="sm mut">empty</span>');
+ box.querySelector('.amsg').innerHTML=`<b style="color:var(--pc)">Step ${f.line}${f.iter!=null?` · round l = ${f.iter}`:''}.</b> ${f.msg}`;
+ box.querySelector('.prog div').style.width=(fi+1)/n*100+'%';box.querySelector('.fno').textContent=`Frame ${fi+1} / ${n}`;
+ box.closest('.sw').querySelectorAll('.steps li').forEach((li,i)=>li.classList.toggle('on',i===f.line-1))}
+$$('.anim').forEach(box=>{const alg=box.dataset.anim;let G=new Set(['G','J']),lim=2,fr=[],i=0,t=null;
+ const lbl={bfs:'Queue (front first)',ucs:'Priority queue (lowest g first)',dfs:'Stack (top first)',dls:'Stack (top first)',ids:'Stack (top first)'}[alg];
+ box.innerHTML=`<svg viewBox="0 0 400 230" role="img" aria-label="Animated search tree"></svg><div class="afr"><span class="lbl">${lbl}</span><div class="chips"></div></div><div class="msg amsg"></div><div class="prog"><div></div></div>
+ <div class="abar"><button class="btn" data-a="first" aria-label="Restart">⏮</button><button class="btn" data-a="prev" aria-label="Back one step">◀</button><button class="btn pri" data-a="play">▶ Play</button><button class="btn" data-a="next" aria-label="Forward one step">▶|</button><select data-a="spd" aria-label="Speed"><option value="2200">Slow</option><option value="1400" selected>Normal</option><option value="700">Fast</option></select>${alg==='dls'?'<label class="lab sm">l <input type="number" data-a="lim" value="2" min="0" max="3" style="width:64px"></label>':''}</div>
+ <div class="sm mut"><span class="fno"></span> · Goals: dashed green (click any node to toggle). Lit-up step on the left = the line being executed.</div>`;
+ const stop=()=>{clearInterval(t);t=null;box.querySelector('[data-a=play]').textContent='▶ Play'};
+ const show=()=>renderAnim(box,fr[i],i,fr.length,G,alg);
+ const build=()=>{stop();fr=mkFrames(alg,G,lim);i=0;show()};
+ const go=k=>{i=Math.max(0,Math.min(fr.length-1,k));show()};
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;if(a==='first'){stop();go(0)}else if(a==='prev'){stop();go(i-1)}else if(a==='next'){stop();go(i+1)}else if(a==='play'){if(t){stop();return}if(i>=fr.length-1)go(0);b.textContent='❚❚ Pause';t=setInterval(()=>{if(i>=fr.length-1){stop();return}go(i+1)},+box.querySelector('[data-a=spd]').value)}return}
+  const g=e.target.closest('[data-id]');if(g){const id=g.dataset.id;G.has(id)?G.delete(id):G.add(id);build()}});
+ box.addEventListener('change',e=>{if(e.target.dataset.a==='lim'){lim=Math.max(0,Math.min(3,+e.target.value||0));build()}if(e.target.dataset.a==='spd'&&t){stop()}});
+ box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(i+1)}else if(e.key==='ArrowLeft'){stop();go(i-1)}});
+ build()});
+
+/* ---------- 1.4 deep dive ---------- */
+function tri(b,D,cls,W){const lv=[];let h='',leaf=0;const pos={};
+ (function walk(p){if(p.length===D){pos[p]=[leaf++,p.length];return}const ks=[];for(let i=0;i<b;i++){walk(p+i);ks.push(p+i)}pos[p]=[(pos[ks[0]][0]+pos[ks[ks.length-1]][0])/2,p.length]})('');
+ const sx=W/(leaf),X=p=>sx/2+pos[p][0]*sx,Y=p=>18+pos[p][1]*44,r=Math.min(8,sx*.38);
+ for(const p in pos)if(p)h+=`<line x1="${X(p.slice(0,-1))}" y1="${Y(p.slice(0,-1))}" x2="${X(p)}" y2="${Y(p)}"/>`;
+ for(const p in pos)h+=`<circle class="${cls(p)}" cx="${X(p)}" cy="${Y(p)}" r="${r}"/>`;return{h,vb:`0 0 ${W} ${58+D*44}`}}
+function dfsCls(cur,lim){return p=>{if(lim!=null&&p.length>lim)return 'cut';if(p===cur)return 'cur';if(cur.startsWith(p))return 'done';if(p.startsWith(cur))return 'none';let k=0;while(p[k]===cur[k])k++;if(p[k]<cur[k])return 'gone';return p.length===k+1?'mem1':'none'}}
+function setMem(sel,t,cap){const s=$(sel);s.setAttribute('viewBox',t.vb);s.innerHTML=t.h+(cap?`<text x="8" y="${+t.vb.split(' ')[3]-6}" font-size="12" fill="var(--mut)">${cap}</text>`:'')}
+{const b=3;const t1=tri(b,3,p=>p.length===3?'mem1':'done',600);setMem('[data-mem=bfs]',t1,'in memory: 27 on fringe + 13 ancestors = 40');
+ const cnt=s=>(s.match(/class="(mem1|done|cur)"/g)||[]).length;
+ const t2=tri(b,3,dfsCls('100'),600);const wt=x=>(x.match(/class="mem1"/g)||[]).length;setMem('[data-mem=dfs]',t2,`in memory: ${wt(t2.h)} waiting + ${cnt(t2.h)-wt(t2.h)} on path = ${cnt(t2.h)}, vs 40 for BFS (bound O(bm))`);
+ const t3=tri(b,3,dfsCls('10',2),600);setMem('[data-mem=dls]',t3,`l = 2 · in memory: ${wt(t3.h)} waiting + ${cnt(t3.h)-wt(t3.h)} on path = ${cnt(t3.h)}`);
+ [0,1,2].forEach(l=>setMem(`[data-ids="${l}"]`,tri(3,2,p=>p.length<=l?'mem1':'none',200),`l = ${l}: ${[1,4,13][l]} generated`))}
+{let rows='<thead><tr><th>Depth d</th><th style="text-align:right">Nodes ≈ b^(d+1)</th><th style="text-align:right">Time</th><th style="text-align:right">Memory</th></tr></thead><tbody>';
+ const mem=n=>{const k=n*1e3;return k<1e6?(k/1e3).toFixed(0)+' KB':k<1e9?(k/1e6).toFixed(0)+' MB':k<1e12?(k/1e9).toFixed(0)+' GB':k<1e15?(k/1e12).toFixed(0)+' TB':(k/1e15).toFixed(0)+' PB'};
+ const tm=n=>{const s=n/1e6;return s<1?(s*1000).toFixed(0)+' ms':s<60?s.toFixed(0)+' s':s<3600?(s/60).toFixed(0)+' min':s<86400?(s/3600).toFixed(1)+' h':s<3.15e7?(s/86400).toFixed(1)+' days':(s/3.15e7).toFixed(0)+' years'};
+ for(const d of [2,4,6,8,10,12]){let n=0;for(let i=0;i<=d;i++)n+=10**i;n+=10*(10**d-1);rows+=`<tr><td>${d}</td><td style="text-align:right">${n.toLocaleString()}</td><td style="text-align:right">${tm(n)}</td><td style="text-align:right">${mem(n)}</td></tr>`}
+ $('#bfsTbl').innerHTML=rows+'</tbody>'}
+function drawTrace(pn){const P=$(`.spanel[data-p=${pn}]`),alg=pn,G=new Set((P.querySelector('.tg-in').value.toUpperCase().match(/[A-Y]/g)||[]).filter(x=>x in POS)),lim=P.querySelector('.tl-in')?+P.querySelector('.tl-in').value:null;
+ let r='<table><thead><tr><th>#</th><th>Removed</th><th>Depth</th><th>g</th><th>Fringe after (next out first)</th><th>What happened</th></tr></thead><tbody>',k=0;
+ for(const s of uninf(alg,lim,G)){if(!s.cur){r+=`<tr class="it"><td></td><td colspan="5">${s.msg}</td></tr>`;continue}k++;
+  let F=s.F.slice();if(alg==='ucs')F.sort((a,b)=>a.g-b.g);else if(alg!=='bfs')F.reverse();
+  const note=s.found?'<b>goal!</b> path '+(()=>{const p=[];for(let n=s.found;n;n=n.p)p.unshift(n.id);return p.join('→')+' cost '+s.found.g})():s.msg.replace(/^Removed <b>\w+<\/b>( \(g = \d+\))?,? ?/,'').replace(/<[^>]+>/g,'');
+  r+=`<tr class="${s.found?'gl':''}"><td>${k}</td><td><b>${s.cur.id}</b></td><td>${s.cur.d}</td><td>${s.cur.g}</td><td style="font-family:JetBrains Mono">${F.map(n=>n.id+(alg==='ucs'?'·'+n.g:'')).join(' ')||'∅'}</td><td>${note}</td></tr>`}
+ P.querySelector('.trace').innerHTML=r+'</tbody></table>'}
+['bfs','ucs','dfs','dls','ids'].forEach(pn=>{const P=$(`.spanel[data-p=${pn}]`);P.querySelectorAll('input').forEach(i=>i.oninput=()=>drawTrace(pn));const gb=P.querySelector('[data-goals]');if(gb)gb.onclick=()=>{P.querySelector('.tg-in').value=gb.dataset.goals;drawTrace(pn)};drawTrace(pn)});
+function openTab(t){$$('.stabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.spanel').forEach(p=>p.hidden=p.dataset.p!==t)}
+$('.stabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTab(b.dataset.t)});
+$('.stabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=$$('.stabs button'),i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),j=(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length;openTab(bs[j].dataset.t);bs[j].focus()});
+$$('[data-open]').forEach(a=>a.addEventListener('click',()=>openTab(a.dataset.open)));
+
+
+/* ---------- parking lab ---------- */
+const BOARDS={a6:[['R','h',2,1],['D','h',0,3],['B','v',1,3],['C','v',2,4]],v2:[['R','h',2,0],['A','v',1,2],['B','v',2,4],['C','h',0,2]]};
+const PKC={R:'var(--red)',D:'var(--amber)',B:'var(--blue)',C:'var(--green)',A:'var(--blue)'};
+let PKB=BOARDS.a6,pkS,pkSel=0,pkMoves=0;
+const pkCells=(c,p)=>c[1]==='h'?[[p[0],p[1]],[p[0],p[1]+1]]:[[p[0],p[1]],[p[0]+1,p[1]]];
+function pkMove(S,i,d){const c=PKB[i];if((c[1]==='h')!==(d==='L'||d==='R'))return null;const dr={U:-1,D:1,L:0,R:0}[d],dc={L:-1,R:1,U:0,D:0}[d];const np=[S[i][0]+dr,S[i][1]+dc];
+ for(const[r,cc]of pkCells(c,np)){if(r<0||r>5||cc<0||cc>5)return null;for(let j=0;j<PKB.length;j++)if(j!==i&&pkCells(PKB[j],S[j]).some(([a,b])=>a===r&&b===cc))return null}const T=S.map(x=>x.slice());T[i]=np;return T}
+const pkH1=S=>4-S[0][1],pkK=S=>{const e=S[0][1]+1,set=new Set();PKB.forEach((c,j)=>{if(j&&pkCells(c,S[j]).some(([r,cc])=>r===2&&cc>e))set.add(j)});return set.size},pkGoal=S=>S[0][1]+1===5;
+function pkStar(S0){const key=S=>S.map(p=>p.join(',')).join('|'),seen=new Set([key(S0)]);let q=[[S0,0]],h=0;while(h<q.length){const[S,g]=q[h++];if(pkGoal(S))return g;for(let i=0;i<PKB.length;i++)for(const d of 'LRUD'){const T=pkMove(S,i,d);if(T&&!seen.has(key(T))){seen.add(key(T));q.push([T,g+1])}}if(q.length>200000)break}return null}
+function pkDraw(){const z=50,o=10;let h='';for(let r=0;r<6;r++)for(let c=0;c<6;c++)h+=`<rect x="${o+c*z}" y="${o+r*z}" width="${z-2}" height="${z-2}" rx="4" fill="var(--panel)"/>`;
+ h+=`<path d="M312 ${o+2*z+24} l12 0 m-6 -6 l6 6 l-6 6" stroke="var(--red)" stroke-width="3" fill="none"/>`;
+ PKB.forEach((c,i)=>{const[r,cc]=pkS[i],w=c[1]==='h'?2*z-6:z-6,hh=c[1]==='h'?z-6:2*z-6;h+=`<g data-car="${i}"><rect class="car${i===pkSel?' sel':''}" x="${o+cc*z+2}" y="${o+r*z+2}" width="${w}" height="${hh}" rx="10" fill="${PKC[c[0]]}"/><text x="${o+cc*z+2+w/2}" y="${o+r*z+2+hh/2+6}" text-anchor="middle" font-weight="700" font-size="18" fill="#fff" pointer-events="none">${c[0]}</text></g>`});
+ for(let c=0;c<6;c++)h+=`<text x="${o+c*z+24}" y="${o+6*z+2}" font-size="11" text-anchor="middle" fill="var(--mut)" dy="-2"></text>`;
+ $('#pkSvg').innerHTML=h;const h1=pkH1(pkS),k=pkK(pkS),hs=pkStar(pkS);
+ $('#pkStats').innerHTML=`<span>h₁ <b>${h1}</b></span><span>h₂ <b>${h1+k}</b></span><span>h* <b>${hs??'?'}</b></span><span>moves made <b>${pkMoves}</b></span>`;
+ $('#pkMsg').innerHTML=pkGoal(pkS)?`<b style="color:var(--green)">R exits in ${pkMoves} moves.</b> ${pkMoves===pkStar(BOARDS[$('#pkSet').value].map(c=>[c[2],c[3]]))?'That is optimal!':'Can you do it in fewer?'}`:`Selected: <b>${PKB[pkSel][0]}</b> (${PKB[pkSel][1]==='h'?'horizontal: ← →':'vertical: ↑ ↓'}). h₁ ≤ h₂ ≤ h* on every board you reach.`;
+ $$('[data-mv]').forEach(b=>b.disabled=!pkMove(pkS,pkSel,b.dataset.mv)||pkGoal(pkS))}
+function pkReset(){PKB=BOARDS[$('#pkSet').value];pkS=PKB.map(c=>[c[2],c[3]]);pkSel=0;pkMoves=0;pkDraw()}
+$('#pkSvg').addEventListener('click',e=>{const g=e.target.closest('[data-car]');if(g){pkSel=+g.dataset.car;pkDraw()}});
+const pkGo=d=>{const T=pkMove(pkS,pkSel,d);if(T&&!pkGoal(pkS)){pkS=T;pkMoves++;pkDraw()}};
+$$('[data-mv]').forEach(b=>b.onclick=()=>pkGo(b.dataset.mv));
+$('#pkSvg').addEventListener('keydown',e=>{const m={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(m){e.preventDefault();pkGo(m)}});
+$('#pkReset').onclick=pkReset;$('#pkSet').onchange=pkReset;pkReset();
+
+/* ---------- AC triangle lab ---------- */
+const AV=['X','Y','Z'],AC3C=['R','G','B'],ACN={R:'var(--red)',G:'var(--green)',B:'var(--blue)'},ACP={X:[200,55],Y:[80,235],Z:[320,235]};
+let AD={X:new Set(['R','G']),Y:new Set(['R','G']),Z:new Set(['R','G'])};
+$('#acDm').innerHTML='<span></span>'+AC3C.map(c=>`<b style="color:${ACN[c]}">${c}</b>`).join('')+AV.map(v=>`<b>${v}</b>`+AC3C.map(c=>`<label><input type="checkbox" data-v="${v}" data-c="${c}"> ${c}</label>`).join('')).join('');
+const arcOk=(a,b)=>[...AD[a]].every(x=>[...AD[b]].some(y=>y!==x));
+function acDraw(log){$$('#acDm input').forEach(i=>i.checked=AD[i.dataset.v].has(i.dataset.c));
+ let h='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>';
+ const pairs=[['X','Y'],['Y','X'],['X','Z'],['Z','X'],['Y','Z'],['Z','Y']];
+ for(const[a,b]of pairs){const[x1,y1]=ACP[a],[x2,y2]=ACP[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L*7,ny=dx/L*7,ok=arcOk(a,b);
+  h+=`<line x1="${x1+dx/L*34+nx}" y1="${y1+dy/L*34+ny}" x2="${x2-dx/L*34+nx}" y2="${y2-dy/L*34+ny}" stroke="${ok?'var(--green)':'var(--red)'}" stroke-width="3" marker-end="url(#ah)"/>`}
+ for(const v of AV){const[x,y]=ACP[v];h+=`<circle cx="${x}" cy="${y}" r="30" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-weight="700" font-size="18" fill="var(--ink)">${v}</text>`;
+  [...AD[v]].forEach((c,i,a)=>h+=`<circle cx="${x-(a.length-1)*9+i*18}" cy="${y+44}" r="7" fill="${ACN[c]}"/>`)}
+ $('#acSvg').innerHTML=h;const sols=[];for(const x of AD.X)for(const y of AD.Y)for(const z of AD.Z)if(x!==y&&y!==z&&x!==z)sols.push(x+y+z);
+ const allOk=pairs.every(([a,b])=>arcOk(a,b)),empty=AV.some(v=>!AD[v].size);
+ $('#acMsg').innerHTML=(log?log+'<br>':'')+(empty?'<b style="color:var(--red)">A domain is empty.</b> ':'')+`Arc-consistent: <b>${allOk&&!empty?'yes':'no'}</b> · solutions (X,Y,Z): <b>${sols.length}</b> ${sols.map(s=>s.split('').join(',')).join(' · ')}`}
+$('#acDm').addEventListener('change',e=>{const i=e.target;if(i.checked)AD[i.dataset.v].add(i.dataset.c);else AD[i.dataset.v].delete(i.dataset.c);acDraw()});
+$('#acAll').onclick=()=>{AV.forEach(v=>AD[v]=new Set(AC3C));acDraw()};
+$('#acRun').onclick=()=>{const q=[['X','Y'],['Y','X'],['X','Z'],['Z','X'],['Y','Z'],['Z','Y']],log=[];while(q.length){const[a,b]=q.shift();let rm=false;for(const x of [...AD[a]])if(![...AD[b]].some(y=>y!==x)){AD[a].delete(x);rm=true;log.push(`${x} from ${a} (arc ${a}→${b})`)}if(rm)AV.filter(k=>k!==a&&k!==b).forEach(k=>q.push([k,a]))}acDraw('AC-3: '+(log.length?'removed '+log.join('; '):'nothing to remove'))};
+acDraw();
+
+/* ---------- key facts ---------- */
+const KEY={
+U:[['def','Search problem','Initial state, successor function, goal test, additive cost; solution = action sequence start → goal.'],['def','State vs node','State = configuration. Node = state + parent, action, depth, path cost g.'],['def','Four criteria','Completeness, time, space, optimality; measured in b, d, m.'],['def','Cutoff vs failure','Cutoff: stopped at the depth limit. Failure: no solution exists.'],['thm','UCS optimality','Expands in increasing g ⇒ optimal (step ≥ ε). Equal costs ⇒ UCS = BFS.'],['thm','DFID','Complete; optimal for unit costs; O(b^d) time, O(bd) space.'],['thm','Graph search','Can be exponentially more efficient than tree search.'],['fml','BFS','O(b^(d+1)) time and space'],['fml','UCS','O(b^⌈C*/ε⌉) time and space'],['fml','DFS','O(b^m) time, O(bm) space'],['fml','DLS','O(b^l) time, O(bl) space; complete iff l ≥ d'],['fml','DFID count','(d+1)b⁰ + d·b¹ + … + b^d = O(b^d)']],
+I:[['def','Heuristic','h(n) = estimated cost n → goal; h*(n) = true cost.'],['fml','A*','f(n) = g(n) + h(n)'],['def','Greedy best-first','f = h (g = 0): not optimal, not complete.'],['def','Admissible','h(n) ≤ h*(n) for all n'],['thm','A* optimality','Admissible h ⇒ A* finds an optimal solution.'],['thm','h = 0','A* = UCS: complete, optimal, possibly wasteful.'],['thm','Optimally efficient','A* expands no more nodes than any other optimal algorithm with the same h (up to ties).'],['thm','Relaxation','Optimal cost of a relaxed problem is an admissible heuristic.'],['def','Dominance','h₂ ≥ h₁ for all n, both admissible ⇒ h₂ dominates, better for search.'],['fml','Combine','h = max(h_a, h_b) is admissible and dominates both.'],['fml','8-puzzle','h₁ = misplaced tiles; h₂ = Σ Manhattan distances'],['def','Learned h','Regression on BFS-optimal labels; may be inadmissible.']],
+C:[['def','CSP','Variables Xᵢ, domains Dᵢ, constraints; solution = complete, consistent assignment.'],['def','Binary CSP','Each constraint relates ≤ 2 variables ⇒ constraint graph.'],['def','MRV / degree / LCV','Fewest legal values / most constraints on unassigned / value ruling out fewest.'],['def','Forward checking','Prune neighbours of the assigned variable; fail on any empty domain.'],['def','Arc consistency','X → Y consistent iff every x has some allowed y.'],['fml','Assignments','d^n complete assignments; naive search n!·d^n leaves; backtracking d^n'],['fml','AC-3','O(n²d³), reducible to O(n²d²)'],['thm','All inconsistencies','Detecting all is NP-hard.'],['fml','Subproblems','n/c · d^c (linear in n)'],['thm','Tree CSP','No loops ⇒ O(n d²); general O(d^n).'],['fml','Cutset','O(d^c · (n − c) d²)'],['def','Min-conflicts','Random conflicted var, min-violation value; h = # violated constraints; hard near R = constraints/variables.']]};
+const TGN={def:'Definition',thm:'Theorem',fml:'Formula'};
+for(const p in KEY)$('#k'+p).innerHTML=KEY[p].map(([t,n,x])=>`<div class="box ${t}"><span class="tg ${t}">${TGN[t]}</span><b>${n}</b>${t==='fml'?`<span class="f" style="font-size:15px">${x}</span>`:`<p class="sm">${x}</p>`}</div>`).join('');
+
+/* ---------- glossary + flashcards ---------- */
+const GL={
+U:[['State','A representation of a physical configuration.'],['Node','Search-tree data structure: state, parent, action, depth, path cost g.'],['Successor function','Gives the states reachable from s by each action.'],['Goal test','Checks whether a state is a goal; explicit list or implicit property.'],['Path cost g(n)','Sum of step costs from the start to n.'],['Solution','Sequence of steps from initial state to a goal state.'],['Optimal solution','A solution of least total cost.'],['Fringe (frontier)','Generated nodes waiting to be expanded.'],['Expand','Generate a node\'s successors.'],['Strategy','The order of node expansion (choice of fringe).'],['Branching factor b','Max number of successors of any node.'],['Depth d','Depth of the least-cost solution.'],['Max depth m','Max depth of the state space (may be ∞).'],['Complete','Always finds a solution if one exists.'],['Optimal','Always finds a least-cost solution.'],['Uniform-cost search','Expands least g first (priority queue).'],['Depth-limited search','DFS where depth-l nodes have no successors.'],['Cutoff','DLS result: limit reached, solution may exist deeper.'],['Iterative deepening','DLS with l = 0, 1, 2, … until not cutoff.'],['Repeated states','Same state reached by different paths; can blow up tree search.'],['Closed set','States already expanded, used by graph search.'],['Stochastic environment','Same (s, a) can lead to different outcomes, e.g. an opponent.']],
+I:[['Informed search','Uses a way to judge the quality of untraversed paths.'],['Heuristic h(n)','Estimated cost from n to the goal.'],['h*(n)','True cost from n to the goal (the "psychic").'],['f(n)','g(n) + h(n): A*\'s evaluation function.'],['A* search','Expands the lowest f = g + h.'],['Greedy best-first','Expands the lowest h; ignores g.'],['Admissible','Never overestimates: h ≤ h*.'],['Optimally efficient','No optimal algorithm with the same h expands fewer nodes.'],['Relaxed problem','Original problem with some preconditions dropped.'],['Manhattan distance','Σ over tiles of |Δrow| + |Δcol| (drop Empty).'],['Misplaced tiles','Count of tiles not on their goal square (only Location).'],['Minimum swaps h₃','Swaps with the blank needed (drop Adjacent).'],['Dominance','h₂ ≥ h₁ everywhere ⇒ h₂ dominates.'],['Straight-line distance','Relaxed city-distance heuristic.'],['Bootstrapping','Weak h₀ → solve easy → train h₁ → solve harder → …']],
+C:[['Variable','Xᵢ: an unknown to assign.'],['Domain','Dᵢ: the allowed values of Xᵢ.'],['Constraint','Allowed value combinations for a subset of variables.'],['Complete assignment','Every variable has a value.'],['Consistent assignment','Violates no constraint.'],['Binary CSP','Every constraint involves at most two variables.'],['Constraint graph','Nodes = variables, arcs = constraints.'],['Unary constraint','Involves one variable (SA ≠ green).'],['Higher-order constraint','Involves 3+ variables (cryptarithmetic columns).'],['Soft constraint','Preference with a cost ⇒ constrained optimisation.'],['alldiff','All listed variables take different values.'],['Commutativity','Assignment order doesn\'t matter ⇒ one variable per level.'],['Backtracking search','DFS assigning one variable per node.'],['MRV','Choose the variable with the fewest legal values.'],['Degree heuristic','Tie-break: most constraints on remaining variables.'],['LCV','Value that rules out the fewest options for neighbours.'],['Forward checking','Remove the assigned value from unassigned neighbours\' domains.'],['Constraint propagation','Repeatedly enforce constraints locally.'],['Arc consistency','X → Y: every x has a supporting y.'],['AC-3','Queue-based arc-consistency algorithm, O(n²d³).'],['Independent subproblem','Connected component of the constraint graph.'],['Tree-structured CSP','Constraint graph without loops: O(nd²).'],['Cutset conditioning','Assign a cutset so the rest is a tree.'],['Min-conflicts','Local search: min-violation value for a random conflicted variable.'],['Critical ratio','R = constraints/variables where random CSPs get hard.']]};
+for(const el of $$('[data-deck]')){const p=el.dataset.deck,G=GL[p];let deck=[],i=0,side=0;
+ el.innerHTML=`<div><div class="flip" tabindex="0" role="button"></div><div class="ctl"><button class="btn" data-a="again">Again (see soon)</button><button class="btn pri" data-a="got">Got it</button><button class="btn" data-a="new">Restart deck</button><label class="lab"><input type="checkbox" data-a="rev"> Show definition first</label></div><div class="sm mut cnt"></div></div><div class="gl"><table><tbody>${G.map(([t,d])=>`<tr><td>${t}</td><td class="sm">${d}</td></tr>`).join('')}</tbody></table></div>`;
+ const card=el.querySelector('.flip'),rev=el.querySelector('[data-a=rev]');
+ const show=()=>{if(!deck.length){card.innerHTML='<div class="t">Deck done</div><small>Restart, or retake it tomorrow to lock it in.</small>';el.querySelector('.cnt').textContent='';return}const[t,d]=G[deck[0]];const front=rev.checked?d:t,back=rev.checked?t:d;
+  card.innerHTML=side?`<div class="t" style="font-size:18px">${front}</div><div class="d" style="margin-top:10px">${back}</div>`:`<div class="${rev.checked?'d':'t'}">${front}</div><small>Say the ${rev.checked?'term':'definition'} aloud, then tap to flip</small>`;
+  el.querySelector('.cnt').textContent=`${deck.length} card(s) left of ${G.length}`};
+ const restart=()=>{deck=G.map((_,k)=>k).sort(()=>Math.random()-.5);side=0;show()};
+ card.onclick=()=>{side=1-side;show()};card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.onclick()}};
+ el.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!deck.length&&a!=='new')return;if(a==='again'){const c=deck.shift();deck.splice(Math.min(3,deck.length),0,c);side=0;show()}else if(a==='got'){deck.shift();side=0;show()}else if(a==='new')restart()});
+ rev.onchange=()=>{side=0;show()};restart()}
+
+/* ---------- questions ---------- */
+const uOrder=a=>runAll(a).all.join('');
+const mc=(q,o,a,w)=>({t:'mc',q,o,a,w}),inp=(q,a,w,ph)=>({t:'in',q,a:typeof a==='function'?a:[].concat(a),w,ph});
+const QS={
+u1:[mc('Which is NOT part of a search problem formulation?',['Initial state','Successor function','Goal test','Heuristic function'],3,'Uninformed search needs only start, successors, goal test and cost. A heuristic is extra knowledge (Part II).'),mc('Why is driving not a classic search problem?',['Too many states','Actions aren\'t perfectly predictable and the world is partly observed','It has no goal','Costs aren\'t additive'],1,'Search assumes deterministic, predictable actions planned offline.')],
+u2:[mc('Which field belongs to a node but not to a state?',['Tile positions','Path cost g','Board layout','City name'],1,'Nodes add parent, action, depth and g. States are just configurations.'),mc('Which criterion measures the max number of nodes in memory?',['Completeness','Time complexity','Space complexity','Optimality'],2,'Space = peak memory.')],
+u3:[inp('With goals H and U (the defaults), type the order BFS removes nodes (letters, no spaces).',()=>uOrder('bfs'),'Run BFS in the demo to see it layer by layer.','e.g. ABC…'),inp('Same goals: type the order DFS removes nodes.',()=>uOrder('dfs'),'DFS dives leftmost first: A B E K L T F M U.','e.g. ABE…'),mc('Which goal does UCS return, and why?',['H, because it is shallowest','U, because its path cost 7 is cheapest','V, because it is deepest','None'],1,'UCS orders by g: U costs 1+1+4+1 = 7 < H\'s 4+5 = 9.')],
+u4:[inp('BFS time complexity per the slides? (write like b^(d+1))',['b^(d+1)','b^d+1'],'Goal tested on expansion, so one extra level is generated.'),mc('Which algorithm is optimal with varied positive step costs?',['BFS','DFS','UCS','DLS'],2,'Only UCS orders by path cost.')],
+u5:[inp('N(IDS) for b = 10, d = 5 on the slide?','123450','50 + 400 + 3,000 + 20,000 + 100,000.'),mc('DLS returns "cutoff". What does that mean?',['No solution exists','The limit stopped the search; a deeper solution may exist','The goal was found','Out of memory'],1,'Failure means no solution; cutoff means try a larger limit.')],
+u6:[inp('A chain of d+1 states with double links, d = 5. How many leaves does tree search create?','32','2^d = 2⁵ = 32 vs only 6 states.'),mc('What does the closed set store?',['Nodes on the fringe','States already expanded','Goal states','Edge costs'],1,'Graph search skips a node if its state is closed.')],
+ub:[inp('b = 2, goal is the last node at depth d = 3. Nodes BFS generates: 1 + b + … + b^d + b(b^d − 1) = ?','29','1+2+4+8 = 15, plus 2·(8−1) = 14.'),mc('Why does BFS remove all depth-k nodes before any depth-(k+1) node?',['It sorts by depth','FIFO: every depth-k node is queued before any of their children','It uses recursion','It tests goals on generation'],1,'Children are created only when their depth-k parent is expanded, so they join the queue behind all depth-k nodes.'),mc('What actually limits BFS in practice?',['Time','Memory','Completeness','The goal test'],1,'It stores the whole frontier layer, about b^(d+1) nodes.')],
+uu:[mc('Why must UCS goal-test on removal rather than on generation?',['It is faster','A cheaper path to a goal may still be in the queue when a goal is first generated','Generation has no g','The slides say so'],1,'Demo: H (g 9) is generated before U (g 7) even exists.'),inp('C* = 10, ε = 2. UCS explores to depth at most ⌈C*/ε⌉ = ?','5','Each step costs at least 2, so a cost-10 path has at most 5 steps.'),mc('With all step costs equal to 1, UCS behaves like…',['DFS','BFS','DLS','Greedy'],1,'Ordering by g is then ordering by depth.')],
+ud:[inp('DFS with b = 10, m = 12: about how many nodes in memory (b·m)?','120','Path plus unexpanded siblings: linear.'),mc('Goals T and D on the demo tree. DFS returns…',['D (depth 1)','T (depth 4)','H','failure'],1,'It dives down the left branch first, so it is not optimal.'),mc('What makes DFS complete in finite spaces?',['A bigger stack','Avoiding repeated states along the current path','Goal test on generation','A heuristic'],1,'This stops loops like A → B → A.')],
+ul:[mc('DLS with l < d returns…',['The goal','cutoff','failure','an error'],1,'The goal lies below the limit; a cutoff happened.'),mc('DLS returns failure (not cutoff). That means…',['Try a larger l','No solution exists, because nothing was cut off','Out of memory','The goal is at depth l'],1,'The whole tree fit within the limit.'),inp('DLS space with b = 3, l = 4 (b·l)?','12','Linear in the limit.')],
+ui:[inp('DFID with d = 5: how many times is a depth-2 node generated (d + 1 − i)?','4','Rounds l = 2, 3, 4, 5.'),inp('Overhead of DFID over one pass for b = 10, b/(b−1): roughly what % extra? (whole number)',['11','11%'],'10/9 ≈ 1.11.'),mc('Why is DFID optimal for unit step costs?',['It uses a heuristic','Round d is the first that can see depth-d nodes, so the first goal found is the shallowest','It keeps a closed set','It sorts by g'],1,'Same guarantee as BFS, with O(bd) memory.')],
+i1:[inp('Perfect-psychic mode: what is f(A)?','10','g(A) = 0, h*(A) = 10.'),inp('What path cost does greedy return on this graph?','11','A–B–E–F–H–I: greedy ignores g, so it never checks the cheaper D detour.'),mc('With h = 0, how does A* order the fringe?',['By depth','By g, like UCS','By h','Randomly'],1,'f = g + 0 = g.')],
+i2:[mc('h(D) = 15 while h*(D) = 7. Then h is…',['Admissible','Inadmissible: it overestimates','Consistent','Dominant'],1,'Admissible needs h ≤ h* everywhere.'),mc('Greedy best-first search is…',['Complete and optimal','Optimal but not complete','Neither complete nor optimal','Complete but not optimal'],2,'Slides: not guaranteed optimal, and not complete.')],
+i3:[inp('Slide start state: h₁ (misplaced tiles) = ?','6','Tiles 7, 4, 5, 8, 3, 1 are out of place.'),inp('Slide start state: h₂ (Manhattan) = ?','14','Sum the small numbers on the tiles.'),mc('Dropping only Adjacent(a, b) gives…',['Manhattan','Misplaced tiles','Minimum swaps','h = 0'],2,'Any tile can jump into the blank: count swaps.')],
+i4:[mc('A*(h₂) at d = 14 expands about…',['3,473,941','539','113','1,641'],2,'h₂ dominates h₁ (539) and IDS (3.47M).'),mc('h_a and h_b admissible. Which is guaranteed admissible and at least as good as both?',['h_a + h_b','max(h_a, h_b)','min(h_a, h_b)','2·h_a'],1,'The max of values that are each ≤ h* is still ≤ h*.')],
+i5:[mc('Straight-line distance for city routes comes from relaxing…',['The goal test','"Must travel along roads"','The cost function','The start state'],1,'Flying straight is never longer than driving.')],
+i6:[mc('Biggest risk of a regression-learned heuristic?',['It\'s slow','It may overestimate, losing admissibility','It needs a GPU','It equals h₁'],1,'A* is only guaranteed optimal with admissible h.')],
+c1:[mc('In a CSP, the goal test is…',['A black-box function','A set of constraints on variable values','A heuristic','A path cost'],1,'That structure is what general-purpose CSP algorithms exploit.'),mc('Why can Tasmania be solved separately?',['It is small','It has no arcs in the constraint graph','It is red','It has degree 5'],1,'A connected component is an independent subproblem.')],
+c2:[mc('SA ≠ green is a…',['Unary constraint','Binary constraint','Higher-order constraint','Soft constraint'],0,'One variable.'),mc('"Red is better than green" is a…',['Unary constraint','Soft constraint (preference)','Higher-order constraint','Domain'],1,'Preferences give constrained optimisation problems.'),mc('alldiff(F, T, U, W, R, O) is…',['Unary','Binary','Higher-order','Soft'],2,'It involves 6 variables.')],
+c3:[inp('Naive formulation, n = 3 variables, d = 2: how many leaves (n!·d^n)?','48','3! · 2³ = 6 · 8.'),inp('Backtracking (one variable per level), same n = 3, d = 2: leaves?','8','d^n = 2³.')],
+c4:[mc('At the very start of colouring Australia, MRV + degree picks…',['WA','SA','T','Q'],1,'All have 3 values (MRV tie); SA has degree 5.'),mc('WA = red, Q = green. Forward checking leaves NT = {blue}, SA = {blue}. What happens?',['FC detects failure','FC misses it; arc consistency on NT–SA detects it','Both miss it','MRV fixes it'],1,'FC only checks assigned → unassigned arcs.'),mc('LCV chooses the value that…',['Is tried most often','Rules out the fewest values in remaining variables','Has the most conflicts','Comes first alphabetically'],1,'Succeed-first for values, fail-first for variables.')],
+c5:[inp('AC-3 worst-case time? (write like n^2d^3)',['n^2d^3','n²d³'],'n² arcs × d re-queues × d² checks.'),mc('X loses a value during AC-3. Which arcs go back on the queue?',['(X, Xk) for neighbours Xk','(Xk, X) for neighbours Xk','None','All arcs'],1,'Arcs pointing into X may have lost their support.')],
+c6:[inp('Tree-structured CSP time? (write like n d^2)',['nd^2','nd²','n*d^2'],'Two linear passes, d² per arc.'),inp('n = 80, d = 2, c = 20: worst-case nodes n/c · d^c?','4194304','4 · 2²⁰ = 4,194,304: about 0.4 s at 10M nodes/s.'),mc('Cutset for Australia that leaves a tree?',['{T}','{SA}','{WA, NT}','{}'],1,'Removing SA breaks every loop.')],
+c7:[inp('4-queens: how many states (4 queens in 4 columns)?','256','4⁴.'),mc('Min-conflicts picks the variable…',['With fewest values','Randomly among conflicted ones','With most constraints','Alphabetically'],1,'Then chooses the value with the fewest violations.')],
+U:[mc('Which fringe gives BFS?',['Stack','FIFO queue','Priority queue on g','Priority queue on h'],1,'First in, first out: shallowest first.'),mc('Space complexity of DFS?',['O(b^m)','O(bm)','O(b^(d+1))','O(bd)'],1,'One path plus siblings along it.'),inp('DFS time complexity? (write like b^m)','b^m','Explores up to the max depth m.'),inp('DFID space complexity? (write like bd)',['bd','b*d','db'],'Linear, like DFS, but bounded by d.'),mc('Why is DFID not much slower than BFS?',['It caches results','Most nodes are at the deepest level, so repeating shallow levels is cheap','It uses a heuristic','It skips levels'],1,'123,450 vs 1,111,100 for b = 10, d = 5.'),mc('DLS is complete when…',['l ≥ d','l ≤ d','l = m','always'],0,'The limit must reach the shallowest goal.'),mc('UCS is complete if…',['b is finite','Every step cost ≥ some ε > 0','There are no loops','d is small'],1,'Otherwise zero-cost loops can trap it.'),mc('UCS time complexity?',['O(b^d)','O(b^⌈C*/ε⌉)','O(bm)','O(b^m)'],1,'All nodes with g ≤ C*.'),inp('With default goals H and U, type the order UCS removes nodes.',()=>uOrder('ucs'),'Cheapest g first; ties go to the node added earlier.','e.g. AB…'),inp('With default goals, how many total node expansions does DFID make before finding the goal?',()=>String(runAll('ids').tot),'It re-expands shallow nodes on every iteration (l = 0, 1, 2).'),mc('Which uses linear space and is optimal for unit costs?',['BFS','DFS','DFID','UCS'],2,'DFID combines DFS memory with BFS guarantees.'),mc('BFS modified to test goals on generation has time…',['O(b^(d+1))','O(b^d)','O(bd)','O(b^m)'],1,'It avoids generating the extra level.'),mc('Treating a chess opponent as part of the environment makes it…',['Deterministic','Stochastic','Continuous','Partially observable only'],1,'The same (s, a) can lead to different next states: the setting of MDPs and RL.'),mc('Graph search differs from tree search by…',['Using a heuristic','Keeping a closed set of expanded states','Using a stack','Testing goals earlier'],1,'Prevents re-expansion of repeated states.'),mc('DFS on an infinite-depth space is…',['Complete','Not complete','Optimal','Linear time'],1,'It can dive forever.'),inp('BFS fills memory at 100 MB/s. GB used in 24 hours?','8640','100 MB/s × 86,400 s = 8,640 GB.')],
+I:[mc('A* expands the node with the lowest…',['g','h','g + h','depth'],2,'f = g + h.'),inp('On the slide graph, h*(B) = ?','8','B–D–E–F–H–I = 1+1+2+3+1.'),inp('h*(C) = ?','11','Via A: 1 + 10.'),inp('Optimal cost A → I?','10','A–B–D–E–F–H–I.'),mc('Admissible means…',['h ≥ h*','h ≤ h* for all n','h = h*','h > 0'],1,'Never overestimates.'),mc('Why does admissibility guarantee A* optimality?',['It makes search faster','A shorter path is never made to look worse than it is, so it\'s expanded before a suboptimal goal','It removes loops','It equals UCS'],1,'Its f stays ≤ C* < f(suboptimal goal).'),mc('Keep only Location(t, a) gives…',['Misplaced tiles','Manhattan','Min swaps','Straight-line'],0,'A tile jumps straight home: one move each.'),mc('Drop Empty(b) gives…',['Misplaced tiles','Manhattan','Min swaps','h = 0'],1,'Tiles may overlap while moving step by step.'),mc('Drop everything (Move ← True) gives…',['A perfect heuristic','A trivial h ≈ 0 with no guidance','Manhattan','An inadmissible h'],1,'The relaxed problem is trivial.'),mc('h₂ dominates h₁ means…',['h₂ ≤ h₁','h₂ ≥ h₁ everywhere (both admissible)','h₂ is faster to compute','h₂ is inadmissible'],1,'Closer to h* ⇒ fewer expansions.'),inp('A*(h₁) nodes at d = 24 on the slide?','39135','vs 1,641 for h₂ and ≈ 54 billion for IDS.'),mc('Tower of Hanoi: keeping only Location(d, a) gives…',['Number of disks not on the target peg','2^n − 1','Straight-line distance','h = 0'],0,'Each misplaced disk needs at least one move.'),mc('Combining heuristics with ML uses…',['Linear regression on several heuristics','BFS only','Random weights','max only'],0,'Learn the best weighted combination.'),mc('Correct bootstrap order?',['Train h₁ → weak h₀ → solve hard','Weak h₀ → solve easy → train h₁ → solve harder','Solve hard first','BFS forever'],1,'Each round produces data for the next.'),mc('A* is "optimally efficient" means…',['It uses least memory','No other optimal algorithm with the same h expands fewer nodes (up to ties)','It\'s O(n)','It never backtracks'],1,'From the slides\' summary.'),mc('With h = h*, greedy on the slide graph returns…',['10','11','13','fails'],1,'It ignores g, so it takes B–E.')],
+C:[mc('A CSP state is…',['A black box','Defined by variables with values from domains','A path','A heuristic'],1,'Factored representation.'),mc('Boolean satisfiability is…',['Polynomial','NP-complete','Undecidable','Linear'],1,'A finite-domain Boolean CSP.'),mc('Nonlinear constraints over integers are…',['Solvable by LP','Undecidable in general','Always linear time','NP-complete'],1,'Linear ones are solvable; nonlinear undecidable.'),mc('Continuous variables with linear constraints are solvable by…',['Backtracking','LP in polynomial time','Min-conflicts only','AC-3'],1,'Linear programming.'),inp('Complete assignments for n variables, domain size d? (write like d^n)','d^n','Each of n variables takes one of d values.'),mc('Backtracking search can solve n-queens up to about…',['n ≈ 8','n ≈ 25','n ≈ 1000','n ≈ 10 million'],1,'With MRV/degree/LCV ≈ 1000; min-conflicts ≈ 10M.'),mc('Degree heuristic is mainly used…',['As a tie-breaker among MRV variables','For value ordering','To prune domains','After solution'],0,'Most constraints on remaining variables.'),mc('WA = red, Q = green, V = blue with forward checking: what happens to SA?',['SA = {blue}','SA domain becomes empty: fail','SA = {red}','Nothing'],1,'Red, green and blue are each removed by a neighbour.'),mc('Arc X → Y is consistent iff…',['Every y has some x','Every x has some allowed y','X = Y','X is assigned'],1,'Definition from the slides.'),mc('Arc consistency compared with forward checking…',['Detects failure later','Detects failure earlier','Is identical','Never prunes'],1,'It also checks unassigned–unassigned arcs.'),mc('Detecting all inconsistencies in a CSP is…',['Linear','O(n²d³)','NP-hard','Undecidable'],2,'Hence local methods like AC-3.'),inp('Cutset conditioning runtime? (write like d^c(n-c)d^2)',['d^c(n-c)d^2','d^c*(n-c)*d^2','d^c(n−c)d^2'],'Try all d^c cutset assignments × tree solve.'),mc('Tree CSP algorithm backward pass applies…',['Assign(X_j)','RemoveInconsistent(Parent(X_j), X_j) for j = n..2','AC-3 on all arcs','MRV'],1,'Then a forward assignment pass with no backtracking.'),mc('Min-conflicts evaluation h(n) is…',['Number of assigned variables','Total number of violated constraints','Depth','Domain size'],1,'Hill-climbing on violations.'),mc('Min-conflicts struggles when R = constraints/variables is…',['Very low','Very high','Near the critical ratio','Exactly 1'],2,'A narrow hard band.'),mc('Variable assignments being commutative lets us…',['Skip constraints','Assign one variable per tree level','Use BFS','Avoid backtracking'],1,'b = d, d^n leaves.'),mc('Which is a real-world CSP from the slides?',['Image classification','Timetabling','Sorting','Matrix multiplication'],1,'Also assignment, hardware configuration, scheduling, floorplanning.'),mc('Soft constraints turn a CSP into a…',['Search problem','Constrained optimisation problem','Game','MDP'],1,'Preferences carry costs.')]};
+const ex=(q,w)=>({t:'ex',q,w});
+Object.assign(QS,{
+ubd:[mc('Bidirectional BFS: how do you detect that the searches have met?',['Compare queue lengths','When a search generates a state, look it up in the other search\'s hash table of discovered states','Wait until both queues are empty','Compare depths'],1,'Expected O(1) per lookup.'),inp('b = 3, d = 20. Bidirectional BFS explores about 2·b^(d/2) nodes. Compute it.','118098','2·3¹⁰ = 118,098, versus 3²⁰ ≈ 3.49 billion.'),mc('Bidirectional A* first meets at M. Return the path through M immediately?',['Yes, A* is optimal','No: g_F(M) + g_B(M) is only an upper bound, so keep searching until μ ≤ max(min f_F, min f_B)','Yes, if h = 0','Only for BFS'],1,'The S–M–G (10) vs S–A–B–G (9) counterexample.')],
+ipk:[inp('Practice board 2: h₁ at the start?','4','R\'s right end is in column 2: 6 − 2 = 4.'),inp('Practice board 2: h₂ at the start?','6','A and B both block row 3.'),inp('Practice board 2: optimal cost h* (use the lab)?',()=>{const o=PKB;PKB=BOARDS.v2;const r=pkStar(PKB.map(c=>[c[2],c[3]]));PKB=o;return String(r)},'A must move twice (C pins it from above, or it moves down two cells), B once, R four times.')]});
+QS.U.push(
+inp('Scenario: edges S–A 1, A–G 10, S–B 5, B–G 5. Tree-search BFS (goal test on removal) returns a path of what cost?','11','The queue is A, B; G via A is enqueued first and removed first.'),
+inp('Same graph: what cost does UCS return?','10','S–B–G = 10 beats S–A–G = 11.'),
+inp('DFID with b = 2, d = 3: total nodes generated, (d+1)·1 + d·b + (d−1)·b² + b³?','26','4 + 6 + 8 + 8.'),
+inp('Water jugs of 4 L and 3 L: how many states (a, b) with 0 ≤ a ≤ 4, 0 ≤ b ≤ 3?','20','5 × 4.'),
+inp('8-puzzle: how many states are reachable from a given start (9!/2)?','181440','Only half of the 9! layouts share a parity class.'),
+mc('Which is NOT an assumption behind the O(b^(d/2)) bound for bidirectional BFS?',['Moves are reversible','One known goal state','An admissible heuristic','Similar branching in both directions'],2,'BFS uses no heuristic.'),
+mc('Bidirectional search: how do you rebuild the M → G half of the path?',['Copy the backward parent pointers as they are','Follow the backward parent pointers from M to G and invert each move','Run BFS again','You can\'t'],1,'Reversible moves: Left↔Right, Up↔Down.'),
+mc('A huge search space with unknown solution depth and unit costs. Best uninformed choice?',['BFS','DFS','DFID','DLS with l = 5'],2,'Complete, optimal for unit costs, O(bd) memory.'),
+ex('Explain why bidirectional BFS reduces time from O(b^d) to O(b^(d/2)), and state your assumptions.','<b>Model answer:</b> each search only needs to reach about depth d/2 before they meet, so the total is about 2·b^(d/2) instead of b^d, roughly its square root. Assumptions: unit step costs, reversible moves, a single known goal, similar branching factor b in both directions, searches balanced so they meet near the middle, and O(1) hash lookups.'),
+ex('Formulate 8-queens as an incremental search problem (state, initial state, actions, goal test, cost).','<b>Model answer:</b> state = an arrangement of 0–8 queens, one per column in the leftmost columns, none attacking. Initial: empty board. Action: place a queen in the leftmost empty column on a non-attacked square. Goal: 8 queens placed. Cost: 1 per placement (irrelevant here, since every solution is at depth 8).'),
+mc('DFS tree search on a graph with a cycle A → B → A and no goal reachable. Result?',['Returns failure','Runs forever','Finds the goal','Returns cutoff'],1,'No repeated-state check, so it loops. Graph search or path checking fixes this.'),
+ex('Why is iterative deepening usually preferred to BFS when the depth is unknown? Use numbers.','<b>Model answer:</b> it has the same completeness and (unit-cost) optimality as BFS but O(bd) memory instead of O(b^(d+1)). The repeated work is small: for b = 10, d = 5 it generates 123,450 nodes vs BFS\'s 1,111,100, only about 11% more than a single pass, because most nodes are at the bottom level.'));
+QS.I.push(
+mc('Bidirectional A* on the 8-puzzle. Which heuristics are appropriate?',['Manhattan to G for both directions','Forward: Manhattan to G; backward: Manhattan to S','Forward: misplaced tiles; backward: h = 10','No heuristic is admissible backward'],1,'Each direction estimates the distance to its own target; both are admissible.'),
+inp('Counterexample graph: edges S–M 5, M–G 5, S–A 3, A–B 3, B–G 3. What is the optimal cost S → G?','9','The first meeting at M gives 10, which is suboptimal.'),
+inp('A* graph search. Edges S–A 1, S–B 4, A–B 2, A–G 12, B–G 5; h(S)=7, h(A)=6, h(B)=4, h(G)=0. What path cost does A* return?','8','S–A–B–G = 1 + 2 + 5.'),
+mc('Same graph: is h admissible?',['Yes: h(S) 7 ≤ 8, h(A) 6 ≤ 7, h(B) 4 ≤ 5','No, h(S) > h*(S)','No, h(G) = 0','Cannot tell'],0,'Compare each h with its true cost to G.'),
+mc('If we change h(B) to 6 (h*(B) = 5), h is…',['Still admissible','Inadmissible: it overestimates at B','Dominant','Consistent'],1,'6 > 5.'),
+inp('At some state h₁(n) = 5 and h₂(n) = 7, both admissible. Best admissible value you can use?','7','max(h₁, h₂) is admissible and dominates both.'),
+mc('Is h₁ + h₂ admissible in general?',['Always','Not necessarily: the sum can exceed h*','Only if h₁ = h₂','Only for the 8-puzzle'],1,'Only the max is guaranteed.'),
+mc('Is h = 2 × Manhattan distance admissible for the 8-puzzle?',['Yes','No: it can overestimate (one tile one step away gives h = 2, h* = 1)','Only at the start','Only near the goal'],1,'Scaling up breaks admissibility.'),
+mc('Parking lot: why can h₂ = 5 < h* = 6 on the Assignment 6 board?',['h₂ is inadmissible','The relaxation lets B clear in 1 move, but really B needs 2 (D blocks it from moving up)','R moves diagonally','Bad counting'],1,'A relaxed problem allows shortcuts, so it gives a lower bound.'),
+mc('Parking lot: does h₂ = h₁ + k dominate h₁ on all reachable states?',['Yes, because k ≥ 0','No','Only at the start','Only when k = 0'],0,'Equal when the path is clear, larger otherwise.'),
+ex('Propose a relaxation of the parking puzzle and derive an admissible heuristic. Justify admissibility.','<b>Model answer (one option):</b> let cars pass through each other (drop the no-overlap rule), giving h₁ = 6 − (R\'s right column). Every real solution is also a relaxed solution, so the relaxed optimum ≤ the real one. Directly: R needs at least that many right moves, each costing 1. A stronger option: R can\'t pass cars, but blockers clear in one move: h₂ = h₁ + #blockers. Each blocker needs its own move.'),
+ex('Why does a heuristic from a relaxed problem need not equal the true optimal cost?','<b>Model answer:</b> the relaxed problem removes constraints, so its optimal solution can use moves that are illegal in the real problem. Its cost is a lower bound (admissible) but can be strictly lower, and is exact only when a relaxed optimal plan happens to be legal in the original.'));
+QS.C.push(
+mc('Triangle X ≠ Y ≠ Z ≠ X with D(X) = D(Y) = D(Z) = {R, G}. Which is true?',['Not arc-consistent','Arc-consistent with 0 solutions','Arc-consistent with 2 solutions','Arc-consistent with 6 solutions'],1,'Every value has a different neighbour value, but three variables need three colours.'),
+inp('Triangle with all domains {R, G, B}: number of solutions?','6','3! permutations.'),
+mc('Triangle with D(X) = {R, G}, D(Y) = {G}, D(Z) = {R, G, B}. Is it arc-consistent?',['Yes','No: X → Y fails for G (Y has only G)','No: Z → X fails','Yes, with 0 solutions'],1,'A ≠ arc is inconsistent exactly when the target is a singleton {c} and c is in the source domain.'),
+inp('Same CSP after AC-3: what is D(Z)? (one letter)','B','X becomes {R} (Y = G), so Z loses R and G.'),
+inp('Triangle: D(X) = {R}, D(Y) = {R, G}, D(Z) = {G, B}. After AC-3, how many solutions?','1','Y → {G}, then Z → {B}: (R, G, B).'),
+inp('Arc-consistent triangle with D(X) = {R}, D(Y) = {G, B}, D(Z) = {G, B}: number of solutions?','2','(R, G, B) and (R, B, G).'),
+inp('4-cycle W–X–Y–Z–W with ≠ constraints and 2 colours: number of solutions?','2','Alternate colours: 2 ways.'),
+inp('Chain A–B–C–D (tree) with ≠ and 3 colours: number of solutions?','24','3 · 2 · 2 · 2.'),
+mc('Unassigned variables have legal values NT {G, B}, SA {B}, Q {R, G, B}. MRV picks…',['Q','NT','SA','Any of them'],2,'Fewest legal values: SA has only 1.'),
+mc('Map colouring with forward checking: after WA = green, what is SA\'s domain?',['{R, G, B}','{R, B}','{G}','{}'],1,'FC removes green from WA\'s neighbours NT and SA.'),
+ex('Is arc consistency enough to guarantee a CSP has a solution? Justify with an example.','<b>Model answer:</b> no. Arc consistency only checks pairs. A triangle of ≠ constraints with every domain {R, G} is arc-consistent (each value has a different partner in every neighbour) but has no solution, because three mutually different variables need three colours. Arc consistency is necessary for a solution, not sufficient (detecting all inconsistencies is NP-hard).'),
+ex('Give domains for the ≠ triangle that are arc-consistent with exactly 3 solutions, and list them.','<b>Model answer (one option):</b> D(X) = {R, G}, D(Y) = {R, B}, D(Z) = {R, G, B}. Solutions (X, Y, Z): (R, B, G), (G, R, B), (G, B, R). Every domain has ≥ 2 values, so all ≠ arcs are consistent. Check it in the lab.'));
+
+const norm=s=>String(s).toLowerCase().replace(/[\s,()·*{}]/g,'').replace(/^o/,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/−/g,'-');
+const miss=store.get('sg-miss',{});
+function qHTML(Q,key,i){const a=typeof Q.a==='function'?Q.a():null;return `<div class="q" data-k="${key}" data-i="${i}"><p>${Q.q}</p>${Q.t==='mc'?`<div class="opts">${Q.o.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}</div>`:Q.t==='ex'?`<textarea rows="3" placeholder="Write your answer first, then reveal" aria-label="Your answer" style="width:100%;font:15px Inter;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)"></textarea><div class="ctl"><button class="btn" data-ex="1">Show model answer</button></div>`:`<div class="inrow"><input type="text" placeholder="${Q.ph||'Your answer'}" aria-label="Answer"><button class="btn">Check</button></div>`}<div class="why" hidden></div>${Q.t==='ex'?'<div class="ctl self" hidden><span class="sm">Did your answer match?</span><button class="btn" data-self="1">I got it</button><button class="btn" data-self="0">I missed it</button></div>':''}</div>`}
+const getA=Q=>typeof Q.a==='function'?Q.a():Q.a;
+function grade(d,Q,v){const why=d.querySelector('.why');let ok;
+ if(Q.t==='mc'){const bs=d.querySelectorAll('.opts button');bs[Q.a].classList.add('right');ok=+v===Q.a;if(!ok)bs[v].classList.add('wrong');bs.forEach(b=>b.disabled=true)}
+ else{const A=[].concat(getA(Q));ok=A.some(x=>norm(x)===norm(v));const inp=d.querySelector('input');inp.classList.add(ok?'right':'wrong');inp.disabled=true;d.querySelector('.inrow .btn').disabled=true;if(!ok)why.dataset.ans=A[0]}
+ why.hidden=false;why.innerHTML=(ok?'<b style="color:var(--green)">Correct.</b> ':'<b style="color:var(--red)">Not quite.</b> '+(Q.t==='in'?`Answer: <code>${why.dataset.ans}</code>. `:''))+Q.w;d.dataset.done=ok?'1':'0';return ok}
+function bindQ(root,onDone){root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q');if(!d||d.dataset.done)return;const Q=QS[d.dataset.k][+d.dataset.i];
+ if(Q.t==='ex'){if(b.dataset.ex){const w=d.querySelector('.why');w.hidden=false;w.innerHTML=Q.w;b.disabled=true;d.querySelector('.self').hidden=false}else if(b.dataset.self!=null){const ok=b.dataset.self==='1';d.dataset.done=ok?'1':'0';d.querySelectorAll('.self button').forEach(x=>x.disabled=true);b.classList.add(ok?'right':'wrong');onDone(d,ok)}return}
+ if(Q.t==='mc'&&b.dataset.j!=null)onDone(d,grade(d,Q,b.dataset.j));else if(Q.t==='in'){const v=d.querySelector('input').value.trim();if(v)onDone(d,grade(d,Q,v))}});
+ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input')){e.preventDefault();e.target.closest('.q').querySelector('.inrow .btn').click()}})}
+for(const el of $$('.qc')){const k=el.dataset.set;el.insertAdjacentHTML('beforeend',QS[k].map((Q,i)=>qHTML(Q,k,i)).join(''));bindQ(el,()=>{})}
+for(const el of $$('[data-quiz]')){const k=el.dataset.quiz;let only=null,sc=0,n=0;
+ const draw=()=>{const idx=QS[k].map((_,i)=>i).filter(i=>!only||only.includes(i));sc=0;n=0;
+  el.innerHTML=`<div class="qbar"><b id="sc${k}">0 / ${idx.length}</b><div class="meter"><div id="mt${k}" style="width:0"></div></div><button class="btn" data-r="all">Retake all</button><button class="btn" data-r="miss">Retry missed only (${(miss[k]||[]).length})</button></div>`+idx.map(i=>qHTML(QS[k][i],k,i)).join('');
+  el._tot=idx.length};
+ bindQ(el,(d,ok)=>{n++;if(ok)sc++;const i=+d.dataset.i;const m=new Set(miss[k]||[]);ok?m.delete(i):m.add(i);miss[k]=[...m];store.set('sg-miss',miss);
+  $('#sc'+k).textContent=`${sc} / ${el._tot}${n===el._tot?` · ${Math.round(sc/el._tot*100)}%`:''}`;$('#mt'+k).style.width=n/el._tot*100+'%'});
+ el.addEventListener('click',e=>{const r=e.target.dataset.r;if(!r)return;if(r==='all')only=null;else{only=(miss[k]||[]).slice();if(!only.length){only=null;e.target.textContent='Nothing missed yet';return}}draw()});draw()}
+}
+</script>
+</body></html>
