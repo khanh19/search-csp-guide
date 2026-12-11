@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Search and CSPs study guide</title>
-<meta name="claude:search" content="An interactive exam study guide for AI search and constraint satisfaction problems, organised in three parts: uninformed search, informed search and CSPs, with a side menu. Learners step through BFS, DFS, UCS, iterative deepening, greedy and A* search in predict-the-next-step mode, play with 8-puzzle heuristics, and watch backtracking, forward checking, arc consistency and min-conflicts solve map colouring and n-queens. Each part has labelled definitions, theorems and formulas, a glossary with flashcards, quick checks and a quiz that tracks missed questions.">
+<title>CS 5804 final study guide</title>
+<meta name="claude:search" content="An interactive final-exam study guide for a graduate AI course in six parts: uninformed search, informed search, CSPs, game playing, reinforcement learning and RL for language models, with a side menu. Learners step through BFS, DFS, UCS, iterative deepening, greedy and A* search in predict-the-next-step mode, play with 8-puzzle heuristics, and watch backtracking, forward checking, arc consistency and min-conflicts solve map colouring and n-queens. Each part has labelled definitions, theorems and formulas, a glossary with flashcards, quick checks and a quiz that tracks missed questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a confident study companion — exact, quick to try things, built for recall
@@ -46,6 +46,12 @@ button,select,input{font:inherit;font-size:16px;color:inherit}html{scroll-paddin
 <a href="#i-astar">2.1 The psychic &amp; A*</a><a href="#i-adm">2.2 Admissibility &amp; special cases</a><a href="#i-relax">2.3 Heuristics by relaxation</a><a href="#i-dom">2.4 Dominance</a><a href="#i-other">2.5 Hanoi &amp; cities</a><a href="#i-park" class="x" style="padding-left:40px">Parking-lot lab</a><a href="#i-ml">2.6 Learning heuristics</a><a href="#i-key" class="x">Key facts</a><a href="#i-gloss" class="x">Glossary &amp; flashcards</a><a href="#i-quiz" class="x">Part II quiz</a>
 <div class="grp"><i style="background:var(--green)"></i>Part III · CSPs</div>
 <a href="#c-def">3.1 What a CSP is</a><a href="#c-var">3.2 Varieties &amp; real world</a><a href="#c-crypt">3.3 Cryptarithmetic</a><a href="#c-bt">3.4 Backtracking search</a><a href="#c-demo">3.5 Heuristics &amp; propagation, live</a><a href="#c-ac3">3.6 AC-3</a><a href="#c-aclab" class="x" style="padding-left:40px">Arc-consistency lab</a><a href="#c-struct">3.7 Problem structure</a><a href="#c-local">3.8 Min-conflicts</a><a href="#c-key" class="x">Key facts</a><a href="#c-gloss" class="x">Glossary &amp; flashcards</a><a href="#c-quiz" class="x">Part III quiz</a>
+<div class="grp"><i style="background:var(--amber)"></i>Part IV · Game playing</div>
+<a href="#g-types">4.1 From search to games</a><a href="#g-minimax">4.2 Minimax</a><a href="#g-expecti">4.3 Expectiminimax</a><a href="#g-ab">4.4 Alpha-beta, animated</a><a href="#g-limits">4.5 Resource limits &amp; eval</a><a href="#g-nim">4.6 Nim (HW6)</a><a href="#g-key" class="x">Key facts</a><a href="#g-gloss" class="x">Glossary &amp; flashcards</a><a href="#g-quiz" class="x">Part IV quiz</a>
+<div class="grp"><i style="background:var(--teal)"></i>Part V · Reinforcement learning</div>
+<a href="#r-intro">5.1 What RL is</a><a href="#r-bandit">5.2 Bandits + simulation</a><a href="#r-mdp">5.3 MDPs &amp; returns</a><a href="#r-value">5.4 Value functions &amp; Bellman</a><a href="#r-dp">5.5 DP: policy &amp; value iteration</a><a href="#r-mf">5.6 MC, TD, Q-learning</a><a href="#r-key" class="x">Key facts</a><a href="#r-gloss" class="x">Glossary &amp; flashcards</a><a href="#r-quiz" class="x">Part V quiz</a>
+<div class="grp"><i style="background:var(--pink)"></i>Part VI · Putting it all together</div>
+<a href="#l-rlhf">6.1 RLHF</a><a href="#l-dpo">6.2 DPO</a><a href="#l-rlvr">6.3 RLVR &amp; GRPO</a><a href="#l-decode">6.4 Prompting &amp; decoding (HW5)</a><a href="#l-recap">6.5 Course recap &amp; reasoning</a><a href="#l-key" class="x">Key facts</a><a href="#l-gloss" class="x">Glossary &amp; flashcards</a><a href="#l-quiz" class="x">Part VI quiz</a>
 <div class="legend"><b>Box labels</b><span><span class="tg def">Definition</span> what a term means</span><span><span class="tg thm">Theorem</span> a guaranteed result</span><span><span class="tg fml">Formula</span> memorise this</span><span><span class="tg trp">Exam trap</span> common mistake</span></div>
 </div></aside>
 <main>
@@ -63,12 +69,12 @@ button,select,input{font:inherit;font-size:16px;color:inherit}html{scroll-paddin
 </style>
 <header class="band hero" id="top"><div class="wrap">
 <div><h1>Search and CSPs, made visible</h1>
-<p style="margin-top:10px;max-width:68ch">Every concept from the three CS 5804 decks, split into three parts. Each part has labelled definitions, theorems and formulas, live demos with a <b>predict</b> mode, quick checks, flashcards and a quiz that remembers what you missed.</p></div>
+<p style="margin-top:10px;max-width:68ch">Every concept from six CS 5804 decks (Search, Informed Search, CSPs, Game Playing, RL, Putting it all Together), plus HW5 and HW6, in six parts. Each part has labelled definitions, theorems and formulas, live demos with a <b>predict</b> mode, quick checks, flashcards and a quiz that remembers what you missed.</p></div>
 <div class="race">
 <div class="lane"><b>Breadth-first (blind)</b><span class="ct" id="cB">0 expanded</span><canvas id="hB"></canvas></div>
 <div class="lane"><b>A* with Manhattan h (informed)</b><span class="ct" id="cA">0 expanded</span><canvas id="hA"></canvas></div></div>
 <div class="key"><span><i style="background:#4cc98a"></i>start / goal</span><span><i style="background:#3157c0"></i>expanded</span><span><i style="background:#7b9bff"></i>fringe</span><span><i style="background:#46546f"></i>wall</span><span><i style="background:#ff6b6e"></i>path found</span><span>Same maze, same optimal path: the heuristic just wastes far less work.</span></div>
-<div class="parts"><a href="#u-prob" style="border-color:#7b9bff"><b>Part I · Uninformed search</b><span>Formulation, BFS, UCS, DFS, DLS, DFID, graph search</span></a><a href="#i-astar" style="border-color:#ff6b6e"><b>Part II · Informed search</b><span>A*, greedy, admissibility, relaxation, dominance, learned h</span></a><a href="#c-def" style="border-color:#4cc98a"><b>Part III · CSPs</b><span>Backtracking, MRV, LCV, FC, AC-3, structure, min-conflicts</span></a></div>
+<div class="parts"><a href="#u-prob" style="border-color:#7b9bff"><b>Part I · Uninformed search</b><span>Formulation, BFS, UCS, DFS, DLS, DFID, graph search</span></a><a href="#i-astar" style="border-color:#ff6b6e"><b>Part II · Informed search</b><span>A*, greedy, admissibility, relaxation, dominance, learned h</span></a><a href="#c-def" style="border-color:#4cc98a"><b>Part III · CSPs</b><span>Backtracking, MRV, LCV, FC, AC-3, structure, min-conflicts</span></a><a href="#g-types" style="border-color:#ffb547"><b>Part IV · Game playing</b><span>Minimax, expectiminimax, alpha-beta, eval functions, Nim</span></a><a href="#r-intro" style="border-color:#4fd1d9"><b>Part V · Reinforcement learning</b><span>Bandits, MDPs, Bellman, DP, MC, TD, Q-learning</span></a><a href="#l-rlhf" style="border-color:#ff7eb3"><b>Part VI · Putting it together</b><span>RLHF, DPO, RLVR, decoding (HW5), course recap</span></a></div>
 </div></header>
 
 <style>
@@ -699,6 +705,400 @@ function REMOVE-INCONSISTENT-VALUES(Xi, Xj)
 <div class="box tip"><span class="tg tip">To remember it longer</span>Retake each part's quiz tomorrow using <b>Retry missed only</b>, then again in three days. Flashcards marked "Again" come back sooner. Retrieval with spacing beats re-reading.</div>
 <p class="sm mut">Built from the CS 5804 decks: Search, Informed Search, Constraint Satisfaction Problems (Chapter 5).</p></div></section>
 </div>
+
+<!-- ================= PART IV ================= -->
+<style>
+:root{--teal:light-dark(#0f7a80,#4fd1d9);--pink:light-dark(#b02f68,#ff7eb3)}
+.pIV{--pc:var(--amber)}.pV{--pc:var(--teal)}.pVI{--pc:var(--pink)}
+.pIV .btn.pri,.pV .btn.pri,.pVI .btn.pri{color:light-dark(#fff,#0d1422)}
+.gt .mx{fill:color-mix(in srgb,var(--blue) 22%,var(--bg));stroke:var(--blue);stroke-width:2}
+.gt .mn{fill:color-mix(in srgb,var(--red) 20%,var(--bg));stroke:var(--red);stroke-width:2}
+.gt .lf{fill:var(--panel);stroke:var(--mut);stroke-width:1.5}
+.gt .ch{fill:var(--bg);stroke:var(--amber);stroke-width:2}
+.gt .on{stroke:var(--amber)!important;stroke-width:4!important}
+.gt .vis{opacity:1}.gt .unv{opacity:.45}
+.gt line{stroke:var(--mut);stroke-width:1.6}.gt line.pr{stroke:var(--red);stroke-dasharray:5 4;opacity:.7}.gt line.best{stroke:var(--green);stroke-width:4}
+.gt text{fill:var(--ink);text-anchor:middle;font-size:13px}.gt .vt{font-weight:700;font-size:14px}.gt .ab{font:600 11px "JetBrains Mono";fill:var(--mut)}.gt .cut{fill:var(--red);font-weight:700}
+.bins{display:flex;gap:14px;flex-wrap:wrap}.bins button{min-width:110px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:600 16px Inter}
+.bins button b{display:block;font:700 20px "Space Grotesk"}.bins button.pick{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,var(--bg))}
+.heaps{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;min-height:150px;padding:12px;background:var(--panel);border-radius:12px}
+.heap{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-width:70px}
+.coin{width:46px;height:20px;border-radius:50%;background:var(--amber);border:2px solid color-mix(in srgb,var(--amber) 60%,#000);cursor:pointer}
+.coin:hover,.coin:focus-visible{outline:3px solid var(--ink)}.heap span{font:600 13px Inter;color:var(--mut)}
+.mvs{display:flex;flex-wrap:wrap;gap:6px}.mvs span{font:600 13px "JetBrains Mono";padding:4px 8px;border-radius:7px;border:1.5px solid var(--line)}
+.mvs .w{border-color:var(--green);color:var(--green)}.mvs .l{border-color:var(--red);color:var(--red)}
+</style>
+<div class="pIV">
+<section class="ph"><div class="wrap"><h2>Part IV · Game playing</h2><p>Search where someone else moves too: adversarial search, minimax, alpha-beta, evaluation functions, Nim.</p></div></section>
+
+<section class="band" id="g-types"><div class="wrap">
+<h3 style="margin-top:0">4.1 From search to games</h3>
+<div class="box tip"><span class="tg tip">Recap link</span>Search explores a space systematically (uninformed) or with a psychic (heuristic). CSPs are a special case: the goal test decomposes, depth is limited so DFS works, and you can mix constraint propagation (arc consistency) with search. <b>Games add an opponent.</b></div>
+<div class="grid2"><div>
+<p><b>Classify a game on four axes:</b></p>
+<ul><li><b>Deterministic vs stochastic</b> (dice, coin flips)</li><li><b>1, 2 or n players</b></li><li><b>Zero-sum or not?</b></li><li><b>Observable / perfect information?</b> (can you see the whole state?)</li></ul></div>
+<div><div class="box def"><span class="tg def">Definition</span><dfn>Zero-sum game</dfn>: agents have <b>opposite</b> utilities, so we can think of a <b>single value</b> that one player maximises and the other minimises. Adversarial, pure competition. <dfn>General games</dfn>: agents have independent utilities, so cooperation, indifference or competition are all possible.</div>
+<div class="box def"><span class="tg def">Definition</span>Two-player zero-sum games are also called <dfn>adversarial search</dfn>.</div></div></div>
+<div class="box def"><span class="tg def">Modelling a 2-player zero-sum game</span>You can't guess what your opponent will do, so <b>actions become non-deterministic</b>. <b>Assume the best for you</b>: you'll do what it takes to win. <b>Assume the worst from your opponent</b>: they'll do what it takes to make you lose.</div>
+<div class="qc" data-set="g1"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="g-minimax" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">4.2 Minimax</h3>
+<p><b>Game 1 (slides):</b> you choose one of three bins, then I (your opponent) choose a number from that bin. You want the chosen number to be large. Click a bin to see what a rational opponent does.</p>
+<div class="bins" id="bins"></div><div class="msg" id="binMsg" style="margin-top:10px">Pick a bin.</div>
+<div class="keyg" style="margin-top:14px">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>Assign every state a value <b>from MAX's perspective</b>. If it's MAX's turn, the value is the <b>maximum</b> of its children's values; if it's MIN's turn, the <b>minimum</b>. Each state has one <dfn>minimax value</dfn>: the best achievable utility against a rational (optimal) adversary.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula</span><span class="f">MAX's turn: V(s) = max over s' ∈ successors(s) of V(s')</span><span class="f">MIN's turn: V(s') = min over s ∈ successors(s') of V(s)</span><span class="f">Terminal: V(s) = known utility</span></div></div>
+<div class="grid2"><pre style="background:var(--bg)">def value(state):
+    if state is terminal: return the state's utility
+    if the next agent is MAX: return max-value(state)
+    if the next agent is MIN: return min-value(state)
+
+def max-value(state):
+    v = -∞
+    for each successor of state:
+        v = max(v, value(successor))
+    return v
+
+def min-value(state):
+    v = +∞
+    for each successor of state:
+        v = min(v, value(successor))
+    return v</pre>
+<div><div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · efficiency</span>Minimax is just like exhaustive <b>DFS</b> over the game tree:<span class="f">Time O(b^m) · Space O(bm)</span>Chess: b ≈ 35, m ≈ 100, so an exact solution is completely infeasible. <b>But do we need to explore the whole tree?</b></div>
+<div class="box tip" style="background:var(--bg)"><span class="tg tip">Examples</span>Deterministic zero-sum games: tic-tac-toe, chess, checkers. One player maximises, the other minimises; players alternate turns. Tic-tac-toe terminal utilities are −1, 0, +1 (MIN wins, draw, MAX wins).</div></div></div>
+<div class="qc" data-set="g2"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="g-expecti"><div class="wrap">
+<h3 style="margin-top:0">4.3 Chance: expectiminimax</h3>
+<p><b>Game 2 (modified game):</b> you choose a bin, then a <b>coin is flipped</b>: if heads, your choice moves one bin to the left (with wrap-around, so A → C). Then I choose a number from the resulting bin. Toggle the coin on and off and compare.</p>
+<div class="ctl"><label class="lab"><input type="checkbox" id="coinOn" checked> Coin flip (chance node)</label></div>
+<svg class="gt fig" id="exSvg" viewBox="0 0 640 300" role="img" aria-label="Expectiminimax tree"></svg>
+<div class="keyg" style="margin-top:12px">
+<div class="box def"><span class="tg def">Definition</span>A <dfn>chance node</dfn> (circle) represents a random event. Its value is the <b>expected value</b> of its children: probability-weighted average, not max or min.</div>
+<div class="box fml"><span class="tg fml">Formula</span><span class="f">chance: V(s) = Σ_s' P(s' | s) · V(s')</span>Here π<sub>coin</sub>(s, a) = ½ for a ∈ {0, 1}. Result: V<sub>exptminmax</sub>(s<sub>start</sub>) = −2 (choose C), while plain minimax gives 1 (choose B).</div></div>
+<div class="qc" data-set="g3"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="g-ab" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">4.4 Alpha-beta pruning, animated</h3>
+<div class="keyg">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><span class="f">α = MAX's best option on the path to the root</span><span class="f">β = MIN's best option on the path to the root</span></div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Why pruning is safe (MIN version)</span>We're computing MIN-VALUE at node n, looping over its children, and n's estimate keeps dropping. Who cares about n's value? MAX, above it. Let α be the best value MAX can get at any choice point on the current path. If n becomes worse than α, MAX will avoid it, so <b>stop considering n's other children</b>: n is already bad enough that it won't be played. The MAX version is symmetric.</div></div>
+<div class="grid2"><pre style="background:var(--bg)">def max-value(state, α, β):
+    v = -∞
+    for each successor of state:
+        v = max(v, value(successor, α, β))
+        if v ≥ β: return v        # prune
+        α = max(α, v)
+    return v
+
+def min-value(state, α, β):
+    v = +∞
+    for each successor of state:
+        v = min(v, value(successor, α, β))
+        if v ≤ α: return v        # prune
+        β = min(β, v)
+    return v</pre>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Properties</span><ul style="margin:.3em 0;padding-left:1.2em"><li>Pruning has <b>no effect on the minimax value computed for the root</b>.</li><li>Values of intermediate nodes <b>might be wrong</b>: children of the root may have the wrong value, so the naive version won't let you do action selection.</li><li>Good child ordering improves pruning. Worst case: no improvement. With "perfect ordering": <b>O(b<sup>m/2</sup>)</b>, which doubles the solvable depth (full chess search is still hopeless).</li><li>A good ordering comes from IDS: "remember" best moves from shallower trees.</li><li>A simple example of <dfn>metareasoning</dfn>: computing about what to compute.</li></ul></div></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab: step through minimax or alpha-beta</h4>
+<div class="ctl"><select id="abTree" aria-label="Tree"><option value="slide">Slide example (3 12 8 | 2 4 6 | 14 5 2)</option><option value="try1">Try it yourself (10 8 | 4 50)</option><option value="try2">Try2 it yourself (depth 3)</option><option value="rand">Random tree (b = 3, depth 3)</option></select>
+<select id="abMode" aria-label="Algorithm"><option value="ab">Alpha-beta</option><option value="mm">Plain minimax</option></select>
+<label class="lab"><input type="checkbox" id="abRev"> Reverse child order</label></div>
+<div class="demo"><svg class="gt" id="abSvg" role="img" aria-label="Game tree"></svg>
+<div class="sidep"><div class="msg" id="abMsg"></div><div class="stats" id="abStats"></div>
+<div class="abar"><button class="btn" id="ab-first" aria-label="Restart">⏮</button><button class="btn" id="ab-prev" aria-label="Back">◀</button><button class="btn pri" id="ab-play">▶ Play</button><button class="btn" id="ab-next" aria-label="Forward">▶|</button></div>
+<div class="prog"><div id="abProg"></div></div>
+<p class="sm mut" style="margin:0">▲ blue = MAX, ▼ red = MIN, squares = leaves. Under each node: [α, β] when it was last updated. Red dashed edges were pruned. Green edge = MAX's chosen move.</p></div></div>
+<div class="qc" data-set="g4"><b>Quick check: use the lab</b></div>
+</div></section>
+
+<section class="band" id="g-limits"><div class="wrap">
+<h3 style="margin-top:0">4.5 Resource limits and evaluation functions</h3>
+<div class="keyg">
+<div class="box def"><span class="tg def">Problem → solution</span>In realistic games you can't search to the leaves. <b>Depth-limited search</b>: search only to a limited depth, and replace terminal utilities with an <dfn>evaluation function</dfn> for non-terminal positions.</div>
+<div class="box fml"><span class="tg fml">Worked numbers (slide)</span>100 s per move × 10K nodes/s = <b>1M nodes per move</b>. α-β reaches about <b>depth 8</b>: a decent chess program.</div>
+<div class="box trp"><span class="tg trp">Consequences</span>The <b>guarantee of optimal play is gone</b>. More plies make a BIG difference. Use <b>iterative deepening</b> for an <dfn>anytime algorithm</dfn>: always have a move ready.</div>
+<div class="box fml"><span class="tg fml">Formula</span>The ideal evaluation function returns the actual minimax value of the position. In practice it's typically a <b>weighted linear sum of features</b>:<span class="f">Eval(s) = w₁f₁(s) + w₂f₂(s) + … + wₙfₙ(s)</span>e.g. f₁(s) = (number of white queens − number of black queens).</div></div>
+<div class="qc" data-set="g5"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="g-nim" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">4.6 Nim (HW6 Q4): play against minimax</h3>
+<div class="grid2"><div><p><b>Given:</b> stacks of coins. <b>Move:</b> take 1 or more coins from the <b>same</b> stack. <b>Goal:</b> the player who takes the last coin(s) wins (<dfn>normal play</dfn>), or can be played in the opposite sense: the last mover <b>loses</b> (<dfn>misère</dfn>).</p>
+<p>HW6 used heaps (1, 1, 2) with MAX to move; utility +1 if MAX wins, −1 if MIN wins. A state (0, 0, 0) has no legal move; normal and misère just flip the signs of terminal utilities, so the tree's shape stays the same.</p></div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">HW6 results (checked by the lab below)</span>Complete tree: <b>46 nodes</b>. Root value +1 in both games, but the optimal first moves differ. <b>Normal:</b> remove both coins from heap 3 → (1, 1, 0). <b>Misère:</b> remove one coin from heap 3 → (1, 1, 1). Alpha-beta visits (heaps left to right, removals largest first): normal 36, misère 33. Reversed order: 30 and 28.</div></div>
+<div class="ctl"><select id="nimMode" aria-label="Rules"><option value="normal">Normal: last mover wins</option><option value="misere">Misère: last mover loses</option></select>
+<label class="lab">Heaps <input type="text" id="nimHeaps" value="1 1 2" style="width:110px"></label><button class="btn" id="nimNew">New game</button><label class="lab"><input type="checkbox" id="nimHint" checked> Show minimax value of each move</label></div>
+<div class="heaps" id="nimBoard"></div>
+<div class="msg" id="nimMsg" style="margin-top:10px"></div>
+<div class="mvs" id="nimMoves" style="margin-top:8px"></div>
+<div class="stats" id="nimStats" style="margin-top:10px"></div>
+<p class="sm mut">You are MAX and move first. Click a coin to take it and every coin above it from that heap. The AI (MIN) replies with a minimax-optimal move.</p>
+<div class="qc" data-set="g6"><b>Quick check: Nim</b></div>
+</div></section>
+
+<section class="band" id="g-key"><div class="wrap"><h3 style="margin-top:0">Part IV key facts: definitions, theorems, formulas</h3><div class="keyg" id="kG"></div></div></section>
+<section class="band" id="g-gloss" style="background:var(--panel)"><div class="wrap"><h3 style="margin-top:0">Part IV glossary and flashcards</h3><div class="fc" data-deck="G"></div></div></section>
+<section class="band quiz" id="g-quiz"><div class="wrap"><h3 style="margin-top:0">Part IV quiz</h3><div data-quiz="G"></div></div></section>
+</div>
+
+<!-- ================= PART V ================= -->
+<style>
+.arms{display:flex;flex-wrap:wrap;gap:8px}.arms button{min-width:76px;min-height:64px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:600 14px Inter}
+.arms button b{display:block;font:700 17px "Space Grotesk"}.arms button.hi{border-color:var(--pc)}
+.chart{width:100%;height:230px;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.gw{display:grid;gap:3px;max-width:340px}.gw div{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px "JetBrains Mono";background:var(--panel);border:1px solid var(--line);position:relative}
+.gw .t{background:var(--ink);color:var(--bg)}.gw .x{background:color-mix(in srgb,var(--red) 30%,var(--bg))}.gw .g{background:color-mix(in srgb,var(--green) 30%,var(--bg))}
+.gw small{font:700 15px Inter;color:var(--pc)}
+.vtbl td,.vtbl th{padding:5px 8px;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.vtbl tr.now td{background:color-mix(in srgb,var(--pc) 16%,var(--bg));font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:800px){.three{grid-template-columns:minmax(0,1fr)}}
+.three svg{width:100%;height:auto;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
+</style>
+<div class="pV">
+<section class="ph"><div class="wrap"><h2>Part V · Reinforcement learning</h2><p>No one hands you the bins and numbers: you learn by acting, observing and being rewarded.</p></div></section>
+
+<section class="band" id="r-intro"><div class="wrap">
+<h3 style="margin-top:0">5.1 What RL is</h3>
+<p><b>Bridge from games:</b> what if you aren't given the bins and numbers? You can only learn by experimenting: you choose a bin, and you're told the final number. What do you do?</p>
+<div class="keyg">
+<div class="box def"><span class="tg def">Definition</span><dfn>Reinforcement learning</dfn>: learning to solve <b>sequential decision problems</b> via <b>repeated interactions</b> with an environment. General schema: take action → observe new state + reward → rinse and repeat.</div>
+<div class="box def"><span class="tg def">Definition</span><b>Learning</b> here = trying out actions and figuring out the best action to take in different states. Hence the <dfn>exploration vs exploitation</dfn> dilemma.</div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Reward</dfn>: short-term feedback given upon reaching a state by taking an action; associated with an (s, a) pair. <dfn>Value</dfn>: <b>expected value of cumulative rewards</b>; associated with a (policy, s) pair or an (s, a) pair.</div>
+<div class="box def"><span class="tg def">Key characteristics</span>You observe states, take actions and observe new states. You get rewards but must explore actions to understand the reward distribution. Actions may have <b>long-term consequences</b>: when a reward arrives, who gets the credit (or blame)? That's the <dfn>credit assignment</dfn> problem.</div></div>
+<p class="sm"><b>Examples:</b> autonomous driving (under various conditions), game playing (chess, checkers, Go, backgammon), chip manufacturing, protein folding.</p>
+<div class="qc" data-set="r1"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="r-bandit" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">5.2 Multi-armed bandits: one-step RL</h3>
+<div class="keyg">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>k-armed bandit</dfn>: the simplest RL, a single-step game. At each step you choose an action A<sub>t</sub> = a and get a reward from an unknown distribution, i.i.d.<span class="f">q*(a) = E[R_t | A_t = a]</span>Goal: maximise total reward over time.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Action-value estimate</dfn> Q<sub>t</sub>(a) ≈ q*(a). Greedy action A*<sub>t</sub> = argmax<sub>a</sub> Q<sub>t</sub>(a). <b>Exploitation</b>: choose A*<sub>t</sub>. <b>Exploration</b>: choose anything else. You can't exploit or explore all the time.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · sample average</span><span class="f">Q_t(a) = (1/N_t(a)) Σ_{τ<t} R_τ·1[A_τ = a]</span>N<sub>t</sub>(a) = times a was chosen before t. Converges: Q<sub>t</sub>(a) → q*(a) as N<sub>t</sub>(a) → ∞.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · ε-greedy</span><span class="f">A_t = A*_t with prob. 1 − ε; a random action otherwise</span>The simplest way to balance exploration and exploitation.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · incremental update</span><span class="f">Q_{n+1} = Q_n + (1/n)[R_n − Q_n]</span><span class="f">NewEstimate ← OldEstimate + StepSize·[Target − OldEstimate]</span>Derivation: Q<sub>n+1</sub> = (1/n)Σ<sub>i≤n</sub>R<sub>i</sub> = (1/n)(R<sub>n</sub> + (n−1)Q<sub>n</sub>) = Q<sub>n</sub> + (1/n)(R<sub>n</sub> − Q<sub>n</sub>).</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · non-stationary</span>If true values drift, the sample average is inappropriate (it weighs old rewards as much as new ones). Track with a <b>constant step size</b>:<span class="f">Q_{n+1} = Q_n + α[R_n − Q_n], α ∈ (0, 1]</span></div>
+<div class="box thm" style="background:var(--bg)"><span class="tg thm">Stochastic approximation conditions</span>Q<sub>t</sub>(a) → q*(a) with probability 1 if<span class="f">Σ α_n(a) = ∞ and Σ α_n²(a) < ∞</span>α<sub>n</sub> = 1/n ✓ · α<sub>n</sub> = 1/n² ✗ (steps too small) · α<sub>n</sub> = c ✗ (never settles, but good for non-stationary).</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · UCB</span>Explore "promising" actions first, not uniformly at random:<span class="f">A_t = argmax_a [ Q_t(a) + c·√(ln t / N_t(a)) ]</span>An action with N<sub>t</sub>(a) = 0 is chosen first. The second term is the size of a one-sided confidence interval: rarely-tried actions get a bonus.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Optimistic initial values</span>All methods so far depend on Q<sub>1</sub>. Setting Q<sub>1</sub>(a) = 5 (above any real value) with greedy and α = 0.1 makes every arm "disappointing", which forces early exploration. Slow start, then beats realistic ε-greedy on the slide testbed.</div>
+</div>
+<pre style="background:var(--bg)">A simple bandit algorithm
+Initialize, for a = 1 to k:  Q(a) ← 0,  N(a) ← 0
+Loop forever:
+    A ← argmax_a Q(a)  with probability 1 − ε  (breaking ties randomly)
+        a random action with probability ε
+    R ← bandit(A)
+    N(A) ← N(A) + 1
+    Q(A) ← Q(A) + (1/N(A)) [R − Q(A)]</pre>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab A: be the agent</h4>
+<p class="sm">Five slot machines with hidden true values q*(a); rewards are q*(a) + noise. You get 30 pulls. Watch your estimates Q and counts N update with the incremental rule.</p>
+<div class="arms" id="armBtns"></div>
+<div class="ctl"><button class="btn" id="armReveal">Reveal true values</button><button class="btn" id="armNew">New machines</button></div>
+<div class="msg" id="armMsg"></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab B: 10-armed testbed simulation (like the slides)</h4>
+<p class="sm">Each run draws q*(a) ~ N(0, 1) for 10 arms, with rewards ~ N(q*(a), 1), over 1000 steps; results are averaged over the runs.</p>
+<div class="ctl"><label class="lab">runs <select id="bRuns"><option>100</option><option selected>300</option><option>1000</option></select></label>
+<label class="lab"><input type="checkbox" class="bm" value="g" checked> greedy (ε = 0)</label><label class="lab"><input type="checkbox" class="bm" value="e01" checked> ε = 0.01</label><label class="lab"><input type="checkbox" class="bm" value="e1" checked> ε = 0.1</label><label class="lab"><input type="checkbox" class="bm" value="opt"> optimistic Q₁ = 5, greedy, α = 0.1</label><label class="lab"><input type="checkbox" class="bm" value="ucb"> UCB c = 2</label>
+<button class="btn pri" id="bRun">Run simulation</button></div>
+<div class="grid2"><div><div class="sm mut">Average reward</div><canvas class="chart" id="bc1"></canvas></div><div><div class="sm mut">% optimal action</div><canvas class="chart" id="bc2"></canvas></div></div>
+<div class="sm" id="bLeg" style="margin-top:6px"></div>
+<div class="qc" data-set="r2"><b>Quick check: bandits</b></div>
+</div></section>
+
+<section class="band" id="r-mdp"><div class="wrap">
+<h3 style="margin-top:0">5.3 Markov decision processes</h3>
+<div class="grid2"><svg class="fig" viewBox="0 0 420 200" role="img" aria-label="Agent environment loop"><rect x="150" y="20" width="120" height="44" rx="10" fill="var(--panel)" stroke="var(--pc)" stroke-width="2"/><text x="210" y="48" text-anchor="middle" font-weight="700" fill="var(--ink)">Agent</text><rect x="150" y="130" width="120" height="44" rx="10" fill="var(--panel)" stroke="var(--pc)" stroke-width="2"/><text x="210" y="158" text-anchor="middle" font-weight="700" fill="var(--ink)">Environment</text><path d="M270 42 H370 V152 H275" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="378" y="100" fill="var(--ink)" font-size="13">action Aₜ</text><path d="M150 152 H60 V42 H145" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="8" y="92" fill="var(--ink)" font-size="13">state Sₜ₊₁</text><text x="8" y="110" fill="var(--ink)" font-size="13">reward Rₜ₊₁</text><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs></svg>
+<div><div class="box def"><span class="tg def">Definition</span>An <dfn>MDP</dfn> consists of a state space 𝒮, an action space 𝒜, a reward space ℛ and environment dynamics <span class="f">p(s', r | s, a) = Pr{S_{t+1}=s', R_{t+1}=r | S_t=s, A_t=a}</span>The MDP is <b>finite</b> if 𝒮, 𝒜, ℛ are finite. Derived: p(s'|s, a) = Σ<sub>r</sub> p(s', r|s, a) and r(s, a) = Σ<sub>r</sub> r Σ<sub>s'</sub> p(s', r|s, a).</div></div></div>
+<div class="keyg">
+<div class="box def"><span class="tg def">Definition</span><dfn>Markov property</dfn>: the future state and reward are independent of past states and actions, given the current state and action.<span class="f">Pr{S_{t+1},R_{t+1} | S_t,A_t,…,S_0,A_0} = Pr{S_{t+1},R_{t+1} | S_t,A_t}</span>The state is a sufficient summary of history, so the optimal decision in S<sub>t</sub> doesn't depend on past decisions. Designing compact Markov states is "engineering work".</div>
+<div class="box def"><span class="tg def">Definition</span>A <dfn>policy</dfn> π(a|s) = probability of choosing action a in state s. A <b>deterministic</b> policy is π(s) = a. An MDP coupled with a fixed policy is a <dfn>Markov chain</dfn>.</div>
+<div class="box def"><span class="tg def">Reward hypothesis</span>All goals can be described by maximising the expected value of cumulative scalar rewards. Rewards specify <b>what</b> the goal is, not <b>how</b> to achieve it. Reward design is engineering work too.</div>
+<div class="box fml"><span class="tg fml">Formula · returns</span>Episodic (terminating, ends at T):<span class="f">G_t = R_{t+1} + R_{t+2} + … + R_T = R_{t+1} + G_{t+1}</span>Continuing, with discount γ ∈ [0, 1):<span class="f">G_t = Σ_{k≥0} γ^k R_{t+1+k} = R_{t+1} + γ G_{t+1}</span>Bounded: G ≤ r<sub>max</sub>/(1 − γ). Low γ is short-sighted, high γ is far-sighted. Terminal states can be <dfn>absorbing</dfn> (self-loop, reward 0).</div></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">The recycling robot (slides)</h4>
+<div class="grid2"><div class="scroll"><table class="tsm"><thead><tr><th>s</th><th>a</th><th>s'</th><th>p(s'|s,a)</th><th>r</th></tr></thead><tbody>
+<tr><td>high</td><td>search</td><td>high</td><td>α</td><td>r_search</td></tr><tr><td>high</td><td>search</td><td>low</td><td>1 − α</td><td>r_search</td></tr><tr><td>low</td><td>search</td><td>high</td><td>1 − β</td><td>−3 (rescued)</td></tr><tr><td>low</td><td>search</td><td>low</td><td>β</td><td>r_search</td></tr><tr><td>high</td><td>wait</td><td>high</td><td>1</td><td>r_wait</td></tr><tr><td>low</td><td>wait</td><td>low</td><td>1</td><td>r_wait</td></tr><tr><td>low</td><td>recharge</td><td>high</td><td>1</td><td>0</td></tr></tbody></table></div>
+<div><p class="sm">States: high or low battery. Actions: search for a can, wait for someone to bring one, recharge (only when low). Rewards: cans collected. Searching on a low battery can flatten it, and the robot is rescued at a cost of −3.</p><p class="sm">An example stochastic policy: π(search|high) = 0.9, π(wait|high) = 0.1; π(search|low) = 0.2, π(wait|low) = 0.3, π(recharge|low) = 0.5. Deterministic: high → search, low → recharge.</p></div></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab: compute a return</h4>
+<div class="ctl"><label class="lab">Rewards R₁, R₂, … <input type="text" id="retR" value="-1, -1, -1, 10" style="width:180px"></label><label class="lab">γ <input type="range" id="retG" min="0" max="1" step="0.05" value="0.9"> <b id="retGv">0.9</b></label></div>
+<div class="msg" id="retOut"></div>
+<div class="qc" data-set="r3"><b>Quick check: MDPs and returns</b></div>
+</div></section>
+
+<section class="band" id="r-value" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">5.4 Value functions and Bellman equations</h3>
+<div class="keyg">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>State-value function</dfn>: expected return starting in s and following π.<span class="f">v_π(s) = E_π[G_t | S_t = s]</span><dfn>Action-value function</dfn>: expected return starting in s, taking a, then following π.<span class="f">q_π(s, a) = E_π[G_t | S_t = s, A_t = a]</span></div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · Bellman expectation equations</span>Because of the Markov property, values are recursive (a one-step look-ahead tree):<span class="f">v_π(s) = Σ_a π(a|s) Σ_{s',r} p(s',r|s,a) [r + γ v_π(s')]</span><span class="f">q_π(s,a) = Σ_{s',r} p(s',r|s,a) [r + γ v_π(s')]</span></div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span>π is <dfn>optimal</dfn> if v<sub>π</sub>(s) = v*(s) = max<sub>π'</sub> v<sub>π'</sub>(s) (equivalently q* for q). For any optimal π: ∀π̂ ∀s: v<sub>π</sub>(s) ≥ v<sub>π̂</sub>(s).</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · Bellman optimality equations</span>No reference to a policy: replace the average over actions with a <b>max</b>.<span class="f">v*(s) = max_a Σ_{s',r} p(s',r|s,a) [r + γ v*(s')]</span><span class="f">q*(s,a) = Σ_{s',r} p(s',r|s,a) [r + γ max_a' q*(s',a')]</span></div></div>
+<div class="box tip"><span class="tg tip">Memory hook</span>Expectation equation = <b>average</b> over π's actions. Optimality equation = <b>max</b> over actions. Both average over the environment's randomness p(s', r|s, a), because you control your actions, not the world.</div>
+<p class="sm"><b>Gridworld example (slides):</b> 5×5 grid, moves N/S/E/W; −1 for bumping off the grid; any action from A gives +10 and jumps to A', any action from B gives +5 and jumps to B'; 0 otherwise. For the random policy (¼ each, γ = 0.9), A's value is 8.8 (less than 10, because A' sits next to the edge), while B's is 5.3 (more than 5). Under the optimal policy, v*(A) = 24.4.</p>
+<div class="qc" data-set="r4"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="r-dp"><div class="wrap">
+<h3 style="margin-top:0">5.5 Dynamic programming: when you know the model</h3>
+<div class="keyg">
+<div class="box def"><span class="tg def">Definition</span><dfn>Dynamic programming (DP)</dfn>: a family of algorithms that compute optimal policies by using the Bellman equations as update operators. It <b>assumes knowledge of all MDP components</b> (𝒮, 𝒜, ℛ, p(s', r|s, a)).</div>
+<div class="box def"><span class="tg def">Definition</span><dfn>Policy iteration</dfn> alternates <b>policy evaluation</b> (compute v<sub>π</sub>) and <b>policy improvement</b> (make π greedy w.r.t. v<sub>π</sub>):<span class="f">π₀ →E v_π₀ →I π₁ →E v_π₁ →I π₂ … → π* → v*</span>It converges to the optimal policy π*.</div>
+<div class="box fml"><span class="tg fml">Formula · policy improvement</span><span class="f">π'(s) = argmax_a q_π(s,a) = argmax_a Σ p(s',r|s,a)[r + γ v_π(s')]</span></div>
+<div class="box fml"><span class="tg fml">Formula · value iteration (HW6 Q5)</span>Apply the Bellman <b>optimality</b> backup directly, synchronously:<span class="f">V_{k+1}(s) = max_a Σ p(s',r|s,a)[r + γ V_k(s')]</span>Stop when Δ = max<sub>s</sub>|V<sub>k+1</sub>(s) − V<sub>k</sub>(s)| &lt; θ.</div></div>
+<pre>Iterative Policy Evaluation
+Input π, the policy to be evaluated
+Initialize V(s) = 0 for all s ∈ S+
+Repeat
+    Δ ← 0
+    For each s ∈ S:
+        v ← V(s)
+        V(s) ← Σ_a π(a|s) Σ_{s',r} p(s',r|s,a)[r + γV(s')]
+        Δ ← max(Δ, |v − V(s)|)
+until Δ < θ (a small positive number)
+Output V ≈ v_π</pre>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab A: iterative policy evaluation on the slides' 4×4 gridworld</h4>
+<p class="sm">Grey corners are terminal. R = −1 on every transition, γ = 1, uniform random policy (¼ each). Step k forward and compare with the slide: k = 1 gives all −1; k = ∞ gives −14 / −20 / −22. (The slide truncates −1.75 to −1.7.) Arrows show the policy that is greedy with respect to the current V. It becomes optimal long before V converges.</p>
+<div class="ctl"><button class="btn" id="gwPrev">◀ k − 1</button><button class="btn pri" id="gwNext">k + 1 ▶</button><button class="btn" id="gwInf">k = ∞</button><button class="btn" id="gwReset">k = 0</button><b id="gwK" style="font:700 18px 'Space Grotesk'"></b></div>
+<div class="grid2"><div class="gw" id="gwV" style="grid-template-columns:repeat(4,1fr)"></div><div class="gw" id="gwP" style="grid-template-columns:repeat(4,1fr)"></div></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab B: HW6 Q5 value iteration</h4>
+<div class="grid2"><div><p class="sm">Grid (top row A B C D, bottom row S X X G). G is terminal. Off-grid: self-loop, −1. Entering X: −10 and teleport to S. Every other move, including into G: −1. Deterministic, γ = 0.9, V₀ = 0, synchronous updates, stop when Δ &lt; 10⁻⁶.</p>
+<div class="gw" id="viGrid" style="grid-template-columns:repeat(4,1fr);max-width:380px"></div>
+<div class="ctl"><button class="btn pri" id="viStep">Next iteration</button><button class="btn" id="viAll">Run to convergence</button><button class="btn" id="viReset">Reset</button></div></div>
+<div class="scroll"><table class="vtbl" id="viTbl"></table></div></div>
+<div class="box fml"><span class="tg fml">HW6 Q5(a) · policy evaluation by back-substitution</span>π: S Up, A B C Right, D Down. Deterministic, so V<sup>π</sup>(s) = r + 0.9V<sup>π</sup>(next). From V(G) = 0: D = −1, C = −1.9, B = −2.71, A = −3.439, S = −4.0951. Value iteration converges to the same values, with the final values first appearing at iteration 5 and Δ₆ = 0, so it takes <b>6 iterations</b>.</div>
+<div class="qc" data-set="r5"><b>Quick check: DP</b></div>
+</div></section>
+
+<section class="band" id="r-mf" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">5.6 Learning from experience: Monte Carlo, TD, Q-learning</h3>
+<div class="box tip" style="background:var(--bg)"><span class="tg tip">Recap</span>DP assumes we know the transition probabilities and rewards. In reality we have to <b>experience</b> episodes and learn from them, with <b>Monte Carlo</b> methods or <b>temporal-difference</b> methods.</div>
+<div class="keyg">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Monte Carlo (MC)</dfn> methods learn value functions from <b>complete episodes</b> E = ⟨S₀, A₀, R₁, S₁, …, S<sub>T</sub>⟩, from real or simulated experience. They need no model p(s', r|s, a), only sampled episodes.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · MC policy evaluation</span>Average the sampled returns:<span class="f">v_π(s) ≈ (1/|𝓔(s)|) Σ_{visits} G</span><dfn>First-visit MC</dfn> counts only the first time s appears in each episode; <dfn>every-visit MC</dfn> counts all of them. Both converge to v<sub>π</sub>(s) as |𝓔(s)| → ∞.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Why action values?</span>MC can learn v<sub>π</sub> without a model, but <b>improving</b> π from v<sub>π</sub> requires a model (to look one step ahead). So estimate q<sub>π</sub>(s, a) and improve with π'(s) = argmax<sub>a</sub> q<sub>π</sub>(s, a), no model needed. This needs every (s, a) visited infinitely often, e.g. <dfn>exploring starts</dfn>.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · ε-soft policy (MC control)</span>For A* = argmax<sub>a</sub> Q(s, a):<span class="f">π(a|s) = 1 − ε + ε/|𝒜(s)| if a = A*; ε/|𝒜(s)| otherwise</span>Full MC loop: evaluation Q → q<sub>π</sub>, improvement π → greedy(Q).</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Temporal-difference (TD)</dfn> learning updates a guess from the <b>next guess</b> (bootstrapping), one step at a time, without waiting for the episode to end. Thanksgiving: "3 years to graduation", and a year later still "3 years". Each answer should have been corrected by the next one.<span class="f">TD(0): V(S) ← V(S) + α[R + γV(S') − V(S)]</span></div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · Q-learning (HW6 Q5c)</span><span class="f">Q(S,A) ← Q(S,A) + α[R + γ max_a Q(S',a) − Q(S,A)]</span>Q(terminal, ·) = 0. Choose A from S with a policy derived from Q (e.g. ε-greedy). <b>Model-free</b> and <b>off-policy</b>: it learns the greedy policy's values while behaving exploratorily.</div></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Backups: how much each method looks at</h4>
+<div class="three"><div><svg id="bkDP" viewBox="0 0 200 150" role="img" aria-label="DP backup"></svg><p class="sm"><b>DP</b>: one step deep, <b>all</b> branches (full expectation, needs the model).</p></div><div><svg id="bkMC" viewBox="0 0 200 150" role="img" aria-label="MC backup"></svg><p class="sm"><b>MC</b>: <b>one sampled path all the way</b> to the terminal state T.</p></div><div><svg id="bkTD" viewBox="0 0 200 150" role="img" aria-label="TD backup"></svg><p class="sm"><b>TD</b>: <b>one sampled step</b> (S<sub>t</sub>, R<sub>t+1</sub>, S<sub>t+1</sub>), then bootstrap.</p></div></div>
+<div class="scroll"><table class="stack" style="background:var(--bg)"><thead><tr><th></th><th>DP</th><th>Monte Carlo</th><th>TD / Q-learning</th></tr></thead><tbody>
+<tr><td>Needs model p(s', r|s, a)?</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Learns from</td><td>Full expected backup</td><td>Complete episodes</td><td>Single transitions</td></tr><tr><td>Bootstraps (uses its own estimates)?</td><td>Yes</td><td>No (uses actual G)</td><td>Yes</td></tr><tr><td>Update time</td><td>Sweeps over states</td><td>End of episode</td><td>Every step</td></tr></tbody></table></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab A: driving home, MC vs TD (α = 1)</h4>
+<div class="ctl"><button class="btn pri" id="dhMC">Monte Carlo updates</button><button class="btn" id="dhTD">TD updates</button></div>
+<svg class="fig" id="dhSvg" viewBox="0 0 640 260" role="img" aria-label="Driving home predictions"></svg>
+<p class="sm" id="dhMsg"></p>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab B: Q-learning on the HW6 grid</h4>
+<div class="ctl"><label class="lab">α <input type="number" id="qlA" value="0.5" step="0.1" min="0.05" max="1" style="width:76px"></label><label class="lab">ε <input type="number" id="qlE" value="0.2" step="0.05" min="0" max="1" style="width:76px"></label><button class="btn pri" id="ql1">Run 1 episode</button><button class="btn" id="ql50">Run 50 episodes</button><button class="btn" id="qlR">Reset Q = 0</button></div>
+<div class="grid2"><div><div class="gw" id="qlGrid" style="grid-template-columns:repeat(4,1fr);max-width:380px"></div><div class="msg" id="qlMsg" style="margin-top:8px"></div></div><div class="scroll"><table class="vtbl" id="qlTbl"></table></div></div>
+<p class="sm mut">Same rules as Lab B in 5.5 (γ = 0.9). Arrows = greedy action argmax<sub>a</sub> Q(s, a). After enough episodes, Q(s, greedy) approaches V*: S −4.10, A −3.44, B −2.71, C −1.9, D −1. No model is used, only sampled transitions.</p>
+<div class="box tip"><span class="tg tip">History</span>Two early game-playing programs, <b>Samuel's checkers</b> and <b>TD-Gammon</b>, led to breakthroughs in AI.</div>
+<div class="qc" data-set="r6"><b>Quick check: MC, TD, Q-learning</b></div>
+</div></section>
+
+<section class="band" id="r-key"><div class="wrap"><h3 style="margin-top:0">Part V key facts: definitions, theorems, formulas</h3><div class="keyg" id="kR"></div></div></section>
+<section class="band" id="r-gloss" style="background:var(--panel)"><div class="wrap"><h3 style="margin-top:0">Part V glossary and flashcards</h3><div class="fc" data-deck="R"></div></div></section>
+<section class="band quiz" id="r-quiz"><div class="wrap"><h3 style="margin-top:0">Part V quiz</h3><div data-quiz="R"></div></div></section>
+</div>
+
+<!-- ================= PART VI ================= -->
+<style>
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:800px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.pipe>div{border-radius:14px;padding:14px;background:var(--panel);border-top:5px solid var(--pc)}.pipe b{font:700 17px "Space Grotesk";display:block;margin-bottom:4px}
+.bars2 .r{display:grid;grid-template-columns:70px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars2 .b{height:18px;border-radius:5px;background:var(--line);overflow:hidden}.bars2 .b i{display:block;height:100%;background:var(--pc)}
+.bars2 .r.off{opacity:.35}
+</style>
+<div class="pVI">
+<section class="ph"><div class="wrap"><h2>Part VI · Putting it all together</h2><p>RL is a key step in LLM post-training: RLHF, reward models, DPO, RLVR. Plus the LLM decoding ideas from HW5, and the course recap.</p></div></section>
+
+<section class="band" id="l-rlhf"><div class="wrap">
+<h3 style="margin-top:0">6.1 RL from human feedback (RLHF)</h3>
+<div class="keyg">
+<div class="box def"><span class="tg def">The setup</span>A language model p₀ writes summaries; a human scores each one (e.g. R = 8.0 for a faithful summary, R = 1.2 for an off-topic one). That score is the RL reward.</div>
+<div class="box def"><span class="tg def">Problem 1: humans are expensive</span>RL needs millions of scored samples, and you can't put a human in the loop for every one. Fix: collect human scores <b>once</b>, then train a <dfn>reward model</dfn> RM<sub>φ</sub>(s) ≈ R(s) (a text regressor, usually initialised from the LM itself) and use it to score new outputs instantly.</div>
+<div class="box def"><span class="tg def">Problem 2: humans are whimsical</span><b>Absolute ratings disagree</b>: the same summary gets 8/10, 5/10 and 9/10, because each person has their own scale and it drifts over time. <b>Rankings agree.</b> So ask "which is better?" Pairwise comparisons are faster to collect and far more consistent.</div>
+<div class="box fml"><span class="tg fml">Formula · Bradley–Terry</span><span class="f">P(s_w ≻ s_l) = σ(RM_φ(s_w) − RM_φ(s_l))</span>Reward-model loss:<span class="f">L_RM = −log σ(r_φ(x, y_w) − r_φ(x, y_l))</span>y<sub>w</sub> = chosen (winner), y<sub>l</sub> = rejected (loser).</div></div>
+<div class="pipe" style="margin-top:12px"><div><b>Step 1 · Imitate</b><span class="sm">Supervised fine-tuning (SFT): labelers write good answers; fine-tune the LM on them → SFT model π<sub>ref</sub>.</span></div><div><b>Step 2 · Learn to judge</b><span class="sm">Reward model: sample several answers per prompt; humans rank them (A &gt; C &gt; B) → reward model r<sub>φ</sub>.</span></div><div><b>Step 3 · Optimize</b><span class="sm">RL: the policy writes an answer, r<sub>φ</sub> scores it, and <b>PPO</b> pushes up high-scoring answers.</span></div></div>
+<div class="box fml"><span class="tg fml">Formula · step-3 objective</span><span class="f">max_θ E[r_φ(x, y)] − β · KL(π_θ ‖ π_ref)</span>The <b>KL term is a leash</b>: stay close to the SFT model, so the policy can't drift into text that only fools the reward model. Humans are needed only in steps 1–2; step 3 can run millions of times without them.</div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab: Bradley–Terry</h4>
+<div class="ctl"><label class="lab">RM(s_w) <input type="range" id="btW" min="-4" max="4" step="0.1" value="1.5"> <b id="btWv"></b></label><label class="lab">RM(s_l) <input type="range" id="btL" min="-4" max="4" step="0.1" value="0.5"> <b id="btLv"></b></label></div>
+<div class="msg" id="btOut"></div>
+<div class="keyg" style="margin-top:12px">
+<div class="box tip"><span class="tg tip">RLHF gains</span>On summarisation, the fraction of outputs preferred to the reference summaries rises with model size (1.3B → 12.9B), ordered <b>human feedback (RL) &gt; reference &gt; supervised learning &gt; pretrain only</b>. RLHF beats even the human references.</div>
+<div class="box tip"><span class="tg tip">InstructGPT (Ouyang et al. 2022)</span>Scales RLHF to tens of thousands of tasks with the same 3 steps. Prompts come from labelers (plain, few-shot, user-based) and API users. Use cases: <b>generation 45.6%</b>, open QA 12.4%, brainstorming 11.2%, chat 8.4%, rewrite 6.6%, summarization 4.2%, classification 3.5%, other 3.5%, closed QA 2.6%, extract 1.9%. Prompts used: SFT ≈ 13K, RM ≈ 33K, PPO ≈ 31K. Open-ended generation dominates: exactly where there is no single correct answer.</div>
+<div class="box tip"><span class="tg tip">How ChatGPT works</span>(1) <b>Instruction fine-tuning</b>: human AI trainers play both sides of conversations, mixed with InstructGPT data in dialogue format. (2) <b>RLHF</b>: trainers rank sampled alternative completions, a reward model is trained on them, and the model is fine-tuned with <b>PPO</b> over several iterations.</div></div>
+<div class="qc" data-set="l1"><b>Quick check: RLHF</b></div>
+</div></section>
+
+<section class="band" id="l-dpo" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">6.2 DPO: preference learning without a reward model or RL</h3>
+<div class="grid2"><div>
+<p><b>RLHF (PPO):</b> preference pairs → train reward model → sample online + PPO → policy.<br><b>DPO:</b> preference pairs → <b>one classification-style loss</b> → policy.</p>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Key idea</span>The policy is its own reward model. The optimal RLHF policy satisfies<span class="f">r(x,y) = β log(π_θ(y|x) / π_ref(y|x)) + const</span>Plug this into Bradley–Terry and the reward model disappears.</div></div>
+<div><div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · DPO loss</span><span class="f">L_DPO = −log σ( β log π_θ(y_w|x)/π_ref(y_w|x) − β log π_θ(y_l|x)/π_ref(y_l|x) )</span>In words: raise the likelihood of the chosen y<sub>w</sub> and lower the rejected y<sub>l</sub>, both measured relative to the reference model. Same objective as RLHF, solved in closed form: <b>no reward model, no sampling, no PPO</b>.</div></div></div>
+<div class="keyg">
+<div class="box tip" style="background:var(--bg)"><span class="tg tip">Why people like it</span>No reward model and no sampling during training; just two models (policy + frozen reference), costing about the same as SFT; stable. Used in Zephyr, Llama 3, Tülu 3.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">On-policy vs off-policy</span><dfn>On-policy</dfn> (PPO, GRPO): learns from answers the model <b>just generated</b>; explores, but needs online sampling. <dfn>Off-policy</dfn> (DPO): learns from a <b>fixed dataset</b> collected earlier, often by other models; cheap, but can't explore.</div>
+<div class="box trp" style="background:var(--bg)"><span class="tg trp">Off-policy trap</span>The model is trained on answers it would never write itself. Fix: iterative or online DPO, or move to on-policy RL.</div></div>
+<div class="qc" data-set="l2"><b>Quick check: DPO</b></div>
+</div></section>
+
+<section class="band" id="l-rlvr"><div class="wrap">
+<h3 style="margin-top:0">6.3 RLVR: RL with verifiable rewards</h3>
+<div class="box def"><span class="tg def">Goodhart's law</span>"When a measure becomes a target, it ceases to be a good measure." Learned reward models get hacked in four ways: <b>over-optimization</b> (the proxy RM score keeps rising while true quality peaks and falls), <b>length &amp; style</b> (longer, more confident, nicely formatted answers win), <b>sycophancy</b> (agreeing with the user instead of being right), and <b>cost &amp; expertise</b> (human labels are slow and noisy, and can't check a long proof or a large program).</div>
+<div class="keyg">
+<div class="box fml"><span class="tg fml">Formula · verifiable reward</span>What if the reward is <b>checked</b>, not learned? For math and code we can verify the answer:<span class="f">r(x, y) = 1[answer is correct]</span>(answer match or unit tests). Much harder to hack, and it scales with compute.</div>
+<div class="box fml"><span class="tg fml">Formula · GRPO group-relative advantage</span>Sample a group of G answers for one prompt, score each with the verifier, then<span class="f">Â_i = (r_i − mean(r)) / std(r)</span>and push up above-average samples. No reward model, often no critic. (DeepSeek-R1, o-series.)</div></div>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>RLHF</th><th>RLVR</th></tr></thead><tbody>
+<tr><td>Reward</td><td>Learned reward model r<sub>φ</sub> from human rankings (Bradley–Terry)</td><td>Rule-based verifier: answer match or unit tests</td></tr>
+<tr><td>Optimizer</td><td>PPO (+ value/critic model)</td><td>GRPO: group-relative advantage</td></tr>
+<tr><td>Objective</td><td>max E[r<sub>φ</sub>] − β·KL(π<sub>θ</sub> ‖ π<sub>ref</sub>)</td><td>Push up samples scoring above the group mean</td></tr>
+<tr><td>Weakness / strength</td><td>Hackable proxy; humans are costly</td><td>Needs checkable tasks; hard to hack; scales with compute</td></tr></tbody></table></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab: GRPO advantages</h4>
+<div class="ctl"><label class="lab">Verifier rewards for G answers <input type="text" id="grpoR" value="1, 0, 1, 0" style="width:160px"></label></div>
+<div class="msg" id="grpoOut"></div>
+<div class="qc" data-set="l3"><b>Quick check: RLVR</b></div>
+</div></section>
+
+<section class="band" id="l-decode" style="background:var(--panel)"><div class="wrap">
+<h3 style="margin-top:0">6.4 Using an LLM: prompting and decoding (HW5)</h3>
+<div class="keyg">
+<div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>In-context learning / few-shot prompting</dfn>: examples go in the prompt, and the <b>weights don't change</b> (no gradient descent). They still change the next-token distribution P(x<sub>t</sub> | x<sub>&lt;t</sub>), because they change x<sub>&lt;t</sub>.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · temperature</span><span class="f">p_i(T) = exp(z_i/T) / Σ_j exp(z_j/T)</span>Dividing every logit by the same T &gt; 0 keeps the order, so the <b>top token stays on top</b>. T → 0 gives greedy decoding; high T flattens the distribution.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Top-k vs top-p</span><dfn>Top-k</dfn>: keep exactly the k most probable tokens, then renormalise. <dfn>Top-p (nucleus)</dfn>: keep the <b>smallest</b> set whose cumulative probability ≥ p, so the count is <b>dynamic</b>: few tokens when the model is confident, many when it's unsure. (Holtzman et al.: a fixed k is too narrow for flat distributions and too wide for peaked ones.)</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Reasoning prompts</span><dfn>Chain-of-thought</dfn>: generated steps become context, so the final answer can change with the same weights; but the trace isn't a reliable explanation of internal computation, and it costs tokens. <dfn>Analogical prompting</dfn>: have the model recall similar problems first, then solve. With T &gt; 0 and no fixed seed, repeated runs can differ.</div>
+<div class="box def" style="background:var(--bg)"><span class="tg def">Tokenization</span>Tokens are frequent <b>sub-word pieces</b> (BPE), not words. A one-character edit can move token boundaries (nation = 1 token, notion = not|ion). Numbers split into chunks (1,000,000 = 5 tokens; "one million" = 2), so formatting changes prompt length.</div></div>
+<h4 style="font:700 19px 'Space Grotesk';margin:1.2em 0 .4em">Lab: decoding (HW5 Q2b distributions)</h4>
+<div class="ctl"><select id="decP" aria-label="Distribution"><option value="1">P(1) = (0.40, 0.25, 0.15, 0.10, 0.06, 0.04)</option><option value="2">P(2) = (0.60, 0.20, 0.08, 0.05, 0.04, 0.03)</option></select>
+<label class="lab">T <input type="range" id="decT" min="0.1" max="3" step="0.1" value="1"> <b id="decTv"></b></label>
+<select id="decM" aria-label="Truncation"><option value="none">No truncation</option><option value="k" selected>Top-k</option><option value="p">Top-p</option></select>
+<label class="lab">k <input type="number" id="decK" value="3" min="1" max="6" style="width:64px"></label><label class="lab">p <input type="number" id="decPp" value="0.7" min="0.05" max="1" step="0.05" style="width:76px"></label></div>
+<div class="grid2"><div class="bars2" id="decBars"></div><div class="msg" id="decMsg"></div></div>
+<div class="qc" data-set="l4"><b>Quick check: HW5 style</b></div>
+</div></section>
+
+<section class="band" id="l-recap"><div class="wrap">
+<h3 style="margin-top:0">6.5 The whole course on one page, and what's next</h3>
+<div class="grid3">
+<div class="card"><b>Supervised ML</b><p class="sm">Linear models for regression and classification, optimization for ML, neural nets and deep learning.</p></div>
+<div class="card"><b>Modern architectures</b><p class="sm">RNNs, attention, transformers.</p></div>
+<div class="card"><b>Foundation models</b><p class="sm">Pre-training, SFT, reinforcement learning.</p></div>
+<div class="card"><b>Search</b><p class="sm">Search algorithms, game-playing systems.</p></div>
+<div class="card"><b>Reinforcement learning</b><p class="sm">Bandits, MDPs, value and policy methods.</p></div>
+<div class="card"><b>Putting it together</b><p class="sm">What's happening inside ChatGPT: pre-train → SFT → RLHF/DPO/RLVR.</p></div></div>
+<div class="keyg" style="margin-top:14px">
+<div class="box def"><span class="tg def">There's still more: reasoning</span>Figuring out what follows from what, from first principles. You need a <b>language</b> to represent concepts (the known state of knowledge) and <b>rules of inference</b> to derive new knowledge from old.</div>
+<div class="box def"><span class="tg def">Propositional vs predicate logic</span><dfn>Propositional</dfn>: symbols are concepts, with operators AND, OR. P: today is a regular workday; Q: it is raining; P AND Q. <dfn>Predicate</dfn>: <b>parameterised</b> symbols: P(x): x is a regular workday; Q(x): it rains on day x; P(Tue) AND Q(Wed).</div>
+<div class="box def"><span class="tg def">Lean</span>"A programming language that checks mathematical proofs": an interactive theorem prover, with the <b>Mathlib</b> library of formalised mathematics.</div></div>
+<div class="qc" data-set="l5"><b>Quick check</b></div>
+</div></section>
+
+<section class="band" id="l-key" style="background:var(--panel)"><div class="wrap"><h3 style="margin-top:0">Part VI key facts: definitions, theorems, formulas</h3><div class="keyg" id="kL"></div></div></section>
+<section class="band" id="l-gloss"><div class="wrap"><h3 style="margin-top:0">Part VI glossary and flashcards</h3><div class="fc" data-deck="L"></div></div></section>
+<section class="band quiz" id="l-quiz" style="background:var(--panel)"><div class="wrap"><h3 style="margin-top:0">Part VI quiz</h3><div data-quiz="L"></div></div></section>
+</div>
+
 </main></div>
 
 <script>
@@ -1072,11 +1472,190 @@ $('#acAll').onclick=()=>{AV.forEach(v=>AD[v]=new Set(AC3C));acDraw()};
 $('#acRun').onclick=()=>{const q=[['X','Y'],['Y','X'],['X','Z'],['Z','X'],['Y','Z'],['Z','Y']],log=[];while(q.length){const[a,b]=q.shift();let rm=false;for(const x of [...AD[a]])if(![...AD[b]].some(y=>y!==x)){AD[a].delete(x);rm=true;log.push(`${x} from ${a} (arc ${a}→${b})`)}if(rm)AV.filter(k=>k!==a&&k!==b).forEach(k=>q.push([k,a]))}acDraw('AC-3: '+(log.length?'removed '+log.join('; '):'nothing to remove'))};
 acDraw();
 
+
+/* ================= PARTS IV–VI LABS ================= */
+const INF='∞',fmtV=v=>v===Infinity?'+∞':v===-Infinity?'−∞':(Math.round(v*100)/100).toString().replace('-','−');
+function gLayout(root){let lx=0;const walk=(n,d)=>{n.d=d;if(!n.ch||!n.ch.length)n.x=lx++;else{n.ch.forEach(c=>{c.par=n;walk(c,d+1)});n.x=(n.ch[0].x+n.ch[n.ch.length-1].x)/2}};walk(root,0);let md=0;const f=n=>{md=Math.max(md,n.d);(n.ch||[]).forEach(f)};f(root);return{leaves:lx,depth:md}}
+function gShape(n,x,y,extra){const c=(n.k==='max'?'mx':n.k==='min'?'mn':n.k==='ch'?'ch':'lf')+(extra?' '+extra:'');
+ if(n.k==='max')return `<polygon class="${c}" points="${x},${y-17} ${x-18},${y+13} ${x+18},${y+13}"/>`;
+ if(n.k==='min')return `<polygon class="${c}" points="${x},${y+17} ${x-18},${y-13} ${x+18},${y-13}"/>`;
+ if(n.k==='ch')return `<circle class="${c}" cx="${x}" cy="${y}" r="15"/>`;
+ return `<rect class="${c}" x="${x-17}" y="${y-13}" width="34" height="26" rx="4"/>`}
+function gAll(n,a=[]){a.push(n);(n.ch||[]).forEach(c=>gAll(c,a));return a}
+
+/* bins game 1 */
+{const B={A:[-50,50],B:[1,3],C:[-5,15]};$('#bins').innerHTML=Object.entries(B).map(([k,v])=>`<button data-b="${k}"><b>${k}</b>${v.join('   ')}</button>`).join('');
+ $('#bins').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;$$('#bins button').forEach(x=>x.classList.toggle('pick',x===b));const v=B[b.dataset.b],m=Math.min(...v);
+  $('#binMsg').innerHTML=`You chose <b>${b.dataset.b}</b>. A rational opponent picks the <b>minimum</b>, ${m}. Minimax values: A = −50, B = 1, C = −5, so MAX should choose <b>B</b>: V<sub>minimax</sub>(s<sub>start</sub>) = max(−50, 1, −5) = <b>1</b>. ${b.dataset.b==='B'?'<b style="color:var(--green)">Optimal!</b>':'Tempted by the 50 or 15? A rational opponent never lets you have them.'}`}}
+
+/* expectiminimax */
+function exTree(coin){const B={A:[-50,50],B:[1,3],C:[-5,15]},L={A:'C',B:'A',C:'B'};const mn=b=>({k:'min',lab:b,ch:B[b].map(v=>({k:'leaf',v}))});
+ return{k:'max',ch:['A','B','C'].map(b=>coin?{k:'ch',lab:b,ch:[Object.assign(mn(b),{p:'0.5 tails: '+b}),Object.assign(mn(L[b]),{p:'0.5 heads: '+L[b]})]}:Object.assign(mn(b),{p:'choose '+b}))}}
+function evalT(n){if(n.k==='leaf')return n.val=n.v;const vs=n.ch.map(evalT);n.val=n.k==='max'?Math.max(...vs):n.k==='min'?Math.min(...vs):vs.reduce((a,b)=>a+b,0)/vs.length;return n.val}
+function drawEx(){const coin=$('#coinOn').checked,T=exTree(coin);evalT(T);const{leaves,depth}=gLayout(T);const W=640,H=depth*68+84,sx=W/leaves,X=n=>sx/2+n.x*sx,Y=n=>30+n.d*68;
+ const best=T.ch.reduce((b,c)=>c.val>b.val?c:b,T.ch[0]);let h='';
+ for(const n of gAll(T))if(n.par)h+=`<line class="${n===best?'best':''}" x1="${X(n.par)}" y1="${Y(n.par)}" x2="${X(n)}" y2="${Y(n)}"/>${n.p&&coin&&n.k==='min'?`<text x="${(X(n)+X(n.par))/2+(X(n)<X(n.par)?-18:18)}" y="${(Y(n)+Y(n.par))/2}" font-size="10" fill="var(--mut)">½</text>`:''}`;
+ for(const n of gAll(T)){h+=gShape(n,X(n),Y(n));h+=n.k==='leaf'?`<text x="${X(n)}" y="${Y(n)+5}">${n.v}</text>`:`<text class="vt" x="${X(n)+(n.k==='ch'?18:22)}" y="${Y(n)+5}" text-anchor="start" style="fill:var(--pc);paint-order:stroke;stroke:var(--panel);stroke-width:5px">${fmtV(n.val)}</text>`;if(n.lab&&n.k!=='leaf'&&(n.par===T))h+=`<text x="${X(n)-22}" y="${Y(n)-16}" font-size="13" font-weight="700">${n.lab}</text>`}
+ $('#exSvg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#exSvg').innerHTML=h+`<text x="${W/2}" y="${H-6}" font-size="13">${coin?'V_exptminmax(s_start) = '+fmtV(T.val)+': choose C (chance nodes average their two MIN children)':'V_minimax(s_start) = '+fmtV(T.val)+': choose B'}</text>`}
+$('#coinOn').onchange=drawEx;drawEx();
+
+/* alpha-beta lab */
+const ABP={slide:[[3,12,8],[2,4,6],[14,5,2]],try1:[[10,8],[4,50]],try2:[[[10,6],[100,8]],[[1,2],[20,4]]]};
+const ABL={try1:'abcdef',try2:'abcdefghijklmn'};
+let abRand=null;
+function abBuild(){const key=$('#abTree').value;let arr=key==='rand'?(abRand=abRand||Array.from({length:3},()=>Array.from({length:3},()=>Array.from({length:3},()=>1+Math.floor(Math.random()*20))))):ABP[key];
+ let id=0;const labs=ABL[key]||'';let li=0;const rev=$('#abRev').checked;
+ const mk=(x,d,isRoot)=>{const n={id:id++,lab:isRoot?'':(labs[li++]||'')};if(typeof x==='number'){n.k='leaf';n.v=x}else{n.k=d%2===0?'max':'min';n.ch=x.map(c=>mk(c,d+1))}return n};
+ const T=mk(arr,0,true);if(rev){const r=n=>{if(n.ch){n.ch.reverse();n.ch.forEach(r)}};r(T)}gLayout(T);return T}
+function abFrames(T,prune){const F=[],vis=new Set(),val={},AB={},cut=new Set();let cur=null;
+ const snap=m=>F.push({m,cur,vis:[...vis],val:{...val},AB:Object.fromEntries(Object.entries(AB).map(([k,v])=>[k,v.slice()])),cut:[...cut]});
+ const nm=n=>n.lab?n.lab:(n.k==='leaf'?'leaf':n===T?'root':'node');
+ function rec(n,a,b){vis.add(n.id);cur=n.id;
+  if(n.k==='leaf'){val[n.id]=n.v;snap(`Reach leaf ${nm(n)} = <b>${n.v}</b>.`);return n.v}
+  const mx=n.k==='max';let v=mx?-Infinity:Infinity;val[n.id]=v;AB[n.id]=[a,b];
+  snap(`Enter ${mx?'MAX':'MIN'} ${nm(n)}${prune?` with α = ${fmtV(a)}, β = ${fmtV(b)}`:''}. Start v = ${fmtV(v)}.`);
+  for(let i=0;i<n.ch.length;i++){const r=rec(n.ch[i],a,b);cur=n.id;v=mx?Math.max(v,r):Math.min(v,r);val[n.id]=v;
+   if(prune&&(mx?v>=b:v<=a)){const rest=n.ch.slice(i+1);rest.forEach(c=>gAll(c).forEach(x=>cut.add(x.id)));
+    snap(`${mx?'MAX':'MIN'} ${nm(n)}: v = ${fmtV(v)} ${mx?'≥ β':'≤ α'} = ${fmtV(mx?b:a)} → <b style="color:var(--red)">prune</b> ${rest.length?rest.map(nm).join(', ')+' (never explored)':'(no siblings left)'}. ${mx?'MIN above':'MAX above'} would never let play reach here.`);return v}
+   if(prune){if(mx)a=Math.max(a,v);else b=Math.min(b,v);AB[n.id]=[a,b]}
+   snap(`${mx?'MAX':'MIN'} ${nm(n)}: child returned ${fmtV(r)}, so v = ${mx?'max':'min'}(…) = <b>${fmtV(v)}</b>${prune?`; ${mx?'α':'β'} ← ${fmtV(mx?a:b)}`:''}.`)}
+  return v}
+ const rv=rec(T,-Infinity,Infinity);cur=null;const best=T.ch.find(c=>val[c.id]===rv);
+ F.push({m:`Done. Root value = <b>${fmtV(rv)}</b>; MAX's move: ${best&&best.lab?'<b>'+best.lab+'</b>':'the green edge'}. ${prune?'Same value plain minimax gets; pruned nodes are never looked at.':''}`,cur:null,vis:[...vis],val:{...val},AB:Object.fromEntries(Object.entries(AB).map(([k,v])=>[k,v.slice()])),cut:[...cut],best:best&&best.id});return F}
+let AT,AF,ai=0,at=null;
+function abShow(){const f=AF[ai],T=AT,all=gAll(T),lv=all.filter(n=>n.k==='leaf').length,dep=Math.max(...all.map(n=>n.d));const W=Math.max(360,lv*52+30),H=dep*86+70,sx=(W-20)/lv,X=n=>10+sx/2+n.x*sx,Y=n=>32+n.d*86;
+ const vis=new Set(f.vis),cut=new Set(f.cut);let h='';
+ for(const n of all)if(n.par){const c=cut.has(n.id)?'pr':(f.best===n.id?'best':'');h+=`<line class="${c}" x1="${X(n.par)}" y1="${Y(n.par)}" x2="${X(n)}" y2="${Y(n)}"/>`;if(n.lab)h+=`<text x="${(X(n)+X(n.par))/2+(X(n)<X(n.par)?-9:9)}" y="${(Y(n)+Y(n.par))/2}" font-size="12" font-style="italic">${n.lab}</text>`;if(cut.has(n.id)&&!cut.has(n.par.id))h+=`<text class="cut" x="${(X(n)+X(n.par))/2}" y="${(Y(n)+Y(n.par))/2+14}">✂</text>`}
+ for(const n of all){const x=X(n),y=Y(n),c=(vis.has(n.id)?'vis':'unv')+(f.cur===n.id?' on':'');h+=`<g opacity="${cut.has(n.id)?.3:1}">${gShape(n,x,y,c)}`;
+  if(n.k==='leaf')h+=`<text x="${x}" y="${y+5}" font-weight="700">${n.v}</text>`;
+  else{if(n.id in f.val)h+=`<text class="vt" x="${x}" y="${y+(n.k==='max'?8:-1)}" font-size="12">${fmtV(f.val[n.id])}</text>`;if(f.AB[n.id]&&$('#abMode').value==='ab')h+=`<text class="ab" x="${x}" y="${y+(n.k==='max'?28:30)}">[${fmtV(f.AB[n.id][0])}, ${fmtV(f.AB[n.id][1])}]</text>`}h+='</g>'}
+ const s=$('#abSvg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;$('#abMsg').innerHTML=`<b style="color:var(--pc)">Step ${ai+1}/${AF.length}.</b> ${f.m}`;
+ const leavesSeen=all.filter(n=>n.k==='leaf'&&vis.has(n.id)).length;$('#abStats').innerHTML=`<span>nodes visited <b>${vis.size}</b> / ${all.length}</span><span>leaves evaluated <b>${leavesSeen}</b> / ${lv}</span>${$('#abMode').value==='ab'?`<span>pruned <b>${cut.size}</b></span>`:''}`;$('#abProg').style.width=(ai+1)/AF.length*100+'%'}
+const abStop=()=>{clearInterval(at);at=null;$('#ab-play').textContent='▶ Play'};
+function abReset(){abStop();AT=abBuild();AF=abFrames(AT,$('#abMode').value==='ab');ai=0;abShow()}
+$('#ab-first').onclick=()=>{abStop();ai=0;abShow()};$('#ab-prev').onclick=()=>{abStop();ai=Math.max(0,ai-1);abShow()};$('#ab-next').onclick=()=>{abStop();ai=Math.min(AF.length-1,ai+1);abShow()};
+$('#ab-play').onclick=()=>{if(at){abStop();return}if(ai>=AF.length-1)ai=0;$('#ab-play').textContent='❚❚ Pause';at=setInterval(()=>{if(ai>=AF.length-1){abStop();return}ai++;abShow()},1100)};
+$('#abTree').onchange=()=>{abRand=null;abReset()};$('#abMode').onchange=abReset;$('#abRev').onchange=abReset;abReset();
+
+/* Nim */
+const nimKey=(h,p)=>h.join(',')+'|'+p;
+function nimMoves(h){const m=[];h.forEach((x,i)=>{for(let q=x;q>=1;q--)m.push([i,q])});return m}
+function nimTerm(h,p,mode){/* p = player to move ('MAX'/'MIN'); last mover = other */const lastMax=p==='MIN';const lastWins=mode==='normal';return (lastMax===lastWins)?1:-1}
+const nimMemo={};function nimVal(h,p,mode){const k=nimKey(h,p)+mode;if(k in nimMemo)return nimMemo[k];let v;if(h.every(x=>!x))v=nimTerm(h,p,mode);else{const vs=nimMoves(h).map(([i,q])=>{const g=h.slice();g[i]-=q;return nimVal(g,p==='MAX'?'MIN':'MAX',mode)});v=p==='MAX'?Math.max(...vs):Math.min(...vs)}return nimMemo[k]=v}
+function nimCount(h){if(h.every(x=>!x))return 1;return 1+nimMoves(h).reduce((s,[i,q])=>{const g=h.slice();g[i]-=q;return s+nimCount(g)},0)}
+function nimAB(h,p,mode,rev){let cnt=0;function rec(h,p,a,b){cnt++;if(h.every(x=>!x))return nimTerm(h,p,mode);let ms=nimMoves(h);if(rev)ms=ms.reverse();let v=p==='MAX'?-Infinity:Infinity;for(const[i,q]of ms){const g=h.slice();g[i]-=q;const r=rec(g,p==='MAX'?'MIN':'MAX',a,b);if(p==='MAX'){v=Math.max(v,r);if(v>=b)return v;a=Math.max(a,v)}else{v=Math.min(v,r);if(v<=a)return v;b=Math.min(b,v)}}return v}rec(h,p,-Infinity,Infinity);return cnt}
+let NH,NP,NOver;
+function nimNew(){const hs=($('#nimHeaps').value.match(/\d+/g)||['1','1','2']).slice(0,4).map(x=>Math.min(5,+x));NH=hs.length?hs:[1,1,2];NP='MAX';NOver=false;nimDraw();
+ const mode=$('#nimMode').value,big=NH.reduce((a,b)=>a+b,0)<=7;$('#nimStats').innerHTML=big?`<span>full tree <b>${nimCount(NH)}</b> nodes</span><span>α-β visits <b>${nimAB(NH,'MAX',mode,false)}</b> (original order)</span><span><b>${nimAB(NH,'MAX',mode,true)}</b> (reversed)</span><span>root value <b>${nimVal(NH,'MAX',mode)>0?'+1':'−1'}</b></span>`:'<span class="mut">Tree statistics are shown for up to 7 coins.</span>'}
+function nimDraw(){const mode=$('#nimMode').value;$('#nimBoard').innerHTML=NH.map((x,i)=>`<div class="heap">${'<span>heap '+(i+1)+' ('+x+')</span>'}${Array.from({length:x},(_,j)=>`<div class="coin" tabindex="0" role="button" aria-label="take ${x-j} from heap ${i+1}" data-h="${i}" data-q="${x-j}"></div>`).join('')}</div>`).join('');
+ const over=NH.every(x=>!x);if(over){const lastMax=NP==='MIN',youWin=(mode==='normal')===lastMax;$('#nimMsg').innerHTML=youWin?'<b style="color:var(--green)">You win!</b>':'<b style="color:var(--red)">You lose.</b> Minimax punished the mistake.';$('#nimMoves').innerHTML='';NOver=true;return}
+ const v=nimVal(NH,'MAX',mode);$('#nimMsg').innerHTML=`Your move (MAX). State (${NH.join(', ')}). Minimax value: <b>${v>0?'+1, you can force a win':'−1, MIN wins with perfect play'}</b>.`;
+ $('#nimMoves').innerHTML=$('#nimHint').checked?nimMoves(NH).map(([i,q])=>{const g=NH.slice();g[i]-=q;const r=nimVal(g,'MIN',mode);return `<span class="${r>0?'w':'l'}">${i+1}:−${q} → (${g.join(',')}) ${r>0?'+1':'−1'}</span>`}).join(''):''}
+$('#nimBoard').addEventListener('click',e=>{const c=e.target.closest('.coin');if(!c||NOver)return;const mode=$('#nimMode').value;NH[+c.dataset.h]-=+c.dataset.q;NP='MIN';
+ if(NH.every(x=>!x)){nimDraw();return}
+ const ms=nimMoves(NH).map(([i,q])=>{const g=NH.slice();g[i]-=q;return{g,i,q,v:nimVal(g,'MAX',mode)}});const best=ms.reduce((b,m)=>m.v<b.v?m:b,ms[0]);NH=best.g;NP='MAX';nimDraw();
+ if(!NOver)$('#nimMsg').innerHTML=`MIN took ${best.q} from heap ${best.i+1}. `+$('#nimMsg').innerHTML});
+$('#nimBoard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
+$('#nimNew').onclick=nimNew;$('#nimMode').onchange=nimNew;$('#nimHint').onchange=nimDraw;nimNew();
+
+/* bandit lab A */
+{let q,Qa,Na,pulls,tot;const K=5,randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+ const draw=(rev)=>{const best=q.indexOf(Math.max(...q));$('#armBtns').innerHTML=q.map((x,i)=>`<button data-a="${i}" ${pulls>=30?'disabled':''}><b>Arm ${i+1}</b>Q = ${Na[i]?Qa[i].toFixed(2):'—'}<br>N = ${Na[i]}${rev?`<br><span style="color:var(--pc)">q* = ${x.toFixed(2)}${i===best?' ★':''}</span>`:''}</button>`).join('');
+  $('#armMsg').innerHTML=`Pulls ${pulls}/30 · total reward <b>${tot.toFixed(1)}</b>${pulls>=30||rev?` · best possible expected total ≈ ${(30*Math.max(...q)).toFixed(1)} (always pulling ★)`:''}. ${pulls===0?'Explore a little first. How many pulls before you commit?':''}`};
+ const reset=()=>{q=Array.from({length:K},()=>Math.round(randn()*100)/100);Qa=Array(K).fill(0);Na=Array(K).fill(0);pulls=0;tot=0;draw(false)};
+ $('#armBtns').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||pulls>=30)return;const i=+b.dataset.a,r=q[i]+randn();Na[i]++;Qa[i]+=(r-Qa[i])/Na[i];pulls++;tot+=r;draw(pulls>=30);$('#armMsg').innerHTML=`Arm ${i+1} paid <b>${r.toFixed(2)}</b>. Q ← Q + (1/${Na[i]})(R − Q) = ${Qa[i].toFixed(2)}. `+$('#armMsg').innerHTML};
+ $('#armReveal').onclick=()=>draw(true);$('#armNew').onclick=reset;reset()}
+/* bandit lab B */
+{const COL={g:'#1f8a4f',e01:'#cf3539',e1:'#222',opt:'#2f5bd8',ucb:'#a86400'},NAME={g:'greedy ε=0',e01:'ε=0.01',e1:'ε=0.1',opt:'optimistic Q₁=5',ucb:'UCB c=2'};
+ let seed=12345;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,rn=()=>{let u=rnd(),v=rnd();return Math.sqrt(-2*Math.log(u||1e-9))*Math.cos(2*Math.PI*v)};
+ function sim(m,runs){const S=1000,R=new Float64Array(S),O=new Float64Array(S);for(let r=0;r<runs;r++){const q=Array.from({length:10},rn),best=q.indexOf(Math.max(...q));const Q=Array(10).fill(m==='opt'?5:0),N=Array(10).fill(0);const eps=m==='e1'?.1:m==='e01'?.01:0;
+  for(let t=0;t<S;t++){let a;if(m==='ucb'){a=N.indexOf(0);if(a<0){let bv=-Infinity;for(let i=0;i<10;i++){const u=Q[i]+2*Math.sqrt(Math.log(t+1)/N[i]);if(u>bv){bv=u;a=i}}}}else if(rnd()<eps)a=Math.floor(rnd()*10);else{let bv=-Infinity,c=[];for(let i=0;i<10;i++){if(Q[i]>bv){bv=Q[i];c=[i]}else if(Q[i]===bv)c.push(i)}a=c[Math.floor(rnd()*c.length)]}
+   const rw=q[a]+rn();N[a]++;Q[a]+=(m==='opt'?.1:1/N[a])*(rw-Q[a]);R[t]+=rw;if(a===best)O[t]++}}for(let t=0;t<S;t++){R[t]/=runs;O[t]=O[t]/runs*100}return{R,O}}
+ function plot(cv,series,ymin,ymax,fmt){const dpr=devicePixelRatio||1,W=cv.clientWidth*dpr,H=cv.clientHeight*dpr;cv.width=W;cv.height=H;const x=cv.getContext('2d');x.clearRect(0,0,W,H);const L=40*dpr,B=22*dpr,T=8*dpr,Rr=8*dpr;
+  x.font=`${11*dpr}px Inter`;x.fillStyle=getComputedStyle(document.body).color;x.strokeStyle='rgba(128,128,128,.35)';for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,y=H-B-(H-B-T)*k/4;x.beginPath();x.moveTo(L,y);x.lineTo(W-Rr,y);x.stroke();x.fillText(fmt(v),4*dpr,y+4*dpr)}
+  x.fillText('1',L,H-6*dpr);x.fillText('1000 steps',W-80*dpr,H-6*dpr);
+  for(const[m,arr]of series){x.strokeStyle=getComputedStyle(document.documentElement).colorScheme==='dark'&&m==='e1'?'#ddd':COL[m];x.lineWidth=1.6*dpr;x.beginPath();const sm=10;for(let t=0;t<arr.length;t+=2){let s=0,c=0;for(let j=Math.max(0,t-sm);j<=t;j++){s+=arr[j];c++}const px=L+(W-L-Rr)*t/(arr.length-1),py=H-B-(H-B-T)*((s/c-ymin)/(ymax-ymin));t?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}}
+ $('#bRun').onclick=()=>{const ms=$$('.bm').filter(c=>c.checked).map(c=>c.value),runs=+$('#bRuns').value;$('#bRun').textContent='Running…';$('#bRun').disabled=true;
+  setTimeout(()=>{seed=12345;const res=ms.map(m=>[m,sim(m,runs)]);plot($('#bc1'),res.map(([m,r])=>[m,r.R]),0,1.6,v=>v.toFixed(1));plot($('#bc2'),res.map(([m,r])=>[m,r.O]),0,100,v=>v.toFixed(0)+'%');
+   $('#bLeg').innerHTML=res.map(([m,r])=>{const last=a=>a.slice(900).reduce((s,v)=>s+v,0)/100;return `<span style="color:${COL[m]};font-weight:700">■ ${NAME[m]}</span>: final avg reward ${last(r.R).toFixed(2)}, optimal ${last(r.O).toFixed(0)}%`}).join(' · ')+'<br><span class="mut">Expected pattern (slides): greedy plateaus near 1.0, stuck on a suboptimal arm. ε = 0.1 learns fastest; ε = 0.01 is slower but would end higher in the long run. Optimistic and UCB beat ε-greedy.</span>';
+   $('#bRun').textContent='Run simulation';$('#bRun').disabled=false},30)}}
+
+/* return calc */
+function retCalc(){const R=($('#retR').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number),g=+$('#retG').value;$('#retGv').textContent=g;let G=0;const terms=R.map((r,k)=>{G+=g**k*r;return `${g}^${k}·(${r})`});
+ let back=0;const bk=[];for(let k=R.length-1;k>=0;k--){back=R[k]+g*back;bk.unshift(`G${k} = ${R[k]} + ${g}·G${k+1} = ${back.toFixed(3)}`)}
+ $('#retOut').innerHTML=R.length?`<b>G₀ = Σ γ^k R_{k+1}</b> = ${terms.join(' + ')} = <b>${G.toFixed(4)}</b><br><span class="sm">Backwards with G_t = R_{t+1} + γG_{t+1}: ${bk.reverse().join(' · ')}</span>`:'Enter some rewards.'}
+$('#retR').oninput=retCalc;$('#retG').oninput=retCalc;retCalc();
+
+/* 4x4 gridworld policy evaluation */
+{const term=s=>s===0||s===15,mv=(s,a)=>{const r=s>>2,c=s&3;const[nr,nc]=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]][a];return(nr<0||nr>3||nc<0||nc>3)?s:nr*4+nc};
+ const Vs=[Array(16).fill(0)];for(let k=0;k<500;k++){const V=Vs[Vs.length-1],N=V.map((v,s)=>term(s)?0:[0,1,2,3].reduce((t,a)=>t+.25*(-1+V[mv(s,a)]),0));Vs.push(N);if(Math.max(...N.map((v,i)=>Math.abs(v-V[i])))<1e-4)break}
+ let k=0;const AR='↑↓←→';const show=()=>{const V=Vs[k];$('#gwK').textContent=k===Vs.length-1?'k = ∞ (converged)':'k = '+k;
+  $('#gwV').innerHTML=V.map((v,s)=>`<div class="${term(s)?'t':''}">${term(s)?'0':(k>=Vs.length-1?Math.round(v):v.toFixed(2))}</div>`).join('');
+  $('#gwP').innerHTML=V.map((v,s)=>{if(term(s))return '<div class="t">T</div>';const q=[0,1,2,3].map(a=>-1+V[mv(s,a)]),m=Math.max(...q);return `<div><small>${q.map((x,a)=>Math.abs(x-m)<1e-9?AR[a]:'').join('')}</small></div>`}).join('')};
+ $('#gwNext').onclick=()=>{k=Math.min(Vs.length-1,k+1);show()};$('#gwPrev').onclick=()=>{k=Math.max(0,k-1);show()};$('#gwInf').onclick=()=>{k=Vs.length-1;show()};$('#gwReset').onclick=()=>{k=0;show()};show()}
+
+/* HW6 grid env */
+const HG={pos:{A:[0,0],B:[0,1],C:[0,2],D:[0,3],S:[1,0],G:[1,3]},cells:[['A','B','C','D'],['S','X','X','G']],acts:['Up','Down','Left','Right'],step:{Up:[-1,0],Down:[1,0],Left:[0,-1],Right:[0,1]},S5:['S','A','B','C','D']};
+function hgT(s,a){const[r,c]=HG.pos[s],[dr,dc]=HG.step[a],nr=r+dr,nc=c+dc;if(nr<0||nr>1||nc<0||nc>3)return[s,-1];const n=HG.cells[nr][nc];if(n==='X')return['S',-10];return[n,-1]}
+const ARW={Up:'↑',Down:'↓',Left:'←',Right:'→'};
+function hgGrid(sel,valOf,actOf){$(sel).innerHTML=HG.cells.flat().map(n=>n==='X'?'<div class="x">X<br><span class="sm">−10</span></div>':n==='G'?'<div class="g">G<br><span class="sm">0</span></div>':`<div>${n}<br><span>${valOf(n)}</span><small>${actOf(n)||''}</small></div>`).join('')}
+{let hist;const greedy=V=>s=>{let b=null,bv=-Infinity;for(const a of HG.acts){const[n,r]=hgT(s,a),q=r+.9*(n==='G'?0:V[n]);if(q>bv+1e-12){bv=q;b=a}}return ARW[b]};
+ const reset=()=>{hist=[{V:{S:0,A:0,B:0,C:0,D:0,G:0},d:null}];draw()};
+ const step=()=>{const last=hist[hist.length-1];if(last.d!==null&&last.d<1e-6)return false;const V=last.V,N={G:0};for(const s of HG.S5)N[s]=Math.max(...HG.acts.map(a=>{const[n,r]=hgT(s,a);return r+.9*V[n]}));const d=Math.max(...HG.S5.map(s=>Math.abs(N[s]-V[s])));hist.push({V:N,d});draw();return true};
+ const draw=()=>{const cur=hist[hist.length-1];hgGrid('#viGrid',n=>(+cur.V[n].toFixed(4)).toString().replace('-','−'),n=>hist.length>1?greedy(cur.V)(n):'');
+  $('#viTbl').innerHTML='<tr><th>k</th>'+HG.S5.map(s=>`<th>V(${s})</th>`).join('')+'<th>Δk</th></tr>'+hist.map((h,k)=>`<tr class="${k===hist.length-1?'now':''}"><td>${k}</td>${HG.S5.map(s=>`<td>${(+h.V[s].toFixed(4)).toString().replace('-','−')}</td>`).join('')}<td>${h.d===null?'—':(+h.d.toFixed(4))}</td></tr>`).join('')+(cur.d!==null&&cur.d<1e-6?`<tr><td colspan="7" style="text-align:left"><b style="color:var(--green)">Δ${hist.length-1} = ${cur.d} &lt; 10⁻⁶: stop after ${hist.length-1} iterations.</b> Greedy policy: S Up, A B C Right, D Down.</td></tr>`:'')};
+ $('#viStep').onclick=step;$('#viAll').onclick=()=>{while(step());};$('#viReset').onclick=reset;reset()}
+/* Q-learning */
+{let Q,ep,last;const zero=()=>{Q={};for(const s of HG.S5)Q[s]={Up:0,Down:0,Left:0,Right:0}};
+ const best=s=>{const m=Math.max(...HG.acts.map(a=>Q[s][a]));const c=HG.acts.filter(a=>Q[s][a]===m);return c[Math.floor(Math.random()*c.length)]};
+ const episode=()=>{const al=+$('#qlA').value||.5,ep_=+$('#qlE').value;let s='S',G=0,n=0;while(s!=='G'&&n<200){const a=Math.random()<ep_?HG.acts[Math.floor(Math.random()*4)]:best(s);const[s2,r]=hgT(s,a);const tgt=r+.9*(s2==='G'?0:Math.max(...HG.acts.map(b=>Q[s2][b])));Q[s][a]+=al*(tgt-Q[s][a]);G+=r;n++;s=s2}ep++;last={G,n}};
+ const draw=()=>{const gr=s=>{const m=Math.max(...HG.acts.map(a=>Q[s][a]));return ARW[HG.acts.find(a=>Q[s][a]===m)]};hgGrid('#qlGrid',n=>'max Q '+(Math.max(...HG.acts.map(a=>Q[n][a])).toFixed(2)).replace('-','−'),n=>ep?gr(n):'');
+  $('#qlTbl').innerHTML='<tr><th>s</th>'+HG.acts.map(a=>`<th>Q(s,${a})</th>`).join('')+'</tr>'+HG.S5.map(s=>`<tr><td><b>${s}</b></td>${HG.acts.map(a=>`<td>${Q[s][a].toFixed(2).replace('-','−')}</td>`).join('')}</tr>`).join('');
+  $('#qlMsg').innerHTML=ep?`Episodes: <b>${ep}</b> · last episode: return ${last.G}, ${last.n} steps. ${ep>=30?'Greedy arrows should now match value iteration: S ↑, A B C →, D ↓.':''}`:'Q = 0 everywhere. Run episodes from S.'};
+ $('#ql1').onclick=()=>{episode();draw()};$('#ql50').onclick=()=>{for(let i=0;i<50;i++)episode();draw()};$('#qlR').onclick=()=>{zero();ep=0;draw()};zero();ep=0;draw()}
+
+/* backup diagrams */
+{const tree=(hl)=>{const lv=[[100],[50,150],[25,75,125,175]];let h='';const Y=[20,70,120];
+  for(let d=0;d<2;d++)lv[d].forEach((x,i)=>{[lv[d+1][2*i],lv[d+1][2*i+1]].forEach((c,j)=>{const on=hl(d,i,j);h+=`<line x1="${x}" y1="${Y[d]}" x2="${c}" y2="${Y[d+1]}" stroke="${on?'var(--pc)':'var(--line)'}" stroke-width="${on?5:2}"/>`})});
+  lv.forEach((r,d)=>r.forEach((x,i)=>{h+=d===2&&i===3?`<rect x="${x-10}" y="${Y[d]-10}" width="20" height="20" fill="var(--green)"/><text x="${x}" y="${Y[d]+5}" text-anchor="middle" font-size="11" fill="#fff">T</text>`:`<circle cx="${x}" cy="${Y[d]}" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`}));return h};
+ $('#bkDP').innerHTML=tree((d,i,j)=>d===0);$('#bkMC').innerHTML=tree((d,i,j)=>(d===0&&j===1)||(d===1&&i===1&&j===1));$('#bkTD').innerHTML=tree((d,i,j)=>d===0&&j===1)}
+
+/* driving home */
+{const st=['leaving office','reach car','exiting highway','2ndary road','home street','arrive home'],P=[30,40,35,40,43,43];
+ const draw=mode=>{const X=i=>70+i*108,Y=v=>230-(v-28)*10;let h=`<line x1="50" y1="${Y(43)}" x2="620" y2="${Y(43)}" stroke="var(--blue)" stroke-dasharray="5 4"/><text x="560" y="${Y(43)-6}" font-size="12" fill="var(--blue)">actual outcome 43</text>`;
+  for(let v=30;v<=45;v+=5)h+=`<text x="10" y="${Y(v)+4}" font-size="11" fill="var(--mut)">${v}</text>`;
+  h+=`<polyline points="${P.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  P.forEach((v,i)=>{h+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="var(--ink)"/><text x="${X(i)}" y="252" font-size="10.5" text-anchor="middle" fill="var(--mut)">${st[i]}</text>`;
+   if(i<5){const tgt=mode==='mc'?43:P[i+1];if(tgt!==v)h+=`<line x1="${X(i)}" y1="${Y(v)}" x2="${X(i)}" y2="${Y(tgt)+(tgt>v?6:-6)}" stroke="var(--red)" stroke-width="2.5" marker-end="url(#dh)"/>`}});
+  $('#dhSvg').innerHTML=`<defs><marker id="dh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`+h;
+  $('#dhMsg').innerHTML=mode==='mc'?'<b>Monte Carlo:</b> wait until you arrive home (43 min), then move <b>every</b> prediction toward the actual outcome. Every update has to wait for the end of the episode.':'<b>TD:</b> after each leg, move the previous prediction toward the <b>next prediction</b> (bootstrapping): 30 → 40, 40 → 35, 35 → 40, 40 → 43. You learn during the trip, before knowing the final outcome.';
+  $('#dhMC').classList.toggle('pri',mode==='mc');$('#dhTD').classList.toggle('pri',mode==='td')};
+ $('#dhMC').onclick=()=>draw('mc');$('#dhTD').onclick=()=>draw('td');draw('mc')}
+
+/* Bradley-Terry */
+{const sg=z=>1/(1+Math.exp(-z));const f=()=>{const w=+$('#btW').value,l=+$('#btL').value,p=sg(w-l);$('#btWv').textContent=w;$('#btLv').textContent=l;$('#btOut').innerHTML=`P(s_w ≻ s_l) = σ(${w} − ${l}) = σ(${(w-l).toFixed(1)}) = <b>${p.toFixed(3)}</b> · RM loss −log σ(·) = <b>${(-Math.log(p)).toFixed(3)}</b>. ${w-l>0?'The RM already prefers the human-chosen answer, so the loss is small.':'The RM prefers the rejected answer, so the loss is large and training pushes r(y_w) up and r(y_l) down.'} Only the <b>difference</b> in scores matters.`};$('#btW').oninput=f;$('#btL').oninput=f;f()}
+/* GRPO */
+{const f=()=>{const r=($('#grpoR').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number);if(!r.length){$('#grpoOut').textContent='Enter rewards.';return}const m=r.reduce((a,b)=>a+b,0)/r.length,sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length);
+ $('#grpoOut').innerHTML=`mean = ${m.toFixed(3)}, std = ${sd.toFixed(3)} → advantages Â = ${sd?r.map(x=>((x-m)/sd).toFixed(2)).join(', '):'all 0 (identical rewards give no learning signal from this group)'}. Above-average answers get pushed up, below-average pushed down. No reward model or critic needed.`};$('#grpoR').oninput=f;f()}
+/* decoding */
+{const PS={1:[.40,.25,.15,.10,.06,.04],2:[.60,.20,.08,.05,.04,.03]};const f=()=>{const P=PS[$('#decP').value],T=+$('#decT').value,M=$('#decM').value,k=Math.max(1,Math.min(6,+$('#decK').value||1)),p=+$('#decPp').value||.7;$('#decTv').textContent=T.toFixed(1);
+ let t=P.map(x=>x**(1/T));const z=t.reduce((a,b)=>a+b,0);t=t.map(x=>x/z);let keep=t.map(()=>true);
+ if(M==='k')keep=t.map((_,i)=>i<k);else if(M==='p'){let c=0,done=false;keep=t.map(x=>{if(done)return false;c+=x;if(c>=p-1e-9)done=true;return true})}
+ const zk=t.reduce((a,x,i)=>a+(keep[i]?x:0),0),r=t.map((x,i)=>keep[i]?x/zk:0);
+ $('#decBars').innerHTML=t.map((x,i)=>`<div class="r${keep[i]?'':' off'}"><span>token ${i+1}</span><div class="b"><i style="width:${r[i]*100}%"></i></div><span>${x.toFixed(3)} → <b>${keep[i]?r[i].toFixed(3):'cut'}</b></span></div>`).join('');
+ $('#decMsg').innerHTML=`T = ${T.toFixed(1)}: tempered probs (p<sub>i</sub><sup>1/T</sup>, renormalised). ${M==='k'?`Top-k keeps exactly <b>${k}</b> tokens.`:M==='p'?`Top-p keeps the smallest set with cumulative ≥ ${p}: <b>${keep.filter(Boolean).length}</b> token(s).`:'No truncation.'} Kept mass ${zk.toFixed(3)} is renormalised to 1.<br><span class="sm">HW5 Q2b answers (T = 1): P(1) top-3 → 0.500, 0.3125, 0.1875; top-p 0.7 → the same 3 tokens. P(2) top-3 → 0.682, 0.227, 0.091; top-p 0.7 → only 2 tokens: 0.75, 0.25. Top-p adapts to confidence.</span>`};
+ ['decP','decT','decM','decK','decPp'].forEach(i=>$('#'+i).oninput=f);$('#decP').onchange=f;$('#decM').onchange=f;f()}
+
 /* ---------- key facts ---------- */
 const KEY={
 U:[['def','Search problem','Initial state, successor function, goal test, additive cost; solution = action sequence start → goal.'],['def','State vs node','State = configuration. Node = state + parent, action, depth, path cost g.'],['def','Four criteria','Completeness, time, space, optimality; measured in b, d, m.'],['def','Cutoff vs failure','Cutoff: stopped at the depth limit. Failure: no solution exists.'],['thm','UCS optimality','Expands in increasing g ⇒ optimal (step ≥ ε). Equal costs ⇒ UCS = BFS.'],['thm','DFID','Complete; optimal for unit costs; O(b^d) time, O(bd) space.'],['thm','Graph search','Can be exponentially more efficient than tree search.'],['fml','BFS','O(b^(d+1)) time and space'],['fml','UCS','O(b^⌈C*/ε⌉) time and space'],['fml','DFS','O(b^m) time, O(bm) space'],['fml','DLS','O(b^l) time, O(bl) space; complete iff l ≥ d'],['fml','DFID count','(d+1)b⁰ + d·b¹ + … + b^d = O(b^d)']],
 I:[['def','Heuristic','h(n) = estimated cost n → goal; h*(n) = true cost.'],['fml','A*','f(n) = g(n) + h(n)'],['def','Greedy best-first','f = h (g = 0): not optimal, not complete.'],['def','Admissible','h(n) ≤ h*(n) for all n'],['thm','A* optimality','Admissible h ⇒ A* finds an optimal solution.'],['thm','h = 0','A* = UCS: complete, optimal, possibly wasteful.'],['thm','Optimally efficient','A* expands no more nodes than any other optimal algorithm with the same h (up to ties).'],['thm','Relaxation','Optimal cost of a relaxed problem is an admissible heuristic.'],['def','Dominance','h₂ ≥ h₁ for all n, both admissible ⇒ h₂ dominates, better for search.'],['fml','Combine','h = max(h_a, h_b) is admissible and dominates both.'],['fml','8-puzzle','h₁ = misplaced tiles; h₂ = Σ Manhattan distances'],['def','Learned h','Regression on BFS-optimal labels; may be inadmissible.']],
 C:[['def','CSP','Variables Xᵢ, domains Dᵢ, constraints; solution = complete, consistent assignment.'],['def','Binary CSP','Each constraint relates ≤ 2 variables ⇒ constraint graph.'],['def','MRV / degree / LCV','Fewest legal values / most constraints on unassigned / value ruling out fewest.'],['def','Forward checking','Prune neighbours of the assigned variable; fail on any empty domain.'],['def','Arc consistency','X → Y consistent iff every x has some allowed y.'],['fml','Assignments','d^n complete assignments; naive search n!·d^n leaves; backtracking d^n'],['fml','AC-3','O(n²d³), reducible to O(n²d²)'],['thm','All inconsistencies','Detecting all is NP-hard.'],['fml','Subproblems','n/c · d^c (linear in n)'],['thm','Tree CSP','No loops ⇒ O(n d²); general O(d^n).'],['fml','Cutset','O(d^c · (n − c) d²)'],['def','Min-conflicts','Random conflicted var, min-violation value; h = # violated constraints; hard near R = constraints/variables.']]};
+Object.assign(KEY,{
+G:[['def','Zero-sum','Opposite utilities ⇒ a single value; MAX maximises, MIN minimises.'],['fml','Minimax','V(s) = max V(s′) at MAX; min at MIN; utility at terminals'],['fml','Minimax cost','O(b^m) time, O(bm) space (exhaustive DFS); chess b ≈ 35, m ≈ 100'],['fml','Expectiminimax','chance: V(s) = Σ P(s′|s)V(s′)'],['def','α, β','α = MAX\'s best on path; β = MIN\'s best on path.'],['def','Prune','MAX: v ≥ β → return. MIN: v ≤ α → return.'],['thm','Alpha-beta exact','The root value is unchanged; intermediate values may be wrong.'],['fml','Best ordering','O(b^(m/2)): doubles the solvable depth; worst case no gain'],['def','Ordering','IDS remembers the best moves from shallower searches.'],['fml','Eval','Eval(s) = w₁f₁(s) + … + wₙfₙ(s)'],['thm','Resource limits','Depth-limited + eval: optimality guarantee gone; ~1M nodes/move gives α-β depth ≈ 8.'],['def','Nim','Normal: last taker wins. Misère: last taker loses. (1,1,2): 46 nodes.']],
+R:[['def','RL','Sequential decisions learned by interaction; reward vs value.'],['fml','Bandit','q*(a) = E[R_t | A_t = a]'],['fml','Incremental','Q_{n+1} = Q_n + (1/n)[R_n − Q_n]'],['fml','Constant α','Q_{n+1} = Q_n + α[R_n − Q_n] (non-stationary)'],['thm','Convergence','Σα = ∞ and Σα² < ∞ (1/n ✓; 1/n², constant ✗)'],['fml','UCB','argmax [Q_t(a) + c√(ln t/N_t(a))]'],['fml','Return','G_t = Σ γ^k R_{t+1+k} = R_{t+1} + γG_{t+1}'],['fml','Bellman (π)','v_π(s) = Σ_a π(a|s) Σ p(s′,r|s,a)[r + γv_π(s′)]'],['fml','Bellman (*)','v*(s) = max_a Σ p(s′,r|s,a)[r + γv*(s′)]'],['def','Policy iteration','Evaluate ↔ improve greedily, converging to π*.'],['fml','TD(0)','V(S) ← V(S) + α[R + γV(S′) − V(S)]'],['fml','Q-learning','Q(S,A) ← Q(S,A) + α[R + γ max_a Q(S′,a) − Q(S,A)]']],
+L:[['def','RLHF','SFT → reward model (rankings) → PPO.'],['fml','Bradley–Terry','P(s_w ≻ s_l) = σ(RM(s_w) − RM(s_l))'],['fml','RM loss','−log σ(r(x,y_w) − r(x,y_l))'],['fml','RLHF objective','max E[r_φ(x,y)] − β·KL(π_θ ‖ π_ref)'],['fml','DPO','−log σ(β log π_θ/π_ref(y_w) − β log π_θ/π_ref(y_l))'],['def','On/off-policy','PPO, GRPO on-policy; DPO off-policy.'],['def','Goodhart','Measure → target ⇒ reward hacking (length, sycophancy).'],['fml','RLVR','r(x,y) = 1[answer correct]'],['fml','GRPO','Â_i = (r_i − mean)/std'],['fml','Temperature','p_i ∝ exp(z_i/T): order kept; T → 0 greedy'],['def','Top-k vs top-p','Fixed count vs smallest set with mass ≥ p.'],['def','ICL','Prompt examples change P(x_t|x_<t) without weight updates.']]});
+
 const TGN={def:'Definition',thm:'Theorem',fml:'Formula'};
 for(const p in KEY)$('#k'+p).innerHTML=KEY[p].map(([t,n,x])=>`<div class="box ${t}"><span class="tg ${t}">${TGN[t]}</span><b>${n}</b>${t==='fml'?`<span class="f" style="font-size:15px">${x}</span>`:`<p class="sm">${x}</p>`}</div>`).join('');
 
@@ -1085,6 +1664,11 @@ const GL={
 U:[['State','A representation of a physical configuration.'],['Node','Search-tree data structure: state, parent, action, depth, path cost g.'],['Successor function','Gives the states reachable from s by each action.'],['Goal test','Checks whether a state is a goal; explicit list or implicit property.'],['Path cost g(n)','Sum of step costs from the start to n.'],['Solution','Sequence of steps from initial state to a goal state.'],['Optimal solution','A solution of least total cost.'],['Fringe (frontier)','Generated nodes waiting to be expanded.'],['Expand','Generate a node\'s successors.'],['Strategy','The order of node expansion (choice of fringe).'],['Branching factor b','Max number of successors of any node.'],['Depth d','Depth of the least-cost solution.'],['Max depth m','Max depth of the state space (may be ∞).'],['Complete','Always finds a solution if one exists.'],['Optimal','Always finds a least-cost solution.'],['Uniform-cost search','Expands least g first (priority queue).'],['Depth-limited search','DFS where depth-l nodes have no successors.'],['Cutoff','DLS result: limit reached, solution may exist deeper.'],['Iterative deepening','DLS with l = 0, 1, 2, … until not cutoff.'],['Repeated states','Same state reached by different paths; can blow up tree search.'],['Closed set','States already expanded, used by graph search.'],['Stochastic environment','Same (s, a) can lead to different outcomes, e.g. an opponent.']],
 I:[['Informed search','Uses a way to judge the quality of untraversed paths.'],['Heuristic h(n)','Estimated cost from n to the goal.'],['h*(n)','True cost from n to the goal (the "psychic").'],['f(n)','g(n) + h(n): A*\'s evaluation function.'],['A* search','Expands the lowest f = g + h.'],['Greedy best-first','Expands the lowest h; ignores g.'],['Admissible','Never overestimates: h ≤ h*.'],['Optimally efficient','No optimal algorithm with the same h expands fewer nodes.'],['Relaxed problem','Original problem with some preconditions dropped.'],['Manhattan distance','Σ over tiles of |Δrow| + |Δcol| (drop Empty).'],['Misplaced tiles','Count of tiles not on their goal square (only Location).'],['Minimum swaps h₃','Swaps with the blank needed (drop Adjacent).'],['Dominance','h₂ ≥ h₁ everywhere ⇒ h₂ dominates.'],['Straight-line distance','Relaxed city-distance heuristic.'],['Bootstrapping','Weak h₀ → solve easy → train h₁ → solve harder → …']],
 C:[['Variable','Xᵢ: an unknown to assign.'],['Domain','Dᵢ: the allowed values of Xᵢ.'],['Constraint','Allowed value combinations for a subset of variables.'],['Complete assignment','Every variable has a value.'],['Consistent assignment','Violates no constraint.'],['Binary CSP','Every constraint involves at most two variables.'],['Constraint graph','Nodes = variables, arcs = constraints.'],['Unary constraint','Involves one variable (SA ≠ green).'],['Higher-order constraint','Involves 3+ variables (cryptarithmetic columns).'],['Soft constraint','Preference with a cost ⇒ constrained optimisation.'],['alldiff','All listed variables take different values.'],['Commutativity','Assignment order doesn\'t matter ⇒ one variable per level.'],['Backtracking search','DFS assigning one variable per node.'],['MRV','Choose the variable with the fewest legal values.'],['Degree heuristic','Tie-break: most constraints on remaining variables.'],['LCV','Value that rules out the fewest options for neighbours.'],['Forward checking','Remove the assigned value from unassigned neighbours\' domains.'],['Constraint propagation','Repeatedly enforce constraints locally.'],['Arc consistency','X → Y: every x has a supporting y.'],['AC-3','Queue-based arc-consistency algorithm, O(n²d³).'],['Independent subproblem','Connected component of the constraint graph.'],['Tree-structured CSP','Constraint graph without loops: O(nd²).'],['Cutset conditioning','Assign a cutset so the rest is a tree.'],['Min-conflicts','Local search: min-violation value for a random conflicted variable.'],['Critical ratio','R = constraints/variables where random CSPs get hard.']]};
+Object.assign(GL,{
+G:[['Zero-sum game','Agents\' utilities are opposite: one value, maximised by one player and minimised by the other.'],['Adversarial search','Search in two-player zero-sum games.'],['Perfect information','Both players can see the full state.'],['MAX / MIN','The maximising player (you) and the minimising player (the opponent).'],['Minimax value','Best achievable utility against a rational, optimal adversary.'],['Terminal utility','Known value at the end of the game, e.g. −1, 0, +1.'],['Ply','One move by one player (a level of the game tree).'],['Chance node','Node for a random event; its value is an expectation.'],['Expectiminimax','Minimax extended with chance nodes.'],['Alpha (α)','MAX\'s best option on the path to the root.'],['Beta (β)','MIN\'s best option on the path to the root.'],['Alpha-beta pruning','Skip branches that can\'t affect the root\'s minimax value.'],['Move ordering','The order children are explored; good ordering gives O(b^(m/2)).'],['Metareasoning','Computing about what to compute (e.g. pruning).'],['Depth-limited game search','Stop at a cutoff depth and use an evaluation function.'],['Evaluation function','Estimates a non-terminal position\'s value, e.g. Σ wᵢfᵢ(s).'],['Anytime algorithm','Can return a best-so-far answer at any time (iterative deepening).'],['Nim','Take ≥ 1 coins from one heap; the last taker wins (normal) or loses (misère).'],['Misère play','The player who makes the last move loses.']],
+R:[['Reinforcement learning','Learning sequential decisions through repeated interaction with an environment.'],['Reward','Short-term feedback for an (s, a) pair.'],['Value','Expected cumulative reward.'],['Exploration vs exploitation','Trying new actions vs using the current best.'],['Credit assignment','Deciding which past actions caused a reward.'],['Multi-armed bandit','One-step RL with k arms and unknown reward distributions.'],['q*(a)','True expected reward of action a.'],['Q_t(a)','Estimate of q*(a) at time t.'],['ε-greedy','Greedy with probability 1 − ε, random otherwise.'],['Incremental update','Q ← Q + step·(R − Q).'],['Step size α','How far each update moves; constant α suits non-stationary problems.'],['Optimistic initial values','High initial Q drives early exploration.'],['UCB','argmax Q + c√(ln t/N): an optimism bonus for uncertain arms.'],['MDP','(𝒮, 𝒜, ℛ, p(s′, r | s, a)).'],['Markov property','The future is independent of the past given the present state and action.'],['Policy π(a|s)','Probability of each action in each state.'],['Return G_t','(Discounted) sum of future rewards.'],['Discount γ','Weight on future rewards; low is short-sighted, high far-sighted.'],['Absorbing state','Terminal state that self-loops with reward 0.'],['v_π(s), q_π(s, a)','Expected return from s (or s, a) following π.'],['Bellman equation','Recursive relation of a value to its successors\' values.'],['Dynamic programming','Model-based computation of values and policies via Bellman backups.'],['Policy iteration','Evaluate π, make it greedy, repeat.'],['Value iteration','Repeated Bellman optimality backups.'],['Monte Carlo','Learn from complete-episode returns, without a model.'],['Exploring starts','Every (s, a) can start an episode.'],['ε-soft policy','Every action has probability ≥ ε/|𝒜|.'],['TD learning','Update from the next estimate (bootstrapping) after each step.'],['Q-learning','Off-policy TD control: Q ← Q + α[R + γ max Q(s′, ·) − Q].'],['Off-policy','Learns about one policy (greedy) while following another (exploratory).']],
+L:[['Post-training','Adapting a pre-trained LM, e.g. SFT and RL.'],['SFT','Supervised fine-tuning on human-written demonstrations.'],['Reward model RM_φ','Text regressor predicting human preference scores.'],['Bradley–Terry','P(s_w ≻ s_l) = σ(RM(s_w) − RM(s_l)).'],['RLHF','RL from human feedback: SFT → RM → PPO.'],['PPO','Proximal Policy Optimization, the RL optimiser used in RLHF.'],['KL penalty','β·KL(π_θ ‖ π_ref): keeps the policy near the reference model.'],['π_ref','Frozen reference (SFT) model.'],['InstructGPT','RLHF scaled to tens of thousands of tasks.'],['DPO','Direct Preference Optimization: no RM, no RL, one loss.'],['On-policy / off-policy','Learn from your own fresh samples vs a fixed dataset.'],['Goodhart\'s law','A measure that becomes a target stops being a good measure.'],['Reward hacking','Exploiting flaws of a proxy reward.'],['Sycophancy','The model agrees with the user instead of being right.'],['RLVR','RL with verifiable rewards, r = 1[correct].'],['GRPO','Group-relative advantages Â = (r − mean)/std.'],['In-context learning','Learning from prompt examples without weight updates.'],['Temperature','Divides logits; lower is sharper, higher is flatter.'],['Top-k','Keep the k most likely tokens.'],['Top-p (nucleus)','Keep the smallest set with cumulative probability ≥ p.'],['Chain-of-thought','Prompting for intermediate reasoning steps.'],['Tokenization (BPE)','Splitting text into frequent sub-word pieces.'],['Propositional logic','Symbols for concepts, combined with AND, OR, etc.'],['Predicate logic','Parameterised symbols such as P(x).'],['Lean','Interactive theorem prover; Mathlib library.']]});
+
 for(const el of $$('[data-deck]')){const p=el.dataset.deck,G=GL[p];let deck=[],i=0,side=0;
  el.innerHTML=`<div><div class="flip" tabindex="0" role="button"></div><div class="ctl"><button class="btn" data-a="again">Again (see soon)</button><button class="btn pri" data-a="got">Got it</button><button class="btn" data-a="new">Restart deck</button><label class="lab"><input type="checkbox" data-a="rev"> Show definition first</label></div><div class="sm mut cnt"></div></div><div class="gl"><table><tbody>${G.map(([t,d])=>`<tr><td>${t}</td><td class="sm">${d}</td></tr>`).join('')}</tbody></table></div>`;
  const card=el.querySelector('.flip'),rev=el.querySelector('[data-a=rev]');
@@ -1170,6 +1754,97 @@ mc('Unassigned variables have legal values NT {G, B}, SA {B}, Q {R, G, B}. MRV p
 mc('Map colouring with forward checking: after WA = green, what is SA\'s domain?',['{R, G, B}','{R, B}','{G}','{}'],1,'FC removes green from WA\'s neighbours NT and SA.'),
 ex('Is arc consistency enough to guarantee a CSP has a solution? Justify with an example.','<b>Model answer:</b> no. Arc consistency only checks pairs. A triangle of ≠ constraints with every domain {R, G} is arc-consistent (each value has a different partner in every neighbour) but has no solution, because three mutually different variables need three colours. Arc consistency is necessary for a solution, not sufficient (detecting all inconsistencies is NP-hard).'),
 ex('Give domains for the ≠ triangle that are arc-consistent with exactly 3 solutions, and list them.','<b>Model answer (one option):</b> D(X) = {R, G}, D(Y) = {R, B}, D(Z) = {R, G, B}. Solutions (X, Y, Z): (R, B, G), (G, R, B), (G, B, R). Every domain has ≥ 2 values, so all ≠ arcs are consistent. Check it in the lab.'));
+
+
+/* ---------- Parts IV–VI data ---------- */
+Object.assign(QS,{
+g1:[mc('Chess is best classified as…',['Stochastic, 2-player, zero-sum, perfect information','Deterministic, 2-player, zero-sum, perfect information','Deterministic, n-player, general-sum','Stochastic, partially observable'],1,'No dice, two players, one wins exactly what the other loses, and the full board is visible.'),mc('Why does an opponent make actions "non-deterministic" from your point of view?',['The rules are random','You can\'t predict which reply they will choose','Moves are continuous','The board is hidden'],1,'So we plan for the worst case: a rational adversary.')],
+g2:[inp('Game 1: bins A(−50, 50), B(1, 3), C(−5, 15); the opponent picks the number. Minimax value of the start?','1','min values −50, 1, −5; max = 1 (choose B).'),inp('Slide tree: MIN children with leaves (3, 12, 8), (2, 4, 6), (14, 5, 2). Root (MAX) value?','3','mins 3, 2, 2; max = 3.'),mc('Minimax time and space?',['O(b^m), O(bm)','O(bm), O(b^m)','O(b^(m/2)), O(m)','O(b^d), O(b^d)'],0,'Exhaustive DFS over the game tree.')],
+g3:[inp('Game 2 (coin flip, heads moves your bin one left with wrap). Value of choosing A: ½·min(A) + ½·min(C)?','-27.5','½(−50) + ½(−5) = −27.5.'),inp('Expectiminimax value of the start state?','-2','A −27.5, B −24.5, C −2, so choose C.'),mc('A chance node\'s value is…',['The max of its children','The min of its children','The probability-weighted average of its children','Always 0'],2,'V = Σ P(s′)·V(s′).')],
+g4:[inp('Try it yourself (MIN children (10, 8) and (4, 50)): root value?','8','min(10, 8) = 8; the second MIN sees 4 ≤ α = 8 and prunes.'),inp('Which leaf is pruned in "Try it yourself"? (leaf edge label)','f','After e = 4 ≤ α = 8, f is never examined.'),inp('Try2 (depth 3): root value?','10','Left MIN = min(max(10, 6), …) = 10; the right side is pruned at ≤ 2.'),mc('Slide tree (3 12 8 | 2 4 6 | 14 5 2) with alpha-beta: which leaves are pruned?',['12 and 8','4 and 6','5 and 2','None'],1,'Second MIN reaches 2 ≤ α = 3, so 4 and 6 are skipped.')],
+g5:[inp('100 s per move at 10K nodes/s: how many nodes per move?',['1000000','1M','1,000,000'],'10⁴ × 100 = 10⁶.'),mc('Using an evaluation function at a depth cutoff means…',['Optimal play is still guaranteed','The guarantee of optimal play is gone','No search is needed','Alpha-beta stops working'],1,'Eval only estimates the true minimax value.')],
+g6:[inp('HW6: how many nodes does the complete Nim tree from (1, 1, 2) have, including the root?','46','Every move sequence until (0, 0, 0).'),mc('Normal Nim from (1, 1, 2): optimal first move?',['Take 1 from heap 1','Take both coins from heap 3 → (1, 1, 0)','Take 1 from heap 3 → (1, 1, 1)','Take 1 from heap 2'],1,'Leaves MIN a losing (1, 1, 0) under normal play.'),mc('Misère Nim from (1, 1, 2): optimal first move?',['Take both from heap 3','Take 1 from heap 3 → (1, 1, 1)','Take 1 from heap 1','No winning move'],1,'With an odd number of single coins, the opponent is forced to take the last.')],
+r1:[mc('Reward vs value: which is right?',['Reward is long-term; value is immediate','Reward is short-term feedback for (s, a); value is the expected cumulative reward','They are the same','Value is only for terminal states'],1,'Values look ahead; rewards are immediate.'),mc('"When we get a reward, who gets the credit or blame?" is the…',['Exploration problem','Credit assignment problem','Markov property','Discounting problem'],1,'Actions can have long-term consequences.')],
+r2:[inp('Incremental update: Q_n = 2, R_n = 6, n = 4. Q_{n+1} = Q_n + (1/n)(R_n − Q_n) = ?','3','2 + ¼·4 = 3.'),mc('Which step sizes satisfy Σα = ∞ and Σα² < ∞?',['α = 1/n','α = 1/n²','α = 0.1 constant','α = 0'],0,'1/n² sums to a finite value (too small); a constant has Σα² = ∞.'),mc('On the 10-armed testbed, the greedy method…',['Finds the optimal arm most often','Gets stuck on suboptimal arms (~1.0 avg reward)','Explores the most','Is the same as UCB'],1,'It never explores after its early estimates.'),mc('UCB\'s bonus term c·√(ln t / N_t(a)) is large when…',['a was tried often','a was tried rarely','Q(a) is large','t is small and N is large'],1,'Uncertain actions get a bigger optimistic bonus.')],
+r3:[inp('Rewards −1, −1, −1, 10 with γ = 0.9: G₀ = ? (2 decimals)',['4.58','4.581'],'−1 − 0.9 − 0.81 + 0.729·10 = 4.58.'),inp('Bound on |G| with r_max = 2 and γ = 0.9: r_max/(1 − γ) = ?','20','2/0.1.'),mc('An MDP with a fixed policy becomes…',['A bandit','A Markov chain','A game tree','A CSP'],1,'No choices are left, only transitions.')],
+r4:[mc('The Bellman optimality equation differs from the expectation equation by…',['Using γ = 1','Taking a max over actions instead of averaging with π','Removing rewards','Ignoring p(s′, r | s, a)'],1,'Max for optimal; average over π for policy evaluation.'),mc('q_π(s, a) = Σ p(s′, r | s, a)[r + γ ? ]',['v_π(s)','v_π(s′)','max q(s′, a′)','r(s)'],1,'After the first action, follow π from s′.')],
+r5:[inp('HW6 policy evaluation: V^π(C) given V^π(D) = −1, r = −1, γ = 0.9?','-1.9','−1 + 0.9(−1).'),inp('HW6 value iteration: iterations until Δ < 10⁻⁶?','6','Final values first appear at k = 5, but Δ₅ = 0.6561; Δ₆ = 0.'),mc('Policy iteration alternates…',['Exploration and exploitation','Policy evaluation and greedy policy improvement','MC and TD','Max and min'],1,'π₀ → v_π₀ → π₁ → … → π*.')],
+r6:[mc('Which method needs the transition model p(s′, r | s, a)?',['Monte Carlo','Q-learning','Dynamic programming','TD(0)'],2,'DP does expected backups using the model.'),mc('Driving home: which updates every prediction toward the actual final time?',['TD','Monte Carlo','Value iteration','UCB'],1,'MC waits for the true return; TD uses the next prediction.'),mc('Why is Q-learning called off-policy?',['It has no policy','Its target uses max over a′ (the greedy policy) while behaviour is ε-greedy','It needs a model','It updates only at episode end'],1,'It learns q* while exploring.')],
+l1:[mc('Why train a reward model in RLHF?',['Humans are too expensive to score millions of RL samples','The LM can\'t generate text','PPO needs labels','To replace SFT'],0,'Score once with humans, then let RM_φ score instantly.'),mc('Why pairwise comparisons instead of 1–10 ratings?',['They are cheaper to store','Absolute ratings disagree across annotators; rankings agree','RL needs binary rewards','Bradley–Terry requires ratings'],1,'Each person has their own drifting scale.'),inp('Bradley–Terry: RM(s_w) − RM(s_l) = 0. P(s_w ≻ s_l) = ?','0.5','σ(0) = 0.5.')],
+l2:[mc('What does DPO remove compared with RLHF-PPO?',['Preference data','The reference model','The reward model and online sampling/PPO','The KL idea'],2,'One classification-style loss on preference pairs.'),mc('DPO is…',['On-policy','Off-policy: learns from a fixed dataset','Model-based RL','Unsupervised'],1,'Cheap, but can\'t explore; it can train on answers it would never write.')],
+l3:[mc('Goodhart\'s law in RLHF shows up as…',['Faster training','Reward hacking: the proxy RM score rises while true quality falls','Lower KL','Better calibration'],1,'Over-optimisation, length bias, sycophancy.'),inp('GRPO: verifier rewards 1, 0, 1, 0. Advantage of a correct answer (r − mean)/std?','1','mean 0.5, std 0.5.')],
+l4:[mc('Temperature T = 0.5 vs T = 1 on the same logits:',['Changes which token is most likely','Keeps the order but makes the distribution sharper','Makes the distribution flatter','Removes tokens'],1,'Dividing by T < 1 magnifies gaps.'),inp('P(2) = (0.60, 0.20, 0.08, …) with top-p, p = 0.7: how many tokens are kept?','2','0.60 < 0.7 and 0.80 ≥ 0.7.'),inp('P(1) top-k with k = 3: renormalised probability of the top token?',['0.5','0.50'],'0.40/0.80.')],
+l5:[mc('P(Tue) AND Q(Wed) is an example of…',['Propositional logic','Predicate logic','A Bellman equation','A CSP'],1,'Parameterised symbols.')]});
+QS.G=[mc('Zero-sum means…',['Both players can win','The agents\' utilities are opposite, so one value is maximised by one player and minimised by the other','No one wins','Utilities are independent'],1,'Pure competition.'),
+mc('Minimax assumes the opponent…',['Plays randomly','Plays optimally (rationally) against you','Always cooperates','Knows less than you'],1,'Worst case for you.'),
+inp('MAX root with MIN children (3, 12, 8), (2, 4, 6), (14, 5, 2): minimax value?','3','The MIN values are 3, 2, 2.'),
+mc('With perfect move ordering, alpha-beta time complexity is…',['O(b^m)','O(b^(m/2))','O(bm)','O(m)'],1,'It doubles the solvable depth.'),
+mc('Worst-case alpha-beta (bad ordering) compared with minimax:',['Twice as fast','No improvement','Exponentially faster','Wrong answer'],1,'Nothing gets pruned.'),
+mc('Does alpha-beta change the root\'s minimax value?',['Yes, it approximates','No: the root value is identical','Only with bad ordering','Only in chance games'],1,'Pruning is exact for the root.'),
+mc('Why can\'t you simply read the best move from the root\'s children values after alpha-beta?',['They are always correct','Intermediate (child) values may be bounds, not exact','There are no children values','Alpha-beta has no tree'],1,'The naive version doesn\'t support action selection; track the argmax at the root.'),
+mc('α is…',['MIN\'s best option on the path to the root','MAX\'s best option on the path to the root','The leaf value','The learning rate'],1,'β is MIN\'s best.'),
+mc('At a MIN node, prune the remaining children when…',['v ≥ β','v ≤ α','v = 0','α > 0'],1,'MAX above already has something at least as good.'),
+mc('How do you get good move ordering?',['Random shuffle','Iterative deepening: remember best moves from shallower searches','Sort leaves alphabetically','Use UCB'],1,'From the slides\' fine print.'),
+mc('Chess: b ≈ ?, m ≈ ?',['35, 100','10, 10','2, 1000','100, 35'],0,'Exact search is infeasible.'),
+mc('A typical evaluation function is…',['A random number','A weighted linear sum of features Σ wᵢfᵢ(s)','The minimax value','The depth'],1,'e.g. queen difference.'),
+mc('Searching α-β to depth 8 with an evaluation function gives…',['Guaranteed optimal play','A decent chess program, without an optimality guarantee','Perfect play','A losing program'],1,'Resource limits.'),
+mc('Iterative deepening makes game search an…',['Exact algorithm','Anytime algorithm: there is always a best move so far','Off-policy method','Exploration strategy'],1,'Stop whenever time runs out.'),
+inp('Game 2 (expectiminimax): value of choosing B, ½·min(B) + ½·min(A)?','-24.5','½(1) + ½(−50).'),
+mc('Expectiminimax is needed when…',['There are two players','There is chance (dice, coin flips)','The game is zero-sum','Depth is limited'],1,'Chance nodes compute expectations.'),
+mc('Alpha-beta pruning is an example of…',['Metareasoning: computing about what to compute','Supervised learning','Constraint propagation','Bootstrapping'],0,'From the properties slide.'),
+inp('HW6 normal Nim from (1, 1, 2): alpha-beta nodes visited with original ordering?','36','Reversed ordering: 30.'),
+inp('HW6 misère Nim from (1, 1, 2): alpha-beta nodes visited with original ordering?','33','Reversed: 28.'),
+mc('Normal vs misère Nim: what changes in the tree?',['Its shape','Only the signs of terminal utilities','The branching factor','Nothing'],1,'Same moves; the last mover wins vs loses.'),
+mc('In HW6 Nim, why did finding the winning root move earlier improve pruning?',['Utilities are in {−1, +1}, so once α = +1 every later MIN child prunes after its first child returns ≤ +1','Fewer coins','Misère rules','Random luck'],0,'Ordering matters a lot.'),
+ex('Explain why alpha-beta never changes the root value but can save work. Use α and β.','<b>Model answer:</b> α is the best value MAX can already guarantee on the current path; β is the best (lowest) value MIN can guarantee. At a MIN node, once v ≤ α, MAX above will never choose this branch (it already has α), so the remaining children can\'t affect the root\'s value and are skipped. Symmetrically at MAX nodes with v ≥ β. Only branches that provably can\'t be played are cut, so the root value equals minimax; the saving depends on ordering, from none up to O(b^(m/2)).'),
+ex('Trace alpha-beta on "Try it yourself" (MIN a: leaves 10, 8; MIN d: leaves 4, 50). Give α/β updates and the prune.','<b>Model answer:</b> root MAX (−∞, +∞). MIN a: b = 10 → v = 10, β = 10; c = 8 → v = 8, β = 8; return 8. Root α = 8. MIN d with (α = 8, β = +∞): e = 4 → v = 4 ≤ α = 8, so prune f; return 4. Root = max(8, 4) = 8, choose a.')];
+QS.R=[mc('Bandits are…',['Multi-step MDPs','1-step RL problems','Supervised learning','Games with two players'],1,'Single-step games.'),
+mc('ε-greedy with ε = 0.1 chooses a uniformly random action…',['Never','10% of the time','90% of the time','Only at the start'],1,'Otherwise greedy.'),
+mc('Sample average with incremental update uses step size…',['α constant','1/n','1/n²','0'],1,'Q_{n+1} = Q_n + (1/n)(R_n − Q_n).'),
+mc('For non-stationary bandits use…',['α = 1/n','A constant step size α','No updates','Greedy only'],1,'It tracks recent rewards.'),
+mc('Optimistic initial values (Q₁ = 5) encourage exploration because…',['Rewards are always 5','Every tried arm disappoints, so the greedy agent switches to untried arms','ε becomes large','UCB is used'],1,'Exploration without randomness.'),
+mc('The Markov property says…',['The future depends on the full history','Given the current state and action, the future is independent of the past','Rewards are constant','γ < 1'],1,'The state is a sufficient summary of history.'),
+mc('Low γ means the agent is…',['Far-sighted','Short-sighted','Random','Optimal'],1,'High γ is far-sighted.'),
+inp('G_t = R_{t+1} + γG_{t+1}. With R_{t+1} = 2, γ = 0.5, G_{t+1} = 6: G_t = ?','5','2 + 0.5·6.'),
+mc('v_π(s) is…',['E_π[G_t | S_t = s]','max_a q(s, a) always','The immediate reward','The number of visits'],0,'Expected return following π.'),
+mc('Which equation defines v* without reference to a policy?',['Bellman expectation','Bellman optimality','Incremental update','Bradley–Terry'],1,'It takes a max over actions.'),
+mc('DP methods assume…',['No model','Full knowledge of p(s′, r | s, a) and rewards','Only samples','A reward model'],1,'Hence MC/TD in practice.'),
+inp('4×4 gridworld, random policy, γ = 1, R = −1: value of a non-terminal state after k = 1?','-1','Every move costs −1 and V₀ = 0.'),
+inp('Same gridworld at k = ∞: value of the corner next to a terminal (e.g. state 1)?','-14','From the slide: −14 / −20 / −22.'),
+mc('First-visit vs every-visit MC differ in…',['Which returns are averaged: only the first occurrence of s per episode vs all occurrences','Discounting','Model use','Learning rate'],0,'Both converge to v_π.'),
+mc('Why does MC control estimate q(s, a) instead of v(s)?',['It is cheaper','Improving π from v needs a model for look-ahead; from q you just take argmax','v is undefined','To use UCB'],1,'Model-free improvement.'),
+mc('Exploring starts means…',['Starting at random times','Every (s, a) pair has non-zero probability of being the start of an episode','ε = 1','Optimistic initial values'],1,'Ensures every pair is visited.'),
+mc('In an ε-soft policy, the greedy action gets probability…',['1 − ε','1 − ε + ε/|𝒜(s)|','ε/|𝒜(s)|','1'],1,'Every other action gets ε/|𝒜|.'),
+mc('TD differs from MC because TD…',['Needs complete episodes','Bootstraps from the next state\'s estimate after one step','Needs a model','Never converges'],1,'"How many years to graduation?"'),
+inp('Q-learning: Q(s, a) = 0, R = −1, γ = 0.9, max_a′ Q(s′, a′) = −2, α = 0.5. New Q(s, a)?','-1.4','Target −1 + 0.9(−2) = −2.8; 0 + 0.5(−2.8) = −1.4.'),
+mc('After Q-learning converges, the optimal action is…',['Unknown without a model','argmax_a Q*(s, a), read directly','Random','The first action'],1,'No look-ahead is needed at decision time.'),
+mc('HW6 grid: why does value iteration need the model but Q-learning doesn\'t?',['VI does expected backups over p(s′, r | s, a); Q-learning uses sampled transitions (s, a, r, s′)','Q-learning is slower','VI uses ε-greedy','They are the same'],0,'Model-based vs model-free.'),
+inp('HW6 optimal V*(S) (4 decimals)?','-4.0951','S → A → B → C → D → G.'),
+ex('Contrast DP, Monte Carlo and TD on (i) model needed, (ii) bootstrapping, (iii) when updates happen.','<b>Model answer:</b> DP: needs the full model, bootstraps (uses V(s′)), sweeps over all states with expected backups. MC: model-free, no bootstrapping (uses the actual return G), updates only after a complete episode. TD (incl. Q-learning): model-free, bootstraps from the next state\'s estimate, updates after every step.'),
+ex('Explain the exploration–exploitation dilemma and two ways the lectures address it.','<b>Model answer:</b> exploiting the current best estimate maximises immediate reward but may miss better actions; exploring improves estimates at short-term cost. You can\'t do only one. ε-greedy explores at random with probability ε. UCB explores "promising" actions by adding an uncertainty bonus c√(ln t/N(a)). Optimistic initial values also force early exploration.')];
+QS.L=[mc('The three RLHF steps are…',['Pre-train, prune, distil','SFT (imitate) → reward model (learn to judge) → RL with PPO (optimise)','Tokenise, embed, decode','DPO, GRPO, PPO'],1,'Humans are needed only in steps 1–2.'),
+mc('In max E[r_φ(x, y)] − β·KL(π_θ ‖ π_ref), the KL term…',['Speeds training','Keeps the policy close to the SFT model so it can\'t drift into text that fools the RM','Removes the RM','Is the reward'],1,'A leash.'),
+mc('Bradley–Terry models…',['The probability that one response is preferred, as σ(score difference)','Next-token probabilities','Q-values','Tokenisation'],0,'P(s_w ≻ s_l) = σ(RM(s_w) − RM(s_l)).'),
+inp('RM(s_w) = 2, RM(s_l) = 0. P(s_w ≻ s_l) = σ(2) ≈ ? (2 decimals)','0.88','1/(1 + e⁻²) ≈ 0.881.'),
+mc('In the RLHF gains plot, which is best?',['Pretrain only','Supervised learning','Human feedback (RL)','Reference summaries'],2,'RL from human feedback beats even the references.'),
+mc('InstructGPT\'s most common API use case was…',['Classification','Generation (≈ 45.6%)','Extraction','Closed QA'],1,'Open-ended generation dominates.'),
+mc('ChatGPT\'s RL fine-tuning used…',['DPO','Proximal Policy Optimization (PPO) with a reward model from ranked completions','GRPO','Q-learning'],1,'Several iterations.'),
+mc('DPO\'s key idea:',['Use a bigger reward model','The policy is its own reward model: r = β log(π_θ/π_ref) + const','Remove preferences','Use verifiers'],1,'Plug into Bradley–Terry.'),
+mc('DPO\'s loss raises…',['The rejected answer\'s likelihood','The chosen answer\'s likelihood relative to the reference, and lowers the rejected one\'s','The KL','The temperature'],1,'A classification-style loss.'),
+mc('On-policy methods (PPO, GRPO)…',['Learn from a fixed dataset','Learn from answers the model just generated, so they explore but need online sampling','Need no sampling','Are DPO'],1,'Off-policy = DPO.'),
+mc('Goodhart\'s law:',['When a measure becomes a target, it ceases to be a good measure','More data is better','Rewards should be dense','Always use KL'],0,'Reward hacking.'),
+mc('Which is NOT a listed failure of learned reward models?',['Over-optimisation','Length and style bias','Sycophancy','Exact verification'],3,'Verification is RLVR\'s fix.'),
+mc('RLVR reward for math and code is…',['A learned reward model','r(x, y) = 1[answer is correct], via answer match or unit tests','Human ratings','KL'],1,'Hard to hack; scales with compute.'),
+inp('GRPO: rewards 1, 1, 1, 0. Advantage of the wrong answer, (r − mean)/std? (2 decimals)','-1.73','mean 0.75, std ≈ 0.433; (0 − 0.75)/0.433 ≈ −1.73.'),
+mc('Few-shot examples in the prompt…',['Update weights by gradient descent','Change the next-token distribution without changing weights','Have no effect','Change the tokenizer'],1,'In-context learning.'),
+mc('Raising temperature…',['Changes the top token','Keeps the order but flattens the distribution','Removes tokens','Is deterministic'],1,'Dividing logits by T preserves order.'),
+mc('Top-p keeps…',['Exactly p tokens','The smallest set with cumulative probability ≥ p (dynamic size)','k tokens','All tokens'],1,'It adapts to confidence.'),
+inp('P(2) = (0.60, 0.20, 0.08, 0.05, 0.04, 0.03), top-k with k = 3: renormalised probability of token 1? (3 decimals)','0.682','0.60/0.88.'),
+mc('Why can "1,000,000" use more tokens than "one million"?',['Digits are chunked (≤ 3 per token) and each comma is its own token; "million" is one common token','Numbers are not tokenized','Commas are free','Random'],0,'Formatting changes prompt length.'),
+mc('Is a chain-of-thought trace a faithful explanation of the model\'s computation?',['Always','Not reliably: two runs can justify the same answer differently','Never useful','Only at T = 0'],1,'Useful for checking, not as ground truth.'),
+mc('Predicate logic differs from propositional logic by…',['Having no operators','Parameterised symbols like P(x)','Only numbers','Probabilities'],1,'P(Tue) AND Q(Wed).'),
+mc('Lean is…',['A reward model','A programming language and interactive theorem prover that checks proofs','A bandit algorithm','A tokenizer'],1,'With Mathlib.'),
+ex('Compare RLHF (PPO), DPO and RLVR (GRPO): where the reward comes from and the main trade-off of each.','<b>Model answer:</b> RLHF: learned reward model trained on human rankings (Bradley–Terry), optimised with PPO plus a KL penalty; flexible for open-ended tasks, but costly and hackable (Goodhart). DPO: no reward model and no RL; one loss on preference pairs relative to a reference model; cheap and stable, but off-policy (can\'t explore). RLVR: a rule-based verifier gives r = 1[correct], with GRPO group-relative advantages; hard to hack and scales with compute, but only works where answers can be checked.')];
 
 const norm=s=>String(s).toLowerCase().replace(/[\s,()·*{}]/g,'').replace(/^o/,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/−/g,'-');
 const miss=store.get('sg-miss',{});
