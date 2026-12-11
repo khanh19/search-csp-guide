@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CS 5804 final study guide</title>
 <meta name="claude:search" content="An interactive final-exam study guide for a graduate AI course in six parts: uninformed search, informed search, CSPs, game playing, reinforcement learning and RL for language models, with a side menu. Learners step through BFS, DFS, UCS, iterative deepening, greedy and A* search in predict-the-next-step mode, play with 8-puzzle heuristics, and watch backtracking, forward checking, arc consistency and min-conflicts solve map colouring and n-queens. Each part has labelled definitions, theorems and formulas, a glossary with flashcards, quick checks and a quiz that tracks missed questions.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a confident study companion — exact, quick to try things, built for recall
    IDEA: a route-planner's field manual in three volumes: every algorithm runs live
@@ -82,7 +82,8 @@ button,select,input{font:inherit;font-size:16px;color:inherit}html{scroll-paddin
 .box p{margin:.35em 0}.box.def{--c:var(--blue)}.box.thm{--c:var(--red)}.box.fml{--c:var(--amber)}.box.trp{--c:var(--red);border-style:dashed;border-left-style:solid}.box.tip{--c:var(--green)}
 .tg{display:inline-block;font:700 12px Inter;padding:2px 8px;border-radius:6px;color:#fff;margin-right:8px;vertical-align:1px}
 .tg.def{background:var(--blue)}.tg.thm{background:var(--red)}.tg.fml{background:var(--amber)}.tg.trp{background:var(--ink);color:var(--bg)}.tg.tip{background:var(--green)}
-.f{font:600 17px "JetBrains Mono",monospace;display:block;margin:.3em 0;overflow-wrap:anywhere}
+.f{font:500 19px/1.45 "STIX Two Text",Cambria,"Times New Roman",serif;display:block;margin:.35em 0;overflow-wrap:break-word;letter-spacing:.01em}
+sub,sup{font-size:.72em;line-height:0}.f sub,.f sup{font-size:.7em}
 dfn{font-style:normal;font-weight:700;border-bottom:2px dotted var(--pc)}
 .ph{padding:clamp(30px,4vw,56px) max(4vw,16px) 0}.ph .wrap{border-top:6px solid var(--pc);padding-top:18px}
 .ph h2{font-size:clamp(32px,4.4vw,46px);margin:0}.ph p{color:var(--mut)}
@@ -877,7 +878,7 @@ def min-value(state, α, β):
 <div class="keyg">
 <div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>k-armed bandit</dfn>: the simplest RL, a single-step game. At each step you choose an action A<sub>t</sub> = a and get a reward from an unknown distribution, i.i.d.<span class="f">q*(a) = E[R_t | A_t = a]</span>Goal: maximise total reward over time.</div>
 <div class="box def" style="background:var(--bg)"><span class="tg def">Definition</span><dfn>Action-value estimate</dfn> Q<sub>t</sub>(a) ≈ q*(a). Greedy action A*<sub>t</sub> = argmax<sub>a</sub> Q<sub>t</sub>(a). <b>Exploitation</b>: choose A*<sub>t</sub>. <b>Exploration</b>: choose anything else. You can't exploit or explore all the time.</div>
-<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · sample average</span><span class="f">Q_t(a) = (1/N_t(a)) Σ_{τ<t} R_τ·1[A_τ = a]</span>N<sub>t</sub>(a) = times a was chosen before t. Converges: Q<sub>t</sub>(a) → q*(a) as N<sub>t</sub>(a) → ∞.</div>
+<div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · sample average</span><span class="f">Q_t(a) = (1/N_t(a)) Σ_{τ&lt;t} R_τ·1[A_τ = a]</span>N<sub>t</sub>(a) = times a was chosen before t. Converges: Q<sub>t</sub>(a) → q*(a) as N<sub>t</sub>(a) → ∞.</div>
 <div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · ε-greedy</span><span class="f">A_t = A*_t with prob. 1 − ε; a random action otherwise</span>The simplest way to balance exploration and exploitation.</div>
 <div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · incremental update</span><span class="f">Q_{n+1} = Q_n + (1/n)[R_n − Q_n]</span><span class="f">NewEstimate ← OldEstimate + StepSize·[Target − OldEstimate]</span>Derivation: Q<sub>n+1</sub> = (1/n)Σ<sub>i≤n</sub>R<sub>i</sub> = (1/n)(R<sub>n</sub> + (n−1)Q<sub>n</sub>) = Q<sub>n</sub> + (1/n)(R<sub>n</sub> − Q<sub>n</sub>).</div>
 <div class="box fml" style="background:var(--bg)"><span class="tg fml">Formula · non-stationary</span>If true values drift, the sample average is inappropriate (it weighs old rewards as much as new ones). Track with a <b>constant step size</b>:<span class="f">Q_{n+1} = Q_n + α[R_n − Q_n], α ∈ (0, 1]</span></div>
@@ -1496,7 +1497,7 @@ function drawEx(){const coin=$('#coinOn').checked,T=exTree(coin);evalT(T);const{
  const best=T.ch.reduce((b,c)=>c.val>b.val?c:b,T.ch[0]);let h='';
  for(const n of gAll(T))if(n.par)h+=`<line class="${n===best?'best':''}" x1="${X(n.par)}" y1="${Y(n.par)}" x2="${X(n)}" y2="${Y(n)}"/>${n.p&&coin&&n.k==='min'?`<text x="${(X(n)+X(n.par))/2+(X(n)<X(n.par)?-18:18)}" y="${(Y(n)+Y(n.par))/2}" font-size="10" fill="var(--mut)">½</text>`:''}`;
  for(const n of gAll(T)){h+=gShape(n,X(n),Y(n));h+=n.k==='leaf'?`<text x="${X(n)}" y="${Y(n)+5}">${n.v}</text>`:`<text class="vt" x="${X(n)+(n.k==='ch'?18:22)}" y="${Y(n)+5}" text-anchor="start" style="fill:var(--pc);paint-order:stroke;stroke:var(--panel);stroke-width:5px">${fmtV(n.val)}</text>`;if(n.lab&&n.k!=='leaf'&&(n.par===T))h+=`<text x="${X(n)-22}" y="${Y(n)-16}" font-size="13" font-weight="700">${n.lab}</text>`}
- $('#exSvg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#exSvg').innerHTML=h+`<text x="${W/2}" y="${H-6}" font-size="13">${coin?'V_exptminmax(s_start) = '+fmtV(T.val)+': choose C (chance nodes average their two MIN children)':'V_minimax(s_start) = '+fmtV(T.val)+': choose B'}</text>`}
+ $('#exSvg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#exSvg').innerHTML=h+`<text x="${W/2}" y="${H-6}" font-size="13">${coin?'Expectiminimax value of the start = '+fmtV(T.val)+': choose C (chance nodes average their two MIN children)':'Minimax value of the start = '+fmtV(T.val)+': choose B'}</text>`}
 $('#coinOn').onchange=drawEx;drawEx();
 
 /* alpha-beta lab */
@@ -1654,7 +1655,7 @@ C:[['def','CSP','Variables Xᵢ, domains Dᵢ, constraints; solution = complete,
 Object.assign(KEY,{
 G:[['def','Zero-sum','Opposite utilities ⇒ a single value; MAX maximises, MIN minimises.'],['fml','Minimax','V(s) = max V(s′) at MAX; min at MIN; utility at terminals'],['fml','Minimax cost','O(b^m) time, O(bm) space (exhaustive DFS); chess b ≈ 35, m ≈ 100'],['fml','Expectiminimax','chance: V(s) = Σ P(s′|s)V(s′)'],['def','α, β','α = MAX\'s best on path; β = MIN\'s best on path.'],['def','Prune','MAX: v ≥ β → return. MIN: v ≤ α → return.'],['thm','Alpha-beta exact','The root value is unchanged; intermediate values may be wrong.'],['fml','Best ordering','O(b^(m/2)): doubles the solvable depth; worst case no gain'],['def','Ordering','IDS remembers the best moves from shallower searches.'],['fml','Eval','Eval(s) = w₁f₁(s) + … + wₙfₙ(s)'],['thm','Resource limits','Depth-limited + eval: optimality guarantee gone; ~1M nodes/move gives α-β depth ≈ 8.'],['def','Nim','Normal: last taker wins. Misère: last taker loses. (1,1,2): 46 nodes.']],
 R:[['def','RL','Sequential decisions learned by interaction; reward vs value.'],['fml','Bandit','q*(a) = E[R_t | A_t = a]'],['fml','Incremental','Q_{n+1} = Q_n + (1/n)[R_n − Q_n]'],['fml','Constant α','Q_{n+1} = Q_n + α[R_n − Q_n] (non-stationary)'],['thm','Convergence','Σα = ∞ and Σα² < ∞ (1/n ✓; 1/n², constant ✗)'],['fml','UCB','argmax [Q_t(a) + c√(ln t/N_t(a))]'],['fml','Return','G_t = Σ γ^k R_{t+1+k} = R_{t+1} + γG_{t+1}'],['fml','Bellman (π)','v_π(s) = Σ_a π(a|s) Σ p(s′,r|s,a)[r + γv_π(s′)]'],['fml','Bellman (*)','v*(s) = max_a Σ p(s′,r|s,a)[r + γv*(s′)]'],['def','Policy iteration','Evaluate ↔ improve greedily, converging to π*.'],['fml','TD(0)','V(S) ← V(S) + α[R + γV(S′) − V(S)]'],['fml','Q-learning','Q(S,A) ← Q(S,A) + α[R + γ max_a Q(S′,a) − Q(S,A)]']],
-L:[['def','RLHF','SFT → reward model (rankings) → PPO.'],['fml','Bradley–Terry','P(s_w ≻ s_l) = σ(RM(s_w) − RM(s_l))'],['fml','RM loss','−log σ(r(x,y_w) − r(x,y_l))'],['fml','RLHF objective','max E[r_φ(x,y)] − β·KL(π_θ ‖ π_ref)'],['fml','DPO','−log σ(β log π_θ/π_ref(y_w) − β log π_θ/π_ref(y_l))'],['def','On/off-policy','PPO, GRPO on-policy; DPO off-policy.'],['def','Goodhart','Measure → target ⇒ reward hacking (length, sycophancy).'],['fml','RLVR','r(x,y) = 1[answer correct]'],['fml','GRPO','Â_i = (r_i − mean)/std'],['fml','Temperature','p_i ∝ exp(z_i/T): order kept; T → 0 greedy'],['def','Top-k vs top-p','Fixed count vs smallest set with mass ≥ p.'],['def','ICL','Prompt examples change P(x_t|x_<t) without weight updates.']]});
+L:[['def','RLHF','SFT → reward model (rankings) → PPO.'],['fml','Bradley–Terry','P(s_w ≻ s_l) = σ(RM(s_w) − RM(s_l))'],['fml','RM loss','−log σ(r(x,y_w) − r(x,y_l))'],['fml','RLHF objective','max E[r_φ(x,y)] − β·KL(π_θ ‖ π_ref)'],['fml','DPO','−log σ(β log π_θ/π_ref(y_w) − β log π_θ/π_ref(y_l))'],['def','On/off-policy','PPO, GRPO on-policy; DPO off-policy.'],['def','Goodhart','Measure → target ⇒ reward hacking (length, sycophancy).'],['fml','RLVR','r(x,y) = 1[answer correct]'],['fml','GRPO','Â_i = (r_i − mean)/std'],['fml','Temperature','p_i ∝ exp(z_i/T): order kept; T → 0 greedy'],['def','Top-k vs top-p','Fixed count vs smallest set with mass ≥ p.'],['def','ICL','Prompt examples change P(x_t | x_{&lt;t}) without weight updates.']]});
 
 const TGN={def:'Definition',thm:'Theorem',fml:'Formula'};
 for(const p in KEY)$('#k'+p).innerHTML=KEY[p].map(([t,n,x])=>`<div class="box ${t}"><span class="tg ${t}">${TGN[t]}</span><b>${n}</b>${t==='fml'?`<span class="f" style="font-size:15px">${x}</span>`:`<p class="sm">${x}</p>`}</div>`).join('');
@@ -1866,6 +1867,15 @@ for(const el of $$('[data-quiz]')){const k=el.dataset.quiz;let only=null,sc=0,n=
  bindQ(el,(d,ok)=>{n++;if(ok)sc++;const i=+d.dataset.i;const m=new Set(miss[k]||[]);ok?m.delete(i):m.add(i);miss[k]=[...m];store.set('sg-miss',miss);
   $('#sc'+k).textContent=`${sc} / ${el._tot}${n===el._tot?` · ${Math.round(sc/el._tot*100)}%`:''}`;$('#mt'+k).style.width=n/el._tot*100+'%'});
  el.addEventListener('click',e=>{const r=e.target.dataset.r;if(!r)return;if(r==='all')only=null;else{only=(miss[k]||[]).slice();if(!only.length){only=null;e.target.textContent='Nothing missed yet';return}}draw()});draw()}
+/* ---------- render a_{b}, a_b, a^{b}, a^(b) as real sub/superscripts ---------- */
+{const RX=/([_^])(?:\{([^{}]*)\}|\(([^()]*)\)|(⌈[^⌉]*⌉)|([A-Za-z0-9Ͱ-Ͽ*′']+))/g,SKIP='PRE,CODE,SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,SVG,CANVAS'.split(',');
+ const ok=n=>{for(let e=n.parentElement;e;e=e.parentElement){if(SKIP.includes(e.tagName.toUpperCase())||e.namespaceURI==='http://www.w3.org/2000/svg')return false}return true};
+ function fix(t){const s=t.nodeValue;RX.lastIndex=0;if(!RX.test(s)||!ok(t))return;RX.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
+  while((m=RX.exec(s))){if(m.index===0||/\s/.test(s[m.index-1])){continue}f.append(s.slice(i,m.index));const el=document.createElement(m[1]==='_'?'sub':'sup');el.textContent=m[2]??m[3]??m[4]??m[5];f.append(el);i=RX.lastIndex}
+  if(!i)return;f.append(s.slice(i));t.replaceWith(f)}
+ function run(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[_^]/.test(n.nodeValue)?1:3}),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fix)}
+ run(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(m.target.isConnected&&/[_^]/.test(m.target.nodeValue))fix(m.target)}else m.addedNodes.forEach(n=>{if(!n.isConnected)return;if(n.nodeType===3){if(/[_^]/.test(n.nodeValue))fix(n)}else if(n.nodeType===1)run(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+
 }
 </script>
 </body></html>
